@@ -1,0 +1,14 @@
+Exam Started
+Data Loaded
+Main Start
+Hello Java
+1:72
+2:12
+3:20
+4:5
+5:25
+6:10
+20
+30
+40
+Data Loaded

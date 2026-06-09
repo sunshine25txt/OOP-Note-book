@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java OOP — Cheat Sheet Part 5 (Ch 14–15)</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f3ee;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --primary: #2d5f8b;
+    --primary-soft: #d8e4ee;
+    --accent: #c97c3b;
+    --accent-soft: #f3e0cc;
+    --warn: #b03a2e;
+    --warn-soft: #f4d6d2;
+    --ok: #2f7a4b;
+    --ok-soft: #d4ead8;
+    --border: #e5e5e0;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 10px rgba(0,0,0,.04);
+  }
+  html.dark {
+    --bg: #15171a;
+    --surface: #1e2126;
+    --surface-2: #22252b;
+    --text: #e8e6e0;
+    --muted: #9a9892;
+    --primary: #6ba5d4;
+    --primary-soft: #1f3245;
+    --accent: #e09b5e;
+    --accent-soft: #3e2e1c;
+    --warn: #e07a6f;
+    --warn-soft: #3d1f1c;
+    --ok: #6dbd86;
+    --ok-soft: #1f3325;
+    --border: #2c2f35;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font: 14.5px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  code, .mono, pre {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+    font-size: 0.92em;
+  }
+  code {
+    background: var(--surface-2);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    overflow-x: auto;
+    margin: .4rem 0;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; border: 0; padding: 0; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .65rem 1.2rem;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+  }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+  .pills { display: flex; gap: .35rem; flex-wrap: wrap; flex: 1; }
+  .pills a {
+    display: inline-block;
+    padding: .25rem .65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .pills a:hover { background: var(--primary-soft); border-color: var(--primary); text-decoration: none; }
+  .pills a.x-link { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .actions { display: flex; gap: .35rem; }
+  .actions button {
+    padding: .3rem .75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .actions button:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  section.chapter { margin-top: 2rem; }
+  section.chapter:first-child { margin-top: 1rem; }
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin: 0 0 .6rem;
+    padding: .25rem .55rem;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(90deg, var(--primary-soft) 0%, transparent 80%);
+  }
+  .chapter-head h2 { font-size: 1.35rem; }
+  .chapter-head .lec { color: var(--muted); font-size: .9rem; }
+  .sub-head {
+    margin: 1.2rem 0 .4rem;
+    padding: .15rem .55rem;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 60%);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: .65rem;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .7rem .85rem .8rem;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .card.span2 { grid-column: span 2; }
+  .card.span3 { grid-column: span 3; }
+  .card.full { grid-column: 1 / -1; }
+  @media (max-width: 700px) {
+    .card.span2, .card.span3 { grid-column: span 1; }
+  }
+  .card h3 {
+    font-size: .95rem;
+    color: var(--primary);
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: baseline;
+    gap: .4rem;
+  }
+  .card h3 .tag {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: .1rem .35rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .card h3 .tag.warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .card p { margin: .2rem 0; }
+  .card ul, .card ol {
+    margin: .2rem 0;
+    padding-left: 1.15rem;
+  }
+  .card li { margin: .1rem 0; }
+  .card .note {
+    color: var(--muted);
+    font-size: .85rem;
+    border-left: 2px solid var(--border);
+    padding-left: .5rem;
+    margin-top: .4rem;
+  }
+
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  table.tbl th, table.tbl td {
+    text-align: left;
+    padding: .25rem .4rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.tbl th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.mono { font-family: ui-monospace, monospace; }
+
+  .hl { background: var(--accent-soft); padding: .05em .3em; border-radius: 3px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--warn); text-decoration: line-through; }
+  .arrow { color: var(--accent); font-weight: 700; }
+  .err { background: var(--warn-soft); color: var(--warn); padding: .05em .3em; border-radius: 3px; font-family: ui-monospace, monospace; font-size: .82rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+  .chip {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+  }
+
+  footer {
+    max-width: 1380px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.2rem 2rem;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f0;
+      --text: #000000; --muted: #444; --border: #bbb;
+      --primary: #234d6c; --accent: #8a5421;
+      --shadow: none;
+    }
+    html.dark {}
+    .topbar, footer { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .grid { gap: .35rem; }
+    .card { box-shadow: none; page-break-inside: avoid; }
+    section.chapter { page-break-before: auto; margin-top: 1rem; }
+    section.chapter:first-child { margin-top: 0; }
+    .chapter-head { background: none; }
+    h2, h3 { color: #234d6c !important; }
+    body { font-size: 10pt; }
+    pre, code { background: #f5f5f0 !important; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Cheat-Sheet · Part 5 <small>· Ch 14–15 · Generics &amp; Lambdas</small></div>
+  <nav class="pills" aria-label="Chapter sections">
+    <a href="#ch14">14 · Generics</a>
+    <a href="#ch15">15 · Lambdas</a>
+    <a class="x-link" href="foundations-cheatsheet.html">← P1</a>
+    <a class="x-link" href="foundations-cheatsheet-part2.html">← P2</a>
+    <a class="x-link" href="foundations-cheatsheet-part3.html">← P3</a>
+    <a class="x-link" href="foundations-cheatsheet-part4.html">← P4</a>
+  </nav>
+  <div class="actions">
+    <button id="darkToggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button id="printBtn" type="button" aria-label="Print">🖨 Print</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ CHAPTER 14 =========================== -->
+<section id="ch14" class="chapter">
+  <div class="chapter-head">
+    <h2>§14 — Generics</h2>
+    <span class="lec">Lecture 14</span>
+  </div>
+
+  <h3 class="sub-head">Fundamentals</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Why generics</h3>
+      <ul>
+        <li>Added in <b>JDK 5</b>.</li>
+        <li>Many algorithms are logically the same regardless of element type (e.g., a stack of <code>Integer</code> vs <code>String</code>).</li>
+        <li>Define the algorithm once, reuse with many types — <b>type-safe</b>.</li>
+        <li>Changed both language syntax and core API.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Generics = parameterised types</h3>
+      <ul>
+        <li>"Generics" means <b>parameterised types</b>.</li>
+        <li>Class / interface / method whose data type is supplied as a parameter.</li>
+        <li>Pre-generics code used <code>Object</code> refs — <b>no type safety</b>, manual casts.</li>
+        <li>With generics, casts are <b>automatic + implicit</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Syntax + naming</h3>
+<pre><code>class Gen&lt;T&gt; {
+  T ob;
+  Gen(T o) { ob = o; }
+  T getOb() { return ob; }
+}</code></pre>
+      <ul>
+        <li>Type parameter inside <code>&lt; &gt;</code>.</li>
+        <li>Convention: <b>single capital letter</b> — <code>T</code> (Type), <code>E</code> (Element), <code>K</code>/<code>V</code> (Key/Value), <code>R</code> (Result).</li>
+        <li><b>JDK 10+:</b> <code>var</code> can't be a type parameter name.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Instantiation</h3>
+<pre><code>Gen&lt;Integer&gt; iOb = new Gen&lt;Integer&gt;(88);
+Gen&lt;String&gt;  sOb = new Gen&lt;String&gt;("hi");
+
+iOb.getOb();    // returns Integer, no cast needed</code></pre>
+      <p class="note">All <code>T</code> references inside <code>Gen</code> resolve to <code>Integer</code> (or <code>String</code>) for that instance.</p>
+    </div>
+
+    <div class="card">
+      <h3>Reference types only</h3>
+      <p>A type argument <b>must</b> be a reference type. Primitives are not allowed.</p>
+<pre><code>Gen&lt;Integer&gt; ok    = new Gen&lt;&gt;(53);     // ok
+Gen&lt;int&gt;     bad   = new Gen&lt;int&gt;(53);  // <span class="err">ERROR</span></code></pre>
+      <p class="note">Use the wrapper (<code>Integer</code>, <code>Double</code>, …) — autoboxing handles literals.</p>
+    </div>
+
+    <div class="card">
+      <h3>Type args make different types</h3>
+<pre><code>Gen&lt;Integer&gt; iOb = …;
+Gen&lt;String&gt;  sOb = …;
+iOb = sOb;       // <span class="err">ERROR — incompatible types</span></code></pre>
+      <p>Each parameterisation is its own distinct type — that's where the safety comes from.</p>
+    </div>
+
+    <div class="card">
+      <h3>Multiple type parameters</h3>
+<pre><code>class TwoGen&lt;T, V&gt; {
+  T ob1;
+  V ob2;
+  TwoGen(T o1, V o2) { ob1 = o1; ob2 = o2; }
+}
+
+new TwoGen&lt;Integer, String&gt;(88, "Generics");</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>General form</h3>
+<pre><code>class ClassName&lt;type-param-list&gt; { … }
+
+ClassName&lt;type-arg-list&gt; var =
+    new ClassName&lt;type-arg-list&gt;(args);</code></pre>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Bounds &amp; wildcards</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Bounded type parameter</h3>
+<pre><code>class Stats&lt;T extends Number&gt; {
+  T[] nums;
+  double average() { … }
+}</code></pre>
+      <ul>
+        <li><code>&lt;T extends X&gt;</code> — <code>T</code> can only be <code>X</code> or a subclass of <code>X</code>.</li>
+        <li>Defines an <b>inclusive upper bound</b>.</li>
+        <li>Lets you call <code>X</code>'s methods on <code>T</code> values.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Multiple bounds — intersection</h3>
+<pre><code>class Gen&lt;T extends MyClass &amp; MyInterface&gt; { … }</code></pre>
+      <ul>
+        <li>Connect class + interfaces with <code>&amp;</code>.</li>
+        <li><b>Class first</b>, then interfaces.</li>
+        <li>Type argument must satisfy all of them.</li>
+        <li>Also usable in casts.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Wildcard <code>?</code></h3>
+<pre><code>boolean isSameAvg(Stats&lt;?&gt; ob) {
+  return average() == ob.average();
+}</code></pre>
+      <ul>
+        <li><code>?</code> = "unknown type".</li>
+        <li><code>Stats&lt;?&gt;</code> matches any parameterisation of <code>Stats</code>.</li>
+        <li>Fixes the case where <code>Stats&lt;T&gt;</code> would force same-type only.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Bounded wildcards</h3>
+<pre><code>// Upper bound (inclusive of superclass):
+&lt;? extends ThreeD&gt;
+
+// Lower bound:
+&lt;? super ThreeD&gt;</code></pre>
+      <ul>
+        <li><code>? extends X</code> — anything that is <b>X or a subclass</b>.</li>
+        <li><code>? super X</code> — anything that is <b>X or a superclass</b>.</li>
+        <li>Both bounds inclusive.</li>
+        <li>Lets a method accept a controlled subset of generic types — e.g., <code>showXYZ(Coords&lt;? extends ThreeD&gt;)</code> rejects <code>Coords&lt;TwoD&gt;</code>.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Generic methods, interfaces, hierarchies</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Generic methods</h3>
+<pre><code>static &lt;T extends Comparable&lt;T&gt;, V extends T&gt;
+boolean isIn(V x, T[] y) {
+  for (int i=0; i&lt;y.length; i++)
+    if (x.equals(y[i])) return true;
+  return false;
+}</code></pre>
+      <ul>
+        <li>A generic method can sit inside a <b>non-generic class</b>.</li>
+        <li><b>Type-param list precedes the return type</b>.</li>
+        <li>Type args usually inferred — explicit form: <code>Cls.&lt;Integer,Integer&gt;isIn(2, nums);</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Generic constructors</h3>
+      <p>A class need not be generic for its constructor to be:</p>
+<pre><code>class GenCons {
+  private double val;
+  &lt;T extends Number&gt; GenCons(T arg) {
+    val = arg.doubleValue();
+  }
+}
+new GenCons(100);
+new GenCons(123.5F);</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Generic interfaces</h3>
+<pre><code>interface MinMax&lt;T extends Comparable&lt;T&gt;&gt; {
+  T min();  T max();
+}
+
+class MyClass&lt;T extends Comparable&lt;T&gt;&gt;
+        implements MinMax&lt;T&gt; { … }</code></pre>
+      <ul>
+        <li>Implementer that uses the parameter <b>must</b> be generic too (or fix a concrete type).</li>
+        <li>Lets the same interface serve many element types and constrain bounds.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Generic hierarchies</h3>
+      <ul>
+        <li>Generic class can be a super- or subclass.</li>
+        <li>Subclass <b>must propagate</b> any type parameters needed by the generic superclass — even if it adds nothing of its own.</li>
+        <li>Same idea as constructor arguments having to flow up.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>instanceof</code> with generics</h3>
+<pre><code>obj instanceof type</code></pre>
+      <ul>
+        <li>Works on objects of generic classes.</li>
+        <li>Compares <b>against the raw type</b> — type arguments aren't checked at runtime.</li>
+        <li>Useful for runtime type info in generalised routines.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Casting</h3>
+<pre><code>(Gen&lt;Integer&gt;) iOb2   // legal if iOb2 is Gen&lt;Integer&gt;
+(Gen&lt;Long&gt;)    iOb2   // <span class="err">illegal</span></code></pre>
+      <p>Cross-cast between two parameterisations is allowed only if compatible <b>and</b> type arguments are the same.</p>
+    </div>
+
+    <div class="card">
+      <h3>Overriding in generic class</h3>
+      <ul>
+        <li>Overrides work like in non-generic classes.</li>
+        <li>Subclass override of a generic method preserves the same signature relative to the type parameter.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Inference &amp; behind the scenes</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Diamond <code>&lt;&gt;</code> (JDK 7)</h3>
+<pre><code>// Pre-JDK 7
+MyClass&lt;Integer, String&gt; mc =
+    new MyClass&lt;Integer, String&gt;(88, "Test");
+
+// JDK 7+
+MyClass&lt;Integer, String&gt; mc =
+    new MyClass&lt;&gt;(88, "Test");</code></pre>
+      <p>Empty <code>&lt;&gt;</code> on the right tells the compiler to infer the type arguments. Also works for parameter-passing inference.</p>
+    </div>
+
+    <div class="card">
+      <h3><code>var</code> + generics (JDK 10)</h3>
+<pre><code>var mc = new MyClass&lt;Integer, String&gt;(88, "Test");
+// mc inferred as MyClass&lt;Integer, String&gt;</code></pre>
+      <p>Local-variable type inference picks up the full parameterised type from the initialiser.</p>
+    </div>
+
+    <div class="card">
+      <h3>Erasure <span class="tag">runtime</span></h3>
+      <ul>
+        <li>Generics exist <b>only at compile time</b> — needed for backwards compatibility with pre-generic code.</li>
+        <li>At compile time, type parameters are <b>replaced</b> by their bound (or <code>Object</code> if unbounded).</li>
+        <li>Compiler inserts the right casts to maintain type safety.</li>
+        <li><b>No type parameters exist at runtime</b> — purely a source mechanism.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Bridge methods</h3>
+      <ul>
+        <li>Sometimes erasure of an overriding method differs from the parent's erasure.</li>
+        <li>Compiler auto-generates a <b>bridge method</b> with the parent's signature that delegates to the child.</li>
+        <li>Visible only at <b>bytecode</b> level (<code>javap</code>) — not in source.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Ambiguity errors</h3>
+      <ul>
+        <li>Two generic declarations can erase to the same signature <span class="arrow">→</span> conflict.</li>
+        <li>Common cause: overloads parameterised by different type vars that can collapse to the same type.</li>
+      </ul>
+<pre><code>class MyGen&lt;T, V&gt; {
+  void set(T t) { … }    // erases to set(Object)
+  void set(V v) { … }    // also set(Object) → <span class="err">AMBIGUOUS</span>
+}</code></pre>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Restrictions</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Can't instantiate <code>T</code></h3>
+<pre><code>class Gen&lt;T&gt; {
+  T ob = new T();   // <span class="err">ERROR</span>
+}</code></pre>
+      <p>Compiler doesn't know which class to construct — <code>T</code> is just a placeholder.</p>
+    </div>
+
+    <div class="card">
+      <h3>Static members</h3>
+      <ul>
+        <li>A static member <b>cannot</b> use a type parameter declared by the enclosing class.</li>
+        <li>A static field <code>static T x;</code> is <span class="err">illegal</span>.</li>
+        <li>You <b>can</b> declare a static <b>generic method</b> with its own type parameters.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Array restrictions</h3>
+      <ul>
+        <li>Cannot create an array whose element type is a type parameter: <code>new T[10]</code> <span class="err">illegal</span>.</li>
+        <li>Cannot create an array of a type-specific generic reference: <code>new Gen&lt;Integer&gt;[10]</code> <span class="err">illegal</span>.</li>
+        <li>Workarounds: use a <code>List&lt;T&gt;</code>, or store as <code>Object[]</code> and cast.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Generic exceptions</h3>
+      <ul>
+        <li>A generic class <b>cannot extend <code>Throwable</code></b>.</li>
+        <li>Therefore, you cannot create generic exception classes.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 15 =========================== -->
+<section id="ch15" class="chapter">
+  <div class="chapter-head">
+    <h2>§15 — Lambda Expressions</h2>
+    <span class="lec">Lecture 15</span>
+  </div>
+
+  <h3 class="sub-head">Foundations</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Lambdas — why</h3>
+      <ul>
+        <li>Added in <b>JDK 8</b>.</li>
+        <li>Increased the language's <b>expressive power</b>.</li>
+        <li>Streamlined common constructs (anonymous classes, Comparators, listeners).</li>
+        <li>Triggered new API capabilities (Streams, functional ops).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Two key constructs</h3>
+      <ol>
+        <li><b>Lambda expression</b> — anonymous method.</li>
+        <li><b>Functional interface</b> — interface with <b>one</b> abstract method.</li>
+      </ol>
+      <p>You can't have one without the other — a lambda always implements a functional interface's single abstract method.</p>
+    </div>
+
+    <div class="card">
+      <h3>What's a lambda</h3>
+      <ul>
+        <li>An <b>anonymous (unnamed) method</b>.</li>
+        <li>Doesn't run on its own — implements a functional interface's method.</li>
+        <li>Result is effectively an instance of an anonymous class.</li>
+        <li>Also called a <b>closure</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Functional interface (SAM)</h3>
+      <ul>
+        <li>Has <b>exactly one abstract method</b>.</li>
+        <li>Aka <b>SAM</b> = Single Abstract Method.</li>
+        <li>Defines the <b>target type</b> of a lambda.</li>
+        <li>Standard examples: <code>Runnable</code> (<code>run</code>), <code>Comparator&lt;T&gt;</code> (<code>compare</code>).</li>
+        <li>Default + static methods don't count toward the abstract-method count.</li>
+      </ul>
+<pre><code>interface MyNumber {
+  double getValue();    // single abstract method
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Lambda syntax: <code>-&gt;</code></h3>
+<pre><code>(params)  -&gt;  body</code></pre>
+      <ul>
+        <li><code>-&gt;</code> = <b>arrow</b> / <b>lambda</b> operator. Reads "becomes" / "goes to".</li>
+        <li>Left: parameter list (empty <code>()</code> if none).</li>
+        <li>Right: body — single expression or a block.</li>
+        <li>Single param without a type can drop the parentheses: <code>n -&gt; n*2</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Examples</h3>
+<pre><code>() -&gt; 123.45                  // no params, returns const
+
+() -&gt; Math.random() * 100     // computes + returns
+
+(n) -&gt; (n % 2) == 0           // single param
+
+n -&gt; n * 2                    // parens optional
+
+(int n, int d) -&gt; n / d       // explicit types ok</code></pre>
+      <p class="note">Parameter types usually <b>inferred</b> from the target interface; specify them only when needed.</p>
+    </div>
+
+    <div class="card">
+      <h3>Target type contexts</h3>
+      <p>A lambda is legal <b>only</b> where a target type is provided:</p>
+      <ul>
+        <li>Variable initialisation / assignment to a functional-interface ref.</li>
+        <li>Argument to a method whose parameter is a functional-interface type.</li>
+        <li><code>return</code> statement of a method returning a functional-interface type.</li>
+        <li>Cast expression.</li>
+      </ul>
+<pre><code>MyNumber myNum = () -&gt; 123.45;
+System.out.println(myNum.getValue());   // 123.45</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Type compatibility</h3>
+      <ul>
+        <li>Number + types of lambda params must match the abstract method's params.</li>
+        <li>Return types must be compatible.</li>
+        <li>Any checked exceptions thrown by the lambda must be acceptable to the abstract method's <code>throws</code> list.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Body forms &amp; capture</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Expression vs block body</h3>
+<pre><code>// Expression body — implicit return
+(n) -&gt; n * 2
+
+// Block body — needs braces + explicit return
+(n) -&gt; {
+  int r = 1;
+  for (int i = 1; i &lt;= n; i++) r *= i;
+  return r;
+}</code></pre>
+      <p class="note">Block bodies can have variables, loops, <code>if</code>, <code>switch</code>, nested blocks — but you must use <code>return</code> explicitly.</p>
+    </div>
+
+    <div class="card">
+      <h3>Lambdas and exceptions</h3>
+      <ul>
+        <li>A lambda <b>can throw</b> exceptions.</li>
+        <li>If <b>checked</b>, the exception must be compatible with the <code>throws</code> clause of the functional-interface's abstract method.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Variable capture</h3>
+      <ul>
+        <li>Lambda body can <b>read</b> instance + static fields of the enclosing class.</li>
+        <li>Has access to <code>this</code> of the enclosing instance — <b>lambdas don't have their own <code>this</code></b>.</li>
+        <li>Local variables of the enclosing scope are usable only if <b>effectively final</b> (value never reassigned).</li>
+        <li>Modifying a captured local <span class="arrow">→</span> compile error.</li>
+      </ul>
+<pre><code>int x = 10;
+Runnable r = () -&gt; System.out.println(x);  // ok
+x = 20;                                    // <span class="err">x no longer effectively final</span></code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Generic functional interfaces</h3>
+      <ul>
+        <li>A lambda <b>itself can't declare type parameters</b>.</li>
+        <li>The <b>functional interface can be generic</b>.</li>
+        <li>Target type comes partly from the type arguments at the reference site.</li>
+      </ul>
+<pre><code>interface SomeFunc&lt;T&gt; {
+  T func(T t);
+}
+
+SomeFunc&lt;String&gt; reverse = s -&gt;
+    new StringBuilder(s).reverse().toString();</code></pre>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Method &amp; constructor references</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>What's a method reference</h3>
+      <ul>
+        <li>Refer to a method <b>without invoking it</b>.</li>
+        <li>Needs a target functional-interface type.</li>
+        <li>Evaluation creates an instance of the functional interface (just like a lambda).</li>
+        <li>Operator: <code>::</code> (added by JDK 8 specifically for this).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Static method reference</h3>
+<pre><code>ClassName::staticMethod</code></pre>
+<pre><code>// Lambda
+(s) -&gt; StringOps.reverse(s)
+
+// Reference (equivalent)
+StringOps::reverse</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Instance method ref — bound</h3>
+<pre><code>objRef::methodName</code></pre>
+      <p>Refers to an instance method tied to a <b>specific object</b>.</p>
+<pre><code>MyClass mc = new MyClass();
+SomeFunc f = mc::doIt;</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Instance method ref — unbound</h3>
+<pre><code>ClassName::instanceMethod</code></pre>
+      <ul>
+        <li>Class name + instance method — caller supplies the receiver.</li>
+        <li><b>First parameter</b> of the functional interface = invoking object.</li>
+        <li>Remaining parameters = method's parameters.</li>
+      </ul>
+<pre><code>// String::compareTo
+Comparator&lt;String&gt; c = String::compareTo;
+// equivalent to (a, b) -&gt; a.compareTo(b)</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Super-class refs</h3>
+<pre><code>super::name
+typeName.super::name</code></pre>
+      <ul>
+        <li><code>super::name</code> — refers to the superclass version of the method.</li>
+        <li><code>typeName.super::name</code> — disambiguates an enclosing class or super-interface.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Constructor reference</h3>
+<pre><code>ClassName::new</code></pre>
+      <p>Compatible with any functional interface whose method matches a constructor signature.</p>
+<pre><code>interface MyFunc { MyClass func(int n); }
+MyFunc cons = MyClass::new;
+MyClass mc  = cons.func(100);</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Generic constructor refs</h3>
+      <ul>
+        <li>Same syntax for generic classes.</li>
+        <li>Type argument may appear after the class name when explicit:</li>
+      </ul>
+<pre><code>MyFunc&lt;Integer&gt; cons = MyClass&lt;Integer&gt;::new;</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Array constructor reference</h3>
+<pre><code>type[]::new</code></pre>
+<pre><code>interface MyArrayCreator&lt;T&gt; { T func(int n); }
+
+MyArrayCreator&lt;MyClass[]&gt; cons = MyClass[]::new;
+MyClass[] a = cons.func(2);   // new MyClass[2]</code></pre>
+      <p class="note">Functional interface must take a single <code>int</code> parameter (the array length).</p>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Predefined functional interfaces</h3>
+  <div class="grid">
+
+    <div class="card full">
+      <h3>Common interfaces in <code>java.util.function</code></h3>
+      <table class="tbl">
+        <tr><th>Interface</th><th>Method</th><th>Purpose</th></tr>
+        <tr><td><code>UnaryOperator&lt;T&gt;</code></td><td><code>T apply(T)</code></td><td>One operand → result of same type <code>T</code>.</td></tr>
+        <tr><td><code>BinaryOperator&lt;T&gt;</code></td><td><code>T apply(T, T)</code></td><td>Two operands → result of same type <code>T</code>.</td></tr>
+        <tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T)</code></td><td>Acts on a <code>T</code>; returns nothing (side effect).</td></tr>
+        <tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td>No input — produces a <code>T</code>.</td></tr>
+        <tr><td><code>Function&lt;T, R&gt;</code></td><td><code>R apply(T)</code></td><td>Takes <code>T</code>, returns <code>R</code>.</td></tr>
+        <tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T)</code></td><td>Tests a constraint on <code>T</code>.</td></tr>
+      </table>
+      <p class="note">All are generic. Most have primitive specialisations (<code>IntPredicate</code>, <code>ToIntFunction</code>, …) to skip boxing.</p>
+    </div>
+
+    <div class="card">
+      <h3>Quick usage</h3>
+<pre><code>Predicate&lt;Integer&gt; even = n -&gt; n % 2 == 0;
+even.test(4);                         // true
+
+Function&lt;String, Integer&gt; len = String::length;
+len.apply("hello");                   // 5
+
+Consumer&lt;String&gt; print = System.out::println;
+print.accept("hi");                   // prints "hi"
+
+Supplier&lt;Double&gt; rand = Math::random;
+rand.get();                           // e.g. 0.42</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Lambda as method argument</h3>
+      <ul>
+        <li>One of the most common uses.</li>
+        <li>Parameter type must be a functional interface compatible with the lambda.</li>
+        <li>Effectively passing <b>executable code</b> as a value.</li>
+      </ul>
+<pre><code>// Collections.max with a Comparator (functional)
+String longest = Collections.max(
+    list,
+    (a, b) -&gt; Integer.compare(a.length(), b.length())
+);</code></pre>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Source: Schildt, <i>Java: The Complete Reference, 12E</i> — Chapters 14–15 · Course CSE 06132133 · For exam revision only.
+  · <a href="foundations-cheatsheet.html">← Part 1 (Ch 1–5)</a>
+  · <a href="foundations-cheatsheet-part2.html">← Part 2 (Ch 6–8)</a>
+  · <a href="foundations-cheatsheet-part3.html">← Part 3 (Ch 9–10)</a>
+  · <a href="foundations-cheatsheet-part4.html">← Part 4 (Ch 11–12)</a>
+</footer>
+
+<script>
+  (function () {
+    var KEY = "oop-foundations-cheatsheet.mode";
+    var html = document.documentElement;
+    var toggle = document.getElementById("darkToggle");
+    var print = document.getElementById("printBtn");
+
+    function apply(mode) {
+      if (mode === "dark") {
+        html.classList.add("dark");
+        toggle.textContent = "☀ Light";
+      } else {
+        html.classList.remove("dark");
+        toggle.textContent = "🌙 Dark";
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      saved = "dark";
+    }
+    apply(saved === "dark" ? "dark" : "light");
+
+    toggle.addEventListener("click", function () {
+      var next = html.classList.contains("dark") ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+
+    print.addEventListener("click", function () { window.print(); });
+  })();
+</script>
+
+</body>
+</html>

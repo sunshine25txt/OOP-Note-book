@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java OOP — Cheat Sheet Part 2 (Ch 6–8)</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f3ee;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --primary: #2d5f8b;
+    --primary-soft: #d8e4ee;
+    --accent: #c97c3b;
+    --accent-soft: #f3e0cc;
+    --warn: #b03a2e;
+    --warn-soft: #f4d6d2;
+    --ok: #2f7a4b;
+    --ok-soft: #d4ead8;
+    --border: #e5e5e0;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 10px rgba(0,0,0,.04);
+  }
+  html.dark {
+    --bg: #15171a;
+    --surface: #1e2126;
+    --surface-2: #22252b;
+    --text: #e8e6e0;
+    --muted: #9a9892;
+    --primary: #6ba5d4;
+    --primary-soft: #1f3245;
+    --accent: #e09b5e;
+    --accent-soft: #3e2e1c;
+    --warn: #e07a6f;
+    --warn-soft: #3d1f1c;
+    --ok: #6dbd86;
+    --ok-soft: #1f3325;
+    --border: #2c2f35;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font: 14.5px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  code, .mono, pre {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+    font-size: 0.92em;
+  }
+  code {
+    background: var(--surface-2);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    overflow-x: auto;
+    margin: .4rem 0;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; border: 0; padding: 0; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .65rem 1.2rem;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+  }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+  .pills { display: flex; gap: .35rem; flex-wrap: wrap; flex: 1; }
+  .pills a {
+    display: inline-block;
+    padding: .25rem .65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .pills a:hover { background: var(--primary-soft); border-color: var(--primary); text-decoration: none; }
+  .pills a.x-link { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .actions { display: flex; gap: .35rem; }
+  .actions button {
+    padding: .3rem .75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .actions button:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  section.chapter { margin-top: 2rem; }
+  section.chapter:first-child { margin-top: 1rem; }
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin: 0 0 .6rem;
+    padding: .25rem .55rem;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(90deg, var(--primary-soft) 0%, transparent 80%);
+  }
+  .chapter-head h2 { font-size: 1.35rem; }
+  .chapter-head .lec { color: var(--muted); font-size: .9rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: .65rem;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .7rem .85rem .8rem;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .card.span2 { grid-column: span 2; }
+  .card.span3 { grid-column: span 3; }
+  .card.full { grid-column: 1 / -1; }
+  @media (max-width: 700px) {
+    .card.span2, .card.span3 { grid-column: span 1; }
+  }
+  .card h3 {
+    font-size: .95rem;
+    color: var(--primary);
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: baseline;
+    gap: .4rem;
+  }
+  .card h3 .tag {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: .1rem .35rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .card p { margin: .2rem 0; }
+  .card ul, .card ol {
+    margin: .2rem 0;
+    padding-left: 1.15rem;
+  }
+  .card li { margin: .1rem 0; }
+  .card .note {
+    color: var(--muted);
+    font-size: .85rem;
+    border-left: 2px solid var(--border);
+    padding-left: .5rem;
+    margin-top: .4rem;
+  }
+
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  table.tbl th, table.tbl td {
+    text-align: left;
+    padding: .25rem .4rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.tbl th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.mono { font-family: ui-monospace, monospace; }
+
+  .hl { background: var(--accent-soft); padding: .05em .3em; border-radius: 3px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--warn); text-decoration: line-through; }
+  .arrow { color: var(--accent); font-weight: 700; }
+  .err { background: var(--warn-soft); color: var(--warn); padding: .05em .3em; border-radius: 3px; font-family: ui-monospace, monospace; font-size: .82rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+  .chip {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+  }
+
+  footer {
+    max-width: 1380px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.2rem 2rem;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f0;
+      --text: #000000; --muted: #444; --border: #bbb;
+      --primary: #234d6c; --accent: #8a5421;
+      --shadow: none;
+    }
+    html.dark {}
+    .topbar, footer { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .grid { gap: .35rem; }
+    .card { box-shadow: none; page-break-inside: avoid; }
+    section.chapter { page-break-before: auto; margin-top: 1rem; }
+    section.chapter:first-child { margin-top: 0; }
+    .chapter-head { background: none; }
+    h2, h3 { color: #234d6c !important; }
+    body { font-size: 10pt; }
+    pre, code { background: #f5f5f0 !important; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Cheat-Sheet · Part 2 <small>· Ch 6–8 · OOP Core</small></div>
+  <nav class="pills" aria-label="Chapter sections">
+    <a href="#ch6">6 · Classes</a>
+    <a href="#ch7">7 · Methods &amp; Classes</a>
+    <a href="#ch8">8 · Inheritance</a>
+    <a class="x-link" href="foundations-cheatsheet.html">← Part 1 (Ch 1–5)</a>
+  </nav>
+  <div class="actions">
+    <button id="darkToggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button id="printBtn" type="button" aria-label="Print">🖨 Print</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ CHAPTER 6 ============================ -->
+<section id="ch6" class="chapter">
+  <div class="chapter-head">
+    <h2>§6 — Introducing Classes</h2>
+    <span class="lec">Lecture 06</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Class fundamentals</h3>
+      <ul>
+        <li>A class <b>defines a new data type</b>.</li>
+        <li>Class = <b>template</b>; object = <b>instance</b>.</li>
+        <li>"Object" and "instance" used interchangeably.</li>
+        <li>Class is a <b>logical construct</b>; object has <b>physical reality</b> (occupies memory).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>General form</h3>
+<pre><code>class ClassName {
+  type instanceVar1;
+  type instanceVar2;
+  …
+  type method1(params) { … }
+  type method2(params) { … }
+  …
+}</code></pre>
+      <ul>
+        <li>Variables = <b>instance variables</b>.</li>
+        <li>Variables + methods together = <b>members</b>.</li>
+        <li>Class doesn't need <code>main()</code> — only the start class does.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Instance variables</h3>
+      <ul>
+        <li>Each <b>object has its own copy</b> — data of one object is unique.</li>
+        <li>Accessed via <b>dot operator</b> from outside the class.</li>
+        <li>Accessed directly inside the same class.</li>
+        <li><code>.</code> is formally a <b>separator</b>, but acts as an operator.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Declaring objects — 2 steps</h3>
+<pre><code>Box mybox;             // 1. declare reference
+mybox = new Box();     // 2. allocate object
+
+Box mybox = new Box(); // combined</code></pre>
+      <ul>
+        <li>Declaration alone does <b>not</b> create an object — just a reference variable.</li>
+        <li><code>new</code> dynamically allocates memory + returns a reference.</li>
+        <li>All class objects in Java are dynamically allocated.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Closer look at <code>new</code></h3>
+<pre><code>classVar = new ClassName();</code></pre>
+      <ul>
+        <li><code>ClassName()</code> calls the <b>constructor</b>.</li>
+        <li>Primitives don't use <code>new</code> — for efficiency, they're not objects.</li>
+        <li>Allocation at <b>runtime</b> — flexible count.</li>
+        <li>Out-of-memory <span class="arrow">→</span> runtime exception.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Reference assignment</h3>
+<pre><code>Box b1 = new Box();
+Box b2 = b1;     // b2 points to SAME object</code></pre>
+      <ul>
+        <li><b>Does not</b> copy the object — only the reference.</li>
+        <li>Changes via <code>b2</code> visible via <code>b1</code>.</li>
+        <li>Setting <code>b1 = null</code> doesn't affect the object as long as <code>b2</code> still refers to it.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Method — general form</h3>
+<pre><code>type name(parameter-list) {
+  // body
+}</code></pre>
+      <ul>
+        <li><code>type</code> — return type; <code>void</code> if none.</li>
+        <li><code>name</code> — any legal identifier not in current scope.</li>
+        <li>Parameter list = pairs of (type, name) separated by commas.</li>
+        <li>Empty params = empty parentheses.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Accessing members</h3>
+      <ul>
+        <li><b>Outside</b> the class <span class="arrow">→</span> via object + dot: <code>obj.var</code> / <code>obj.method()</code>.</li>
+        <li><b>Inside</b> the class <span class="arrow">→</span> referred to <b>directly</b>.</li>
+        <li>Same rule for variables and methods.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Parameter vs argument</h3>
+      <table class="tbl">
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Parameter</td><td>Variable in method <b>definition</b> that receives a value.</td></tr>
+        <tr><td>Argument</td><td>Value passed at the <b>call site</b>.</td></tr>
+      </table>
+<pre><code>int square(int n) { return n*n; }   // n = parameter
+int x = square(5);                  // 5 = argument</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Constructors</h3>
+      <ul>
+        <li>Initialise an object <b>at creation</b>.</li>
+        <li>Same name as class.</li>
+        <li><b>No return type</b> — not even <code>void</code>. (Implicit return type = the class itself.)</li>
+        <li>Auto-called by <code>new</code> before <code>new</code> finishes.</li>
+        <li>Default constructor supplied if none defined; non-init fields get 0 / 0.0 / false / null.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Parameterised constructors</h3>
+<pre><code>class Box {
+  double w, h, d;
+  Box(double w, double h, double d) {
+    this.w = w; this.h = h; this.d = d;
+  }
+}
+
+Box b = new Box(10, 20, 15);</code></pre>
+      <p class="note">Lets you give meaningful initial state instead of relying on defaults.</p>
+    </div>
+
+    <div class="card">
+      <h3><code>this</code> keyword</h3>
+      <ul>
+        <li>Inside any non-static method, refers to the <b>current object</b> (the one the method was called on).</li>
+        <li>Usable anywhere a current-class reference is allowed.</li>
+        <li>Resolves namespace clashes between fields and locals.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Instance variable hiding</h3>
+      <ul>
+        <li>Local var or parameter <b>can</b> share the name of an instance var (legal).</li>
+        <li>The local <b>hides</b> the field within its scope.</li>
+        <li>Use <code>this.field</code> to reach the field:</li>
+      </ul>
+<pre><code>Box(double w, double h, double d) {
+  this.w = w;   // this.w = field; w = parameter
+  this.h = h;
+  this.d = d;
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Garbage collection</h3>
+      <ul>
+        <li>Java handles deallocation <b>automatically</b>.</li>
+        <li>When <b>no references</b> to an object exist, GC reclaims its memory.</li>
+        <li><b>No</b> manual <code>delete</code> / destructors needed.</li>
+        <li>You can drop references with <code>obj = null;</code> to make objects eligible.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 7 ============================ -->
+<section id="ch7" class="chapter">
+  <div class="chapter-head">
+    <h2>§7 — A Closer Look at Methods &amp; Classes</h2>
+    <span class="lec">Lecture 07</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Method overloading</h3>
+      <ul>
+        <li>Two+ methods in the same class with the <b>same name but different parameter lists</b>.</li>
+        <li>One way Java supports <b>polymorphism</b>.</li>
+        <li><b>Return type alone is NOT enough</b> to distinguish overloads.</li>
+        <li>Differs by: number of params, types of params, or order of types.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Overload resolution</h3>
+      <ul>
+        <li>Java first looks for an <b>exact</b> match.</li>
+        <li>If none, applies <b>auto type conversion</b> (e.g., <code>int</code> → <code>double</code>) to find a match.</li>
+        <li>Ambiguous matches <span class="arrow">→</span> compile error.</li>
+      </ul>
+<pre><code>void test(double a) { … }
+test(88);      // int auto-converts → test(double)
+test(123.2);   // exact match</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Overloading constructors</h3>
+      <ul>
+        <li>A class can have multiple constructors with different signatures.</li>
+        <li>Lets callers create objects with varying initial state.</li>
+      </ul>
+<pre><code>Box() { w = h = d = -1; }
+Box(double len) { w = h = d = len; }
+Box(double w, double h, double d) {…}
+Box(Box ob) { w = ob.w; h = ob.h; d = ob.d; }</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Objects as parameters</h3>
+      <ul>
+        <li>Methods may take object references as parameters.</li>
+        <li>Useful for <b>copy constructors</b> and equality checks (<code>equals</code>).</li>
+      </ul>
+<pre><code>boolean equals(Test ob) {
+  return ob.a == a &amp;&amp; ob.b == b;
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Argument passing — primitives</h3>
+      <p>Java is always <b>call-by-value</b>.</p>
+      <ul>
+        <li>Primitives <span class="arrow">→</span> a <b>copy</b> of the value is given to the parameter.</li>
+        <li>Changes to the parameter <b>don't affect</b> the caller.</li>
+      </ul>
+<pre><code>void doubleIt(int x) { x *= 2; }
+int n = 5;
+doubleIt(n);    // n is still 5</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Argument passing — objects</h3>
+      <ul>
+        <li>Object reference is itself passed by value, but <b>both</b> caller and callee end up referring to the <b>same object</b>.</li>
+        <li>Effective behaviour = <b>call-by-reference</b>.</li>
+        <li>Mutations to the object are visible to the caller.</li>
+        <li>Reassigning the parameter to a new object inside the method does <b>not</b> affect the caller.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Recursion</h3>
+      <ul>
+        <li>A method calling <b>itself</b>.</li>
+        <li>Each call gets its own stack frame &amp; local variables.</li>
+        <li>Needs a base case to terminate.</li>
+      </ul>
+<pre><code>int fact(int n) {
+  if (n &lt;= 1) return 1;
+  return n * fact(n - 1);
+}</code></pre>
+    </div>
+
+    <div class="card span2">
+      <h3>Access control</h3>
+      <table class="tbl">
+        <tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass (other pkg)</th><th>Anywhere</th></tr>
+        <tr><td><code>private</code></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+        <tr><td>(default)</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+        <tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr>
+        <tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      </table>
+      <p class="note"><code>protected</code> only matters with inheritance. Default = "package-private" — public within the package, blocked outside.</p>
+    </div>
+
+    <div class="card">
+      <h3><code>static</code> members</h3>
+      <ul>
+        <li>Belong to the <b>class</b>, not any instance.</li>
+        <li>Accessible without creating an object.</li>
+        <li>Static fields = effectively <b>shared globals</b> — only one copy across all instances.</li>
+        <li>Access from outside: <code>ClassName.member</code>.</li>
+        <li><code>main()</code> is static so it can run before any object exists.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Static method restrictions</h3>
+      <ol>
+        <li>Can call <b>only</b> static methods of its class directly.</li>
+        <li>Can access <b>only</b> static variables directly.</li>
+        <li><b>No</b> <code>this</code>, <b>no</b> <code>super</code>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Static block</h3>
+      <p>Runs <b>once</b> when the class is first loaded — for static-field setup that needs computation.</p>
+<pre><code>class UseStatic {
+  static int a = 3, b;
+  static { b = a * 4; }    // runs at load
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>final</code> on variables</h3>
+      <ul>
+        <li><code>final</code> field <span class="arrow">→</span> constant; must be initialised at declaration (or in constructor).</li>
+        <li>Convention: <code>UPPER_SNAKE</code> identifier.</li>
+        <li><code>final</code> parameter <span class="arrow">→</span> can't be reassigned in the method.</li>
+        <li><code>final</code> local <span class="arrow">→</span> can be assigned once.</li>
+        <li><code>final</code> on methods/classes covered in Ch 8.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Arrays revisited</h3>
+      <ul>
+        <li>Arrays are implemented as <b>objects</b>.</li>
+        <li>Every array exposes a <b>public final</b> <code>length</code> field.</li>
+        <li><code>length</code> = <b>capacity</b> (allocated size), <b>not</b> the number of items in use.</li>
+      </ul>
+<pre><code>int[] a = new int[10];
+a[0] = 1;  a[1] = 2;
+a.length;  // 10  (not 2)</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Nested &amp; inner classes</h3>
+      <ul>
+        <li>A class declared <b>inside</b> another class.</li>
+        <li>Scope is bounded by the enclosing class — nested doesn't exist standalone.</li>
+        <li>Can access <b>private</b> members of the enclosing class.</li>
+        <li>Enclosing class does <b>not</b> see nested members directly.</li>
+        <li>Nested classes can also be <b>local</b> to a block.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Static nested vs inner</h3>
+      <table class="tbl">
+        <tr><th></th><th>static nested</th><th>inner (non-static)</th></tr>
+        <tr><td>Modifier</td><td><code>static</code></td><td>none</td></tr>
+        <tr><td>Access enclosing non-static members</td><td>via an instance only</td><td>directly</td></tr>
+        <tr><td>Needs outer instance to construct</td><td>no</td><td>yes</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><code>String</code> class</h3>
+      <ul>
+        <li>Every string literal is a <code>String</code> <b>object</b>.</li>
+        <li><b>Immutable</b> — once created, contents can't change.</li>
+        <li>To "modify": create a new <code>String</code>.</li>
+        <li>One operator: <code>+</code> for concatenation.</li>
+        <li>Common methods: <code>equals()</code>, <code>length()</code>, <code>charAt(i)</code>.</li>
+      </ul>
+<pre><code>strOb1.length();        // size in chars
+strOb1.charAt(3);       // char at index 3
+strOb1.equals(strOb2);  // content-equality</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>StringBuffer / StringBuilder</h3>
+      <ul>
+        <li>Peer classes of <code>String</code> that are <b>mutable</b>.</li>
+        <li>All normal string manipulations available — just on a different type.</li>
+        <li><code>StringBuilder</code> is the unsynchronised, faster choice for single-thread use.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Command-line arguments</h3>
+      <ul>
+        <li>Tokens after the program name on the command line.</li>
+        <li>Stored as <code>String</code>s in the <code>args</code> array of <code>main</code>.</li>
+        <li><code>args[0]</code> = first arg, etc.</li>
+      </ul>
+<pre><code>public static void main(String[] args) {
+  for (var a : args) IO.println(a);
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Varargs <code>…</code></h3>
+      <ul>
+        <li>Variable-length arguments — declare with <code>…</code>:</li>
+      </ul>
+<pre><code>static void vaTest(int... v) {
+  for (int x : v) …      // v is int[]
+}
+vaTest();           // ok
+vaTest(1, 2, 3);    // ok
+vaTest(new int[]{1,2,3});</code></pre>
+      <p>Inside the method, <code>v</code> is implicitly an <code>int[]</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Vararg restrictions</h3>
+      <ol>
+        <li>The varargs param must be the <b>last</b> declared.</li>
+        <li>A method may have at most <b>one</b> varargs parameter.</li>
+        <li>Other "normal" parameters may precede the varargs.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Vararg ambiguity</h3>
+      <p>Some overload sets are <b>inherently ambiguous</b>:</p>
+<pre><code>static void vaTest(int...        v) { … }
+static void vaTest(int n, int... v) { … }
+
+vaTest(1);   // ERROR: which one?</code></pre>
+      <p class="note">Compiler can't decide between zero-vararg and one-vararg interpretations.</p>
+    </div>
+
+    <div class="card">
+      <h3><code>var</code> with reference types</h3>
+      <ul>
+        <li><code>var</code> works for any reference type — biggest win is shortening long type names:</li>
+      </ul>
+<pre><code>var s   = "hi";              // String
+var fin = new FileInputStream("x.txt");
+// vs
+FileInputStream fin = new FileInputStream("x.txt");</code></pre>
+      <p>Initialiser still required; restrictions from Ch 3 still apply.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 8 ============================ -->
+<section id="ch8" class="chapter">
+  <div class="chapter-head">
+    <h2>§8 — Inheritance</h2>
+    <span class="lec">Lecture 08</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Inheritance basics</h3>
+      <ul>
+        <li>Use <code>extends</code> to inherit:</li>
+      </ul>
+<pre><code>class Sub extends Super {
+  // body
+}</code></pre>
+      <ul>
+        <li>Sub gets <b>all</b> superclass members + adds its own.</li>
+        <li>Sub is a <b>specialised</b> version of super.</li>
+        <li>A superclass may still be used standalone.</li>
+        <li>A subclass can itself be a superclass for another class.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Single inheritance only</h3>
+      <ul>
+        <li>One superclass per subclass — Java does <b>not</b> support multiple class inheritance.</li>
+        <li>A class cannot be its own superclass.</li>
+        <li>Multiple-inheritance-like behaviour is achieved later via <b>interfaces</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Member access &amp; inheritance</h3>
+      <ul>
+        <li>Subclass inherits all members.</li>
+        <li><b>But</b> can't access the ones declared <code>private</code> in the superclass.</li>
+        <li>Use <code>protected</code> on the parent if you want subclasses (across packages) to access.</li>
+      </ul>
+<pre><code>class A {
+  int i;          // ok in subclass
+  private int j;  // <span class="err">NOT visible in subclass</span>
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Superclass ref → subclass object</h3>
+<pre><code>BoxWeight bw = new BoxWeight(…);
+Box plain;
+plain = bw;          // legal
+plain.volume();      // ok — defined in Box
+plain.weight;        // <span class="err">ERROR — not in Box</span></code></pre>
+      <ul>
+        <li>A super-ref can hold any sub-object.</li>
+        <li>The <b>reference type</b> determines which members are visible — only superclass members.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>super</code> — form 1: call ctor</h3>
+<pre><code>class BoxWeight extends Box {
+  double weight;
+  BoxWeight(double w, double h, double d, double m) {
+    super(w, h, d);  // call Box's constructor
+    weight = m;
+  }
+}</code></pre>
+      <ul>
+        <li><code>super(args)</code> calls the immediate superclass's constructor.</li>
+        <li>Must be the <b>first statement</b> in the subclass constructor.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>super</code> — form 2: hidden member</h3>
+      <p><code>super.member</code> reaches a parent member that the subclass has hidden with the same name.</p>
+<pre><code>class A { int i; }
+class B extends A {
+  int i;             // hides A.i
+  B(int a, int b) {
+    super.i = a;     // A's i
+    i        = b;    // B's i
+  }
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Multilevel hierarchy</h3>
+      <p>Inheritance can chain to any depth.</p>
+<pre><code>class Box { … }
+class BoxWeight extends Box { … }
+class Shipment extends BoxWeight { … }</code></pre>
+      <p>Each level adds its own members; <code>super(…)</code> walks up one level at a time.</p>
+    </div>
+
+    <div class="card">
+      <h3>Constructor execution order</h3>
+      <ul>
+        <li>Constructors run <b>top-down</b>: superclass <span class="arrow">→</span> subclass.</li>
+        <li>Holds whether or not <code>super(…)</code> is explicit — because <code>super(…)</code> must be first.</li>
+        <li>If you don't call <code>super(…)</code>, the parent's <b>parameterless</b> constructor is invoked implicitly.</li>
+      </ul>
+<pre><code>new C();         // C extends B extends A
+// Output:
+// Inside A's constructor.
+// Inside B's constructor.
+// Inside C's constructor.</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Method overriding</h3>
+      <ul>
+        <li>Subclass method has the <b>same name + same signature</b> as a parent method.</li>
+        <li>A call through a subclass instance picks the <b>subclass version</b>; parent's is hidden.</li>
+        <li>Use <code>super.method()</code> in the override to call the parent's version.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Override vs overload</h3>
+      <table class="tbl">
+        <tr><th></th><th>Override</th><th>Overload</th></tr>
+        <tr><td>Where</td><td>Subclass vs superclass</td><td>Same class</td></tr>
+        <tr><td>Signatures</td><td>Identical</td><td>Different</td></tr>
+        <tr><td>Resolved</td><td>Runtime (dynamic)</td><td>Compile-time</td></tr>
+        <tr><td>Different param list?</td><td>= overload, not override</td><td>Yes (defining trait)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Dynamic method dispatch</h3>
+      <p>Aka <b>run-time polymorphism</b>.</p>
+      <ul>
+        <li>Call to an overridden method is resolved at <b>runtime</b>.</li>
+        <li>The <b>type of the object</b> (not the type of the reference) decides which version runs.</li>
+        <li>Lets a superclass reference invoke whichever sub-class behaviour is appropriate to the actual object.</li>
+      </ul>
+<pre><code>A r = new A(); r.callme();   // A's version
+r = new B();   r.callme();   // B's version
+r = new C();   r.callme();   // C's version</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Why overridden methods?</h3>
+      <ul>
+        <li>Backbone of <b>"one interface, multiple methods"</b>.</li>
+        <li>Lets a general class declare the contract; subclasses fill in the specifics.</li>
+        <li>Existing libraries can call methods on new subclasses <b>without recompiling</b> — clean abstract interface.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Abstract classes</h3>
+      <ul>
+        <li>Use <code>abstract</code> on a method <span class="arrow">→</span> no body; subclasses <b>must</b> implement.</li>
+        <li>A class with any abstract method <b>must</b> itself be declared <code>abstract</code>.</li>
+      </ul>
+<pre><code>abstract class Figure {
+  double dim1, dim2;
+  Figure(double a, double b) {…}
+  abstract double area();   // no body
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Abstract class rules</h3>
+      <ul>
+        <li><b>Cannot</b> be instantiated with <code>new</code>.</li>
+        <li><b>Cannot</b> have abstract <code>static</code> methods.</li>
+        <li><b>Cannot</b> have abstract constructors.</li>
+        <li>A subclass must either implement <b>all</b> abstract methods or also be declared abstract.</li>
+        <li><b>Can</b> still be used as a reference type — required for run-time polymorphism.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>final</code> method — no override</h3>
+      <ul>
+        <li><code>final</code> on a method blocks subclass overrides.</li>
+        <li>Compiler may inline calls <span class="arrow">→</span> performance gain.</li>
+        <li>Normal calls = <b>late binding</b> (runtime). <code>final</code> calls = <b>early binding</b> (compile time).</li>
+      </ul>
+<pre><code>class A { final void meth() {…} }
+class B extends A {
+  void meth() {}    // <span class="err">ERROR — can't override</span>
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>final</code> class — no extend</h3>
+      <ul>
+        <li><code>final</code> on a class blocks all subclassing.</li>
+        <li>Implicitly makes every method <code>final</code>.</li>
+        <li><code>abstract</code> + <code>final</code> together is <b>illegal</b> (incomplete + uninheritable = useless).</li>
+      </ul>
+<pre><code>final class A { … }
+class B extends A { … }   // <span class="err">ERROR</span></code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Three uses of <code>final</code></h3>
+      <ol>
+        <li>On a <b>field</b> <span class="arrow">→</span> constant (Ch 7).</li>
+        <li>On a <b>method</b> <span class="arrow">→</span> can't override.</li>
+        <li>On a <b>class</b> <span class="arrow">→</span> can't extend.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><code>var</code> + inheritance</h3>
+      <ul>
+        <li>A super-reference can refer to a sub-object — that's polymorphism.</li>
+        <li>But with <code>var</code>, the inferred type is the <b>declared type of the initialiser</b>, not the runtime object type.</li>
+      </ul>
+<pre><code>static MyClass getObj(int w) { … }
+var mc  = getObj(0);   // mc is MyClass
+var mc2 = getObj(1);   // still MyClass</code></pre>
+      <p class="note">If you need a more specific type, declare it explicitly instead of <code>var</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>The <code>Object</code> class</h3>
+      <ul>
+        <li>Every class <b>extends <code>Object</code></b> directly or indirectly — root of the type hierarchy.</li>
+        <li>An <code>Object</code> reference can hold <b>any</b> instance.</li>
+        <li>Arrays are objects too — an <code>Object</code> ref can hold any array.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Methods of <code>Object</code></h3>
+      <table class="tbl">
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td class="mono">Object clone()</td><td>Make a copy of the object.</td></tr>
+        <tr><td class="mono">boolean equals(Object o)</td><td>Test two objects for equality.</td></tr>
+        <tr><td class="mono">void finalize()</td><td>Called before unused object recycled. <b>Deprecated since JDK 9.</b></td></tr>
+        <tr><td class="mono">Class&lt;?&gt; getClass()</td><td>Class of the object at runtime.</td></tr>
+        <tr><td class="mono">int hashCode()</td><td>Hash of the object.</td></tr>
+        <tr><td class="mono">void notify()</td><td>Wake one thread waiting on this object.</td></tr>
+        <tr><td class="mono">void notifyAll()</td><td>Wake all threads waiting on this object.</td></tr>
+        <tr><td class="mono">String toString()</td><td>Describe the object as a string.</td></tr>
+        <tr><td class="mono">void wait()<br>void wait(long ms)<br>void wait(long ms, int ns)</td><td>Wait for another thread to act.</td></tr>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Source: Schildt, <i>Java: The Complete Reference, 12E</i> — Chapters 6–8 · Course CSE 06132133 · For exam revision only.
+  · <a href="foundations-cheatsheet.html">← Part 1 (Ch 1–5)</a>
+</footer>
+
+<script>
+  (function () {
+    var KEY = "oop-foundations-cheatsheet.mode";
+    var html = document.documentElement;
+    var toggle = document.getElementById("darkToggle");
+    var print = document.getElementById("printBtn");
+
+    function apply(mode) {
+      if (mode === "dark") {
+        html.classList.add("dark");
+        toggle.textContent = "☀ Light";
+      } else {
+        html.classList.remove("dark");
+        toggle.textContent = "🌙 Dark";
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      saved = "dark";
+    }
+    apply(saved === "dark" ? "dark" : "light");
+
+    toggle.addEventListener("click", function () {
+      var next = html.classList.contains("dark") ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+
+    print.addEventListener("click", function () { window.print(); });
+  })();
+</script>
+
+</body>
+</html>

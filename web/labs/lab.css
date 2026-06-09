@@ -1,0 +1,233 @@
+/* =============================================================
+   Per-lab page styles — extends styles.css + lecture.css
+   Adds: code-block frame, file toolbar, copy button, output box
+   ============================================================= */
+
+.lab-overview {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-text);
+}
+.lab-overview p { margin: 0 0 0.75rem; }
+
+.lab-file { display: flex; flex-direction: column; gap: 1.1rem; }
+
+.lab-what,
+.lab-why {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+.lab-what b, .lab-why b { color: var(--color-primary); }
+
+/* ---------- Code block ---------- */
+.code-block {
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  scroll-margin-top: 5.5rem;
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.9rem;
+  background: color-mix(in srgb, var(--color-text) 5%, var(--color-surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+  font-family: var(--font-body, "Inter", sans-serif);
+  font-size: 0.85rem;
+}
+
+.code-filename {
+  font-weight: 600;
+  color: var(--color-text);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.code-toolbar-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.code-action {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.32rem 0.7rem;
+  border-radius: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 15%, transparent);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.code-action:hover {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+.code-action.is-copied {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+}
+
+/* Override Prism background to match theme surface a bit */
+.code-block pre[class*="language-"] {
+  margin: 0;
+  border-radius: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+.code-block code[class*="language-"] {
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+}
+
+/* ---------- Walkthrough ---------- */
+.lab-walkthrough {
+  background: color-mix(in srgb, var(--color-primary) 4%, var(--color-surface));
+  border-left: 3px solid var(--color-primary);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.lab-walkthrough h5 {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--color-primary);
+}
+.lab-walkthrough p { margin: 0 0 0.5rem; }
+.lab-walkthrough p:last-child { margin-bottom: 0; }
+.lab-walkthrough code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.86em;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  padding: 0.08em 0.35em;
+  border-radius: 0.3em;
+}
+
+/* ---------- Output box ---------- */
+.lab-output {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
+}
+.lab-output h5 {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--color-accent);
+}
+.output-pre {
+  margin: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  color: var(--color-text);
+}
+.output-pre code {
+  font-family: inherit;
+  background: none;
+  padding: 0;
+}
+
+.lab-no-output {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+}
+
+/* ---------- Editable code area ---------- */
+.code-edit-area {
+  display: block;
+  width: 100%;
+  min-height: 12rem;
+  resize: vertical;
+  border: none;
+  outline: none;
+  padding: 1rem 1.1rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  tab-size: 4;
+  box-sizing: border-box;
+}
+.code-edit-area:focus {
+  background: color-mix(in srgb, var(--color-primary) 3%, var(--color-surface));
+}
+
+.code-run {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+.code-run:hover {
+  background: color-mix(in srgb, var(--color-primary) 80%, black);
+  color: white;
+}
+.code-run:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ---------- Run output panel ---------- */
+.run-output {
+  border-radius: 0.6rem;
+  padding: 0.8rem 1rem;
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+}
+.run-output.is-ok {
+  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 6%, var(--color-surface));
+}
+.run-output.is-error {
+  border-color: color-mix(in srgb, #d65a5a 50%, transparent);
+  background: color-mix(in srgb, #d65a5a 6%, var(--color-surface));
+}
+.run-output-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.run-output-head h5 {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--color-primary);
+}
+.run-output.is-ok .run-output-head h5 { color: var(--color-accent); }
+.run-output.is-error .run-output-head h5 { color: #d65a5a; }
+.run-output-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* ---------- Lab card grid (used on labs/index.html) ---------- */
+.lab-pair-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  color: var(--color-accent);
+  margin-left: 0.4rem;
+  letter-spacing: 0.04em;
+}

@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java OOP — Valid vs Invalid Literals &amp; Identifiers</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f3ee;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --primary: #2d5f8b;
+    --primary-soft: #d8e4ee;
+    --accent: #c97c3b;
+    --accent-soft: #f3e0cc;
+    --warn: #b03a2e;
+    --warn-soft: #f4d6d2;
+    --ok: #2f7a4b;
+    --ok-soft: #d4ead8;
+    --border: #e5e5e0;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 10px rgba(0,0,0,.04);
+  }
+  html.dark {
+    --bg: #15171a;
+    --surface: #1e2126;
+    --surface-2: #22252b;
+    --text: #e8e6e0;
+    --muted: #9a9892;
+    --primary: #6ba5d4;
+    --primary-soft: #1f3245;
+    --accent: #e09b5e;
+    --accent-soft: #3e2e1c;
+    --warn: #e07a6f;
+    --warn-soft: #3d1f1c;
+    --ok: #6dbd86;
+    --ok-soft: #1f3325;
+    --border: #2c2f35;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font: 14.5px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  code, .mono, pre {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+    font-size: 0.92em;
+  }
+  code {
+    background: var(--surface-2);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    overflow-x: auto;
+    margin: .4rem 0;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; border: 0; padding: 0; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .65rem 1.2rem;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+  }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+  .pills { display: flex; gap: .35rem; flex-wrap: wrap; flex: 1; }
+  .pills a {
+    display: inline-block;
+    padding: .25rem .65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .pills a:hover { background: var(--primary-soft); border-color: var(--primary); text-decoration: none; }
+  .pills a.x-link { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .actions { display: flex; gap: .35rem; }
+  .actions button {
+    padding: .3rem .75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .actions button:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  section.chapter { margin-top: 2rem; }
+  section.chapter:first-child { margin-top: 1rem; }
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin: 0 0 .6rem;
+    padding: .25rem .55rem;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(90deg, var(--primary-soft) 0%, transparent 80%);
+  }
+  .chapter-head h2 { font-size: 1.35rem; }
+  .chapter-head .lec { color: var(--muted); font-size: .9rem; }
+  .sub-head {
+    margin: 1.2rem 0 .4rem;
+    padding: .15rem .55rem;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 60%);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: .65rem;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .7rem .85rem .8rem;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .card.span2 { grid-column: span 2; }
+  .card.full  { grid-column: 1 / -1; }
+  @media (max-width: 700px) {
+    .card.span2 { grid-column: span 1; }
+  }
+  .card h3 {
+    font-size: .95rem;
+    color: var(--primary);
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: baseline;
+    gap: .4rem;
+  }
+  .card h3 .tag {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: .1rem .35rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .card h3 .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .card h3 .tag.ok   { background: var(--ok-soft);   color: var(--ok); }
+  .card p { margin: .2rem 0; }
+  .card ul, .card ol { margin: .2rem 0; padding-left: 1.15rem; }
+  .card li { margin: .12rem 0; }
+  .card .note {
+    color: var(--muted);
+    font-size: .85rem;
+    border-left: 2px solid var(--border);
+    padding-left: .5rem;
+    margin-top: .4rem;
+  }
+
+  table.tbl { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table.tbl th, table.tbl td {
+    text-align: left;
+    padding: .3rem .45rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.tbl th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.mono { font-family: ui-monospace, monospace; }
+  table.tbl td.verdict-ok  { color: var(--ok);   font-weight: 600; }
+  table.tbl td.verdict-bad { color: var(--warn); font-weight: 600; }
+
+  .ok  { color: var(--ok); }
+  .bad { color: var(--warn); }
+  .err { background: var(--warn-soft); color: var(--warn); padding: .05em .3em; border-radius: 3px; font-family: ui-monospace, monospace; font-size: .82rem; }
+  .good{ background: var(--ok-soft);   color: var(--ok);   padding: .05em .3em; border-radius: 3px; font-family: ui-monospace, monospace; font-size: .82rem; }
+
+  /* MCQ specific */
+  .mcq {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .85rem 1rem 1rem;
+    box-shadow: var(--shadow);
+    margin-bottom: .75rem;
+  }
+  .mcq .q-num {
+    font-size: .7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: .07em;
+  }
+  .mcq .q-text {
+    font-size: .98rem;
+    margin: .2rem 0 .55rem;
+    font-weight: 500;
+  }
+  .mcq ol.opts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .35rem;
+  }
+  @media (max-width: 600px) { .mcq ol.opts { grid-template-columns: 1fr; } }
+  .mcq ol.opts li {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .35rem .55rem;
+    cursor: pointer;
+    background: var(--surface-2);
+    transition: background .15s, border-color .15s;
+    user-select: none;
+    display: flex;
+    gap: .45rem;
+    align-items: baseline;
+  }
+  .mcq ol.opts li:hover { border-color: var(--primary); }
+  .mcq ol.opts li .letter {
+    font-weight: 700;
+    color: var(--muted);
+    font-family: ui-monospace, monospace;
+    flex: 0 0 auto;
+  }
+  .mcq.revealed ol.opts li { cursor: default; }
+  .mcq.revealed ol.opts li:hover { border-color: var(--border); }
+  .mcq.revealed ol.opts li.correct {
+    background: var(--ok-soft);
+    border-color: var(--ok);
+  }
+  .mcq.revealed ol.opts li.correct .letter { color: var(--ok); }
+  .mcq.revealed ol.opts li.picked-wrong {
+    background: var(--warn-soft);
+    border-color: var(--warn);
+  }
+  .mcq.revealed ol.opts li.picked-wrong .letter { color: var(--warn); }
+  .mcq .why {
+    margin-top: .55rem;
+    padding: .45rem .6rem;
+    background: var(--primary-soft);
+    border-left: 3px solid var(--primary);
+    border-radius: 4px;
+    font-size: .88rem;
+    display: none;
+  }
+  .mcq.revealed .why { display: block; }
+  .mcq .why b { color: var(--primary); }
+
+  .mcq-controls {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    margin: .4rem 0 1rem;
+  }
+  .mcq-controls button {
+    padding: .35rem .8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text);
+    font-size: .85rem;
+  }
+  .mcq-controls button:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .mcq-controls .score {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .mcq-controls .score b { color: var(--text); }
+
+  footer {
+    max-width: 1380px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.2rem 2rem;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f0;
+      --text: #000000; --muted: #444; --border: #bbb;
+      --primary: #234d6c; --accent: #8a5421;
+      --shadow: none;
+    }
+    html.dark {}
+    .topbar, footer, .mcq-controls { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .grid { gap: .35rem; }
+    .card { box-shadow: none; page-break-inside: avoid; }
+    section.chapter { page-break-before: auto; margin-top: 1rem; }
+    section.chapter:first-child { margin-top: 0; }
+    .chapter-head { background: none; }
+    h2, h3 { color: #234d6c !important; }
+    body { font-size: 10pt; }
+    pre, code { background: #f5f5f0 !important; }
+    a { color: inherit; }
+    .mcq { page-break-inside: avoid; }
+    .mcq .why { display: block !important; }
+    .mcq ol.opts li.correct { background: #e8f3ec !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Literals &amp; Identifiers <small>· spotting valid vs invalid · Ch 2 + Ch 3</small></div>
+  <nav class="pills" aria-label="Page sections">
+    <a href="#identifiers">Identifiers</a>
+    <a href="#literals">Literals</a>
+    <a href="#decision">Decision tree</a>
+    <a href="#mcq">MCQ drill</a>
+    <a class="x-link" href="index.html">← Hub</a>
+    <a class="x-link" href="lectures/lecture.html?n=2">Ch 2</a>
+    <a class="x-link" href="lectures/lecture.html?n=3">Ch 3</a>
+  </nav>
+  <div class="actions">
+    <button id="darkToggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button id="printBtn" type="button" aria-label="Print">🖨 Print</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ IDENTIFIERS =========================== -->
+<section id="identifiers" class="chapter">
+  <div class="chapter-head">
+    <h2>§1 — Identifiers</h2>
+    <span class="lec">Ch 2 · lexical issues</span>
+  </div>
+
+  <h3 class="sub-head">The five rules — memorise verbatim</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>What an identifier is</h3>
+      <ul>
+        <li>Name for a <b>class</b>, <b>variable</b>, or <b>method</b>.</li>
+        <li>Composed of <b>letters</b>, <b>digits</b>, <b><code>_</code></b>, or <b><code>$</code></b>.</li>
+        <li><code>$</code> allowed but <i>reserved for machine-generated code</i> by convention — don't use it yourself.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Rule 1 — first character</h3>
+      <ul>
+        <li>First character must be a <b>letter</b>, <b><code>_</code></b>, or <b><code>$</code></b>.</li>
+        <li><b>Cannot start with a digit</b> — would collide with a numeric literal.</li>
+      </ul>
+      <p><span class="good">_count</span> &nbsp; <span class="good">$x</span> &nbsp; <span class="good">a4</span></p>
+      <p><span class="err">2count</span> &nbsp; <span class="err">9lives</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Rule 2 — allowed characters</h3>
+      <ul>
+        <li>Only letters, digits, <code>_</code>, <code>$</code>.</li>
+        <li><b>No</b> hyphens, slashes, spaces, dots, operators, or any other punctuation.</li>
+      </ul>
+      <p><span class="good">this_is_ok</span> &nbsp; <span class="good">avgTemp</span></p>
+      <p><span class="err">high-temp</span> &nbsp; <span class="err">Not/ok</span> &nbsp; <span class="err">my var</span> &nbsp; <span class="err">a.b</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Rule 3 — case-sensitive</h3>
+      <p><code>VALUE</code>, <code>Value</code>, and <code>value</code> are <b>three different</b> identifiers.</p>
+      <pre><code>int Total = 1;
+int total = 2;   // legal — different name</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Rule 4 — not a keyword</h3>
+      <ul>
+        <li>Cannot be a Java <b>keyword</b> — there are <b>67</b>, of which 16 are context-sensitive.</li>
+        <li><code>const</code> and <code>goto</code> are reserved-but-unused — still illegal as identifiers.</li>
+        <li>Boolean and <code>null</code> literals (<code>true</code>, <code>false</code>, <code>null</code>) are also reserved — not usable as names.</li>
+      </ul>
+      <p><span class="err">int class = 5;</span> &nbsp; <span class="err">double null = 0;</span></p>
+      <p class="note"><b>Context-sensitive</b> keywords (<code>var</code>, <code>yield</code>, <code>record</code>, <code>sealed</code>, <code>permits</code>, the 10 module words, …) are only keywords in their feature's position — you <i>can</i> name a local variable <code>var</code>, just not a class.</p>
+    </div>
+
+    <div class="card">
+      <h3>Rule 5 — lone <code>_</code> banned (JDK 9+)</h3>
+      <ul>
+        <li>Single underscore <code>_</code> alone is a <b>reserved keyword</b> since JDK 9.</li>
+        <li><code>_</code> at start or in the middle is still fine — only the lone one is illegal.</li>
+      </ul>
+      <p><span class="err">int _ = 10;</span></p>
+      <p><span class="good">int _x = 10;</span> &nbsp; <span class="good">int __ = 10;</span> &nbsp; <span class="good">int my_value = 10;</span></p>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Spot-the-error table</h3>
+  <div class="grid">
+    <div class="card full">
+      <table class="tbl">
+        <thead>
+          <tr><th>Identifier</th><th>Verdict</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">AvgTemp</td>      <td class="verdict-ok">LEGAL</td> <td>Letters only, starts with letter.</td></tr>
+          <tr><td class="mono">count</td>        <td class="verdict-ok">LEGAL</td> <td>Pure letters.</td></tr>
+          <tr><td class="mono">a4</td>           <td class="verdict-ok">LEGAL</td> <td>Letter first, digit allowed after.</td></tr>
+          <tr><td class="mono">$test</td>        <td class="verdict-ok">LEGAL</td> <td><code>$</code> permitted as first char (discouraged style).</td></tr>
+          <tr><td class="mono">_value</td>       <td class="verdict-ok">LEGAL</td> <td>Underscore allowed at start; not a lone <code>_</code>.</td></tr>
+          <tr><td class="mono">this_is_ok</td>   <td class="verdict-ok">LEGAL</td> <td>Underscores between letters.</td></tr>
+          <tr><td class="mono">π</td>            <td class="verdict-ok">LEGAL</td> <td>Java accepts any Unicode letter — but stick to ASCII for portability.</td></tr>
+          <tr><td class="mono">2count</td>       <td class="verdict-bad">ILLEGAL</td><td>Starts with a digit.</td></tr>
+          <tr><td class="mono">high-temp</td>    <td class="verdict-bad">ILLEGAL</td><td>Hyphen — parsed as subtraction.</td></tr>
+          <tr><td class="mono">Not/ok</td>       <td class="verdict-bad">ILLEGAL</td><td>Slash — parsed as division.</td></tr>
+          <tr><td class="mono">my var</td>       <td class="verdict-bad">ILLEGAL</td><td>Space — two tokens.</td></tr>
+          <tr><td class="mono">class</td>        <td class="verdict-bad">ILLEGAL</td><td>Reserved keyword.</td></tr>
+          <tr><td class="mono">true</td>         <td class="verdict-bad">ILLEGAL</td><td>Boolean literal — reserved.</td></tr>
+          <tr><td class="mono">null</td>         <td class="verdict-bad">ILLEGAL</td><td>Null literal — reserved.</td></tr>
+          <tr><td class="mono">_</td>            <td class="verdict-bad">ILLEGAL</td><td>Lone underscore is a keyword (JDK 9+).</td></tr>
+          <tr><td class="mono">a.b</td>          <td class="verdict-bad">ILLEGAL</td><td>Dot — member access operator.</td></tr>
+          <tr><td class="mono">e-mail</td>       <td class="verdict-bad">ILLEGAL</td><td>Hyphen disqualifies it.</td></tr>
+          <tr><td class="mono">var</td>          <td class="verdict-ok">LEGAL*</td><td>Context-sensitive — fine as a local variable name; <b>not</b> as a class name.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================ LITERALS =========================== -->
+<section id="literals" class="chapter">
+  <div class="chapter-head">
+    <h2>§2 — Literals</h2>
+    <span class="lec">Ch 3 · constants written in source</span>
+  </div>
+
+  <h3 class="sub-head">Integer literals</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Four bases</h3>
+      <ul>
+        <li><b>Decimal</b> — no prefix. Digits <code>0–9</code>, first digit <b>not</b> <code>0</code> (unless the number itself is <code>0</code>).</li>
+        <li><b>Octal</b> — leading <code>0</code>. Only digits <b><code>0–7</code></b>.</li>
+        <li><b>Hex</b> — prefix <code>0x</code> / <code>0X</code>. Digits <code>0–9 a–f A–F</code>.</li>
+        <li><b>Binary</b> — prefix <code>0b</code> / <code>0B</code> (JDK 7+). Digits <code>0</code>, <code>1</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Long literal — suffix <code>L</code></h3>
+      <ul>
+        <li>Append <code>L</code> (or lowercase <code>l</code> — but <code>L</code> is safer, lowercase looks like <code>1</code>).</li>
+        <li>Required when the value <b>exceeds the <code>int</code> range</b> (±2.1 × 10⁹).</li>
+      </ul>
+      <p><span class="good">long big = 9223372036854775807L;</span></p>
+      <p><span class="err">long big = 9999999999;</span> &nbsp; <span class="muted">(too big for <code>int</code> — needs <code>L</code>)</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Underscore separator (JDK 7+)</h3>
+      <ul>
+        <li>Allowed only <b>between two digits</b>. Multiple in a row OK.</li>
+        <li><b>Not</b> at start, end, next to the type suffix, or next to a decimal point / base prefix.</li>
+      </ul>
+      <p><span class="good">123_456_789</span> &nbsp; <span class="good">0b1101_0101</span> &nbsp; <span class="good">123___456</span></p>
+      <p><span class="err">_123</span> &nbsp; <span class="err">123_</span> &nbsp; <span class="err">123_L</span> &nbsp; <span class="err">3._14</span> &nbsp; <span class="err">0_x12</span></p>
+    </div>
+
+    <div class="card span2">
+      <h3>Spot-the-error: integer literals</h3>
+      <table class="tbl">
+        <thead><tr><th>Literal</th><th>Verdict</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">42</td>          <td class="verdict-ok">LEGAL</td>   <td>Plain decimal.</td></tr>
+          <tr><td class="mono">0</td>           <td class="verdict-ok">LEGAL</td>   <td>The number zero (octal <code>0</code> = decimal <code>0</code>).</td></tr>
+          <tr><td class="mono">042</td>         <td class="verdict-ok">LEGAL</td>   <td>Octal — equals decimal <b>34</b>, not 42!</td></tr>
+          <tr><td class="mono">09</td>          <td class="verdict-bad">ILLEGAL</td><td>Leading <code>0</code> = octal, but <code>9</code> isn't an octal digit.</td></tr>
+          <tr><td class="mono">0x1F</td>        <td class="verdict-ok">LEGAL</td>   <td>Hex 31.</td></tr>
+          <tr><td class="mono">0xG1</td>        <td class="verdict-bad">ILLEGAL</td><td><code>G</code> is not a hex digit (a–f only).</td></tr>
+          <tr><td class="mono">0b1010</td>      <td class="verdict-ok">LEGAL</td>   <td>Binary 10.</td></tr>
+          <tr><td class="mono">0b1021</td>      <td class="verdict-bad">ILLEGAL</td><td>Only <code>0</code>/<code>1</code> in binary.</td></tr>
+          <tr><td class="mono">9999999999</td>  <td class="verdict-bad">ILLEGAL</td><td>Exceeds <code>int</code> range — needs <code>L</code> suffix.</td></tr>
+          <tr><td class="mono">9999999999L</td> <td class="verdict-ok">LEGAL</td>   <td>Long literal.</td></tr>
+          <tr><td class="mono">123_456</td>     <td class="verdict-ok">LEGAL</td>   <td>Underscore between digits.</td></tr>
+          <tr><td class="mono">_123</td>        <td class="verdict-bad">ILLEGAL</td><td>Leading underscore — and looks like an identifier.</td></tr>
+          <tr><td class="mono">123_</td>        <td class="verdict-bad">ILLEGAL</td><td>Trailing underscore.</td></tr>
+          <tr><td class="mono">100_L</td>       <td class="verdict-bad">ILLEGAL</td><td>Underscore adjacent to type suffix.</td></tr>
+          <tr><td class="mono">0_x12</td>       <td class="verdict-bad">ILLEGAL</td><td>Underscore inside the base prefix.</td></tr>
+          <tr><td class="mono">0x_FF</td>       <td class="verdict-bad">ILLEGAL</td><td>Underscore right after <code>0x</code> — must follow a digit.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Floating-point literals</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Default type is <code>double</code></h3>
+      <ul>
+        <li>A bare FP literal (<code>3.14</code>) is <b><code>double</code></b>.</li>
+        <li><b><code>F</code> / <code>f</code></b> suffix → <code>float</code>.</li>
+        <li><code>D</code> / <code>d</code> suffix → <code>double</code> (optional, redundant).</li>
+      </ul>
+      <p><span class="good">float pi = 3.14f;</span></p>
+      <p><span class="err">float pi = 3.14;</span> &nbsp; <span class="muted">(double → float needs cast or <code>f</code>)</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Scientific notation</h3>
+      <ul>
+        <li><code>E</code> / <code>e</code> followed by an optionally-signed decimal exponent.</li>
+        <li>Examples: <code>6.022E23</code>, <code>314159E-05</code>, <code>2e+100</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Hex FP — uses <code>P</code></h3>
+      <ul>
+        <li><code>0x</code> mantissa + <code>P</code>/<code>p</code> + power-of-two exponent.</li>
+        <li><code>0x12.2P2</code> = 18.125 × 4 = <b>72.5</b>.</li>
+        <li><b>No</b> octal or binary FP literals exist.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Spot-the-error: FP literals</h3>
+      <table class="tbl">
+        <thead><tr><th>Literal</th><th>Verdict</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">2.0</td>        <td class="verdict-ok">LEGAL</td>   <td><code>double</code>.</td></tr>
+          <tr><td class="mono">.5</td>         <td class="verdict-ok">LEGAL</td>   <td>Leading dot OK — equals 0.5.</td></tr>
+          <tr><td class="mono">5.</td>         <td class="verdict-ok">LEGAL</td>   <td>Trailing dot OK — equals 5.0.</td></tr>
+          <tr><td class="mono">3.14f</td>      <td class="verdict-ok">LEGAL</td>   <td><code>float</code>.</td></tr>
+          <tr><td class="mono">3.14F</td>      <td class="verdict-ok">LEGAL</td>   <td><code>float</code> — case doesn't matter.</td></tr>
+          <tr><td class="mono">6.022E23</td>   <td class="verdict-ok">LEGAL</td>   <td>Scientific.</td></tr>
+          <tr><td class="mono">2e+100</td>     <td class="verdict-ok">LEGAL</td>   <td>Signed exponent.</td></tr>
+          <tr><td class="mono">0x1.8P3</td>    <td class="verdict-ok">LEGAL</td>   <td>Hex FP.</td></tr>
+          <tr><td class="mono">9_423_497.1_0_9</td><td class="verdict-ok">LEGAL</td><td>Underscores between digits both sides of point.</td></tr>
+          <tr><td class="mono">3.14d</td>      <td class="verdict-ok">LEGAL</td>   <td><code>double</code> — <code>d</code> suffix is redundant but valid.</td></tr>
+          <tr><td class="mono">3._14</td>      <td class="verdict-bad">ILLEGAL</td><td>Underscore adjacent to decimal point.</td></tr>
+          <tr><td class="mono">3.14_</td>      <td class="verdict-bad">ILLEGAL</td><td>Trailing underscore.</td></tr>
+          <tr><td class="mono">3.14_f</td>     <td class="verdict-bad">ILLEGAL</td><td>Underscore adjacent to type suffix.</td></tr>
+          <tr><td class="mono">0b1.1</td>      <td class="verdict-bad">ILLEGAL</td><td>No binary FP.</td></tr>
+          <tr><td class="mono">01.5</td>       <td class="verdict-ok">LEGAL</td>   <td>Decimal FP — leading <code>0</code> doesn't make FP octal.</td></tr>
+          <tr><td class="mono">2E</td>         <td class="verdict-bad">ILLEGAL</td><td>Exponent letter without digits after.</td></tr>
+          <tr><td class="mono">.</td>          <td class="verdict-bad">ILLEGAL</td><td>Lone dot — needs digits on at least one side.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Character literals</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Single quotes — exactly one char</h3>
+      <ul>
+        <li>One character (or one escape) inside <b>single quotes</b>.</li>
+        <li>Empty <code>''</code> is illegal — must contain something.</li>
+        <li><code>"a"</code> with double quotes is a <code>String</code>, not a <code>char</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Escape sequences</h3>
+      <ul>
+        <li><code>\'</code> single quote · <code>\"</code> double quote · <code>\\</code> backslash</li>
+        <li><code>\n</code> newline · <code>\r</code> CR · <code>\t</code> tab · <code>\b</code> backspace · <code>\f</code> form feed</li>
+        <li><code>\s</code> space (JDK 15+)</li>
+        <li><b><code>\ddd</code></b> — octal: backslash + <b>exactly 3</b> octal digits.</li>
+        <li><b><code>\uxxxx</code></b> — Unicode hex: <code>\u</code> + <b>exactly 4</b> hex digits.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Spot-the-error: char literals</h3>
+      <table class="tbl">
+        <thead><tr><th>Literal</th><th>Verdict</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">'A'</td>          <td class="verdict-ok">LEGAL</td>   <td>Plain char.</td></tr>
+          <tr><td class="mono">'@'</td>          <td class="verdict-ok">LEGAL</td>   <td>Any printable char.</td></tr>
+          <tr><td class="mono">'\n'</td>         <td class="verdict-ok">LEGAL</td>   <td>Newline escape.</td></tr>
+          <tr><td class="mono">'\\'</td>         <td class="verdict-ok">LEGAL</td>   <td>Single backslash via escape.</td></tr>
+          <tr><td class="mono">'\''</td>         <td class="verdict-ok">LEGAL</td>   <td>Escaped single quote.</td></tr>
+          <tr><td class="mono">'&#92;u0061'</td>    <td class="verdict-ok">LEGAL</td>   <td>Unicode escape for <code>'a'</code> — exactly 4 hex digits.</td></tr>
+          <tr><td class="mono">'\141'</td>       <td class="verdict-ok">LEGAL</td>   <td>Octal escape for <code>'a'</code>.</td></tr>
+          <tr><td class="mono">''</td>           <td class="verdict-bad">ILLEGAL</td><td>Empty char literal.</td></tr>
+          <tr><td class="mono">'AB'</td>         <td class="verdict-bad">ILLEGAL</td><td>More than one char.</td></tr>
+          <tr><td class="mono">'\u61'</td>       <td class="verdict-bad">ILLEGAL</td><td>Unicode escape needs exactly 4 hex digits.</td></tr>
+          <tr><td class="mono">'\u006G'</td>     <td class="verdict-bad">ILLEGAL</td><td><code>G</code> not a hex digit.</td></tr>
+          <tr><td class="mono">'\'</td>          <td class="verdict-bad">ILLEGAL</td><td>Lone backslash — not a complete escape.</td></tr>
+          <tr><td class="mono">"A"</td>          <td class="verdict-bad">ILLEGAL*</td><td>Legal string, but <b>not</b> a char literal — won't fit a <code>char</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">String literals</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Double quotes — single line</h3>
+      <ul>
+        <li>Sequence of chars inside <b>double quotes</b>.</li>
+        <li>Must be on a <b>single source line</b> — embed <code>\n</code> for a newline inside.</li>
+        <li>Empty <code>""</code> is legal (zero-length string).</li>
+      </ul>
+      <p><span class="good">"Hello"</span> &nbsp; <span class="good">"two\nlines"</span> &nbsp; <span class="good">"\"quoted\""</span> &nbsp; <span class="good">""</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Text blocks (JDK 15+)</h3>
+      <ul>
+        <li>Open with <b><code>"""</code></b>, then <b>newline</b>, then content, then <code>"""</code>.</li>
+        <li>Common leading whitespace stripped automatically.</li>
+        <li>Useful for embedding multi-line JSON / SQL / HTML.</li>
+      </ul>
+<pre><code>String msg = """
+        line one
+        line two""";</code></pre>
+    </div>
+
+    <div class="card span2">
+      <h3>Spot-the-error: string literals</h3>
+      <table class="tbl">
+        <thead><tr><th>Literal</th><th>Verdict</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">"hello"</td>          <td class="verdict-ok">LEGAL</td>   <td>Plain string.</td></tr>
+          <tr><td class="mono">""</td>               <td class="verdict-ok">LEGAL</td>   <td>Empty string — different from <code>null</code>.</td></tr>
+          <tr><td class="mono">"line\nbreak"</td>    <td class="verdict-ok">LEGAL</td>   <td>Newline via escape.</td></tr>
+          <tr><td class="mono">"\"quoted\""</td>     <td class="verdict-ok">LEGAL</td>   <td>Embedded double quotes via escape.</td></tr>
+          <tr><td class="mono">'hello'</td>          <td class="verdict-bad">ILLEGAL</td><td>Single quotes — would be a multi-char char literal.</td></tr>
+          <tr><td class="mono">"line<br>break"</td>  <td class="verdict-bad">ILLEGAL</td><td>Raw newline in source — must use <code>\n</code> or a text block.</td></tr>
+          <tr><td class="mono">"unterminated</td>    <td class="verdict-bad">ILLEGAL</td><td>Missing closing quote.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Boolean &amp; null literals</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>Boolean — only two values</h3>
+      <ul>
+        <li>Exactly <code>true</code> and <code>false</code>. <b>All lowercase.</b></li>
+        <li><b>Not</b> numeric — <code>1</code> and <code>0</code> don't convert.</li>
+      </ul>
+      <p><span class="good">boolean ok = true;</span></p>
+      <p><span class="err">boolean ok = 1;</span> &nbsp; <span class="err">boolean ok = TRUE;</span> &nbsp; <span class="err">boolean ok = "true";</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Null literal</h3>
+      <ul>
+        <li><code>null</code> — single literal, all lowercase.</li>
+        <li>Assignable only to a <b>reference</b> variable. Not to a primitive.</li>
+      </ul>
+      <p><span class="good">String s = null;</span></p>
+      <p><span class="err">int n = null;</span> &nbsp; <span class="err">String s = NULL;</span></p>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ============================ DECISION TREE ========================== -->
+<section id="decision" class="chapter">
+  <div class="chapter-head">
+    <h2>§3 — Quick decision tree</h2>
+    <span class="lec">Walk this in your head on every exam token</span>
+  </div>
+
+  <div class="grid">
+    <div class="card span2">
+      <h3>Is this token an identifier?</h3>
+      <ol>
+        <li>First char a letter, <code>_</code>, or <code>$</code>? &nbsp;<span class="bad">No → reject (digit-leading or symbol).</span></li>
+        <li>All other chars letters / digits / <code>_</code> / <code>$</code>? &nbsp;<span class="bad">No → reject (hyphen, dot, slash, space, etc).</span></li>
+        <li>Is it a Java keyword (incl. <code>true</code> / <code>false</code> / <code>null</code> / <code>const</code> / <code>goto</code>)? &nbsp;<span class="bad">Yes → reject.</span></li>
+        <li>Is it the lone <code>_</code>? &nbsp;<span class="bad">Yes → reject (JDK 9+).</span></li>
+        <li>Otherwise <span class="ok">LEGAL</span>.</li>
+      </ol>
+    </div>
+
+    <div class="card span2">
+      <h3>Is this token a literal?</h3>
+      <ol>
+        <li>Surrounded by <code>"</code>…<code>"</code>? → <b>String</b>. Single line + balanced quotes? &nbsp;<span class="ok">Legal.</span></li>
+        <li>Surrounded by <code>'</code>…<code>'</code>? → <b>char</b>. Exactly one char or escape inside? &nbsp;<span class="ok">Legal.</span></li>
+        <li>Is it <code>true</code>, <code>false</code>, or <code>null</code>? → <b>boolean / null</b>.</li>
+        <li>Has a decimal point, exponent (<code>e</code>/<code>E</code>/<code>p</code>/<code>P</code>), or <code>f</code>/<code>F</code>/<code>d</code>/<code>D</code> suffix? → <b>floating-point</b>.</li>
+        <li>Otherwise it's an <b>integer</b>. Inspect prefix:
+          <ul>
+            <li><code>0x</code>/<code>0X</code> → hex (digits 0–9 a–f).</li>
+            <li><code>0b</code>/<code>0B</code> → binary (digits 0–1).</li>
+            <li>Leading <code>0</code> + more digits → octal (digits 0–7 only — <code>09</code> is illegal!).</li>
+            <li>Else decimal.</li>
+          </ul>
+        </li>
+        <li>Underscores: only between two digits. Suffix <code>L</code>/<code>l</code> if it overflows <code>int</code>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================ MCQ ========================== -->
+<section id="mcq" class="chapter">
+  <div class="chapter-head">
+    <h2>§4 — MCQ drill (15 questions)</h2>
+    <span class="lec">Click any option to reveal the answer + reasoning</span>
+  </div>
+
+  <div class="mcq-controls">
+    <button id="revealAll">Reveal all answers</button>
+    <button id="resetAll">Reset</button>
+    <span class="score">Answered <b id="answered">0</b> / <b>15</b> &nbsp;·&nbsp; Correct <b id="correct">0</b></span>
+  </div>
+
+  <div id="mcqList"></div>
+</section>
+
+</main>
+
+<footer>
+  Source: Schildt, <i>Java: The Complete Reference, 12E</i> — Chapter 2 (lexical issues, identifiers, keywords) + Chapter 3 (literals).
+  · <a href="index.html">Back to study hub</a>
+  · <a href="lectures/lecture.html?n=2">Open Ch 2</a>
+  · <a href="lectures/lecture.html?n=3">Open Ch 3</a>
+</footer>
+
+<script>
+  // -------- dark-mode toggle (shared key with foundations cheatsheet) --------
+  (function () {
+    var KEY = "oop-foundations-cheatsheet.mode";
+    var html = document.documentElement;
+    var toggle = document.getElementById("darkToggle");
+    var print = document.getElementById("printBtn");
+
+    function apply(mode) {
+      if (mode === "dark") {
+        html.classList.add("dark");
+        toggle.textContent = "☀ Light";
+      } else {
+        html.classList.remove("dark");
+        toggle.textContent = "🌙 Dark";
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      saved = "dark";
+    }
+    apply(saved === "dark" ? "dark" : "light");
+
+    toggle.addEventListener("click", function () {
+      var next = html.classList.contains("dark") ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+    print.addEventListener("click", function () { window.print(); });
+  })();
+
+  // ----------------------------- MCQ engine -----------------------------
+  var QUESTIONS = [
+    {
+      q: "Which of the following is a <b>legal</b> Java identifier?",
+      opts: ["<code>2count</code>", "<code>$test</code>", "<code>my-var</code>", "<code>_</code>"],
+      ans: 1,
+      why: "Identifiers may not start with a digit (<code>2count</code>), may not contain hyphens (<code>my-var</code>), and a lone <code>_</code> is a reserved keyword since JDK 9. <code>$</code> is permitted as the first character."
+    },
+    {
+      q: "Which identifier is <b>illegal</b>?",
+      opts: ["<code>_value</code>", "<code>$amount</code>", "<code>class</code>", "<code>value2</code>"],
+      ans: 2,
+      why: "<code>class</code> is a reserved keyword. The other three obey all five identifier rules."
+    },
+    {
+      q: "Which of these names will the compiler reject as an identifier?",
+      opts: ["<code>true</code>", "<code>True</code>", "<code>truely</code>", "<code>tRuE</code>"],
+      ans: 0,
+      why: "<code>true</code> (lowercase) is a boolean literal — reserved. Java is case-sensitive, so <code>True</code>, <code>tRuE</code>, and <code>truely</code> are just ordinary identifiers."
+    },
+    {
+      q: "What is the value of <code>int x = 042;</code>?",
+      opts: ["42", "34", "26", "compile error"],
+      ans: 1,
+      why: "The leading <code>0</code> makes it an octal literal: 4×8 + 2 = <b>34</b>."
+    },
+    {
+      q: "Which integer literal is <b>illegal</b>?",
+      opts: ["<code>0x1F</code>", "<code>0b1010</code>", "<code>09</code>", "<code>123_456</code>"],
+      ans: 2,
+      why: "<code>09</code> is parsed as octal (leading <code>0</code>) but <code>9</code> is not an octal digit (0–7 only). The other three are valid hex, binary, and decimal-with-underscore literals."
+    },
+    {
+      q: "Which underscore use in a numeric literal is <b>legal</b>?",
+      opts: ["<code>_100</code>", "<code>100_</code>", "<code>10_0</code>", "<code>100_L</code>"],
+      ans: 2,
+      why: "Underscores must sit between two digits. Leading (<code>_100</code>), trailing (<code>100_</code>), and adjacent-to-suffix (<code>100_L</code>) underscores are all illegal."
+    },
+    {
+      q: "Which declaration <b>compiles</b>?",
+      opts: ["<code>float pi = 3.14;</code>", "<code>float pi = 3.14f;</code>", "<code>boolean ok = 1;</code>", "<code>int n = null;</code>"],
+      ans: 1,
+      why: "Bare <code>3.14</code> is a <code>double</code> and won't fit a <code>float</code> without a cast or <code>f</code> suffix. <code>boolean</code> is not numeric. <code>null</code> can only be assigned to a reference type."
+    },
+    {
+      q: "Which is a <b>valid</b> char literal?",
+      opts: ["<code>'AB'</code>", "<code>''</code>", "<code>'\\u0041'</code>", "<code>\"A\"</code>"],
+      ans: 2,
+      why: "<code>'\\u0041'</code> is the Unicode escape for <code>'A'</code>. <code>'AB'</code> is too many chars; <code>''</code> is empty; <code>\"A\"</code> uses double quotes — that's a <code>String</code>, not a <code>char</code>."
+    },
+    {
+      q: "How many hex digits does the <code>\\u</code> Unicode escape require?",
+      opts: ["2", "3", "4", "Any number"],
+      ans: 2,
+      why: "<code>\\uxxxx</code> is exactly <b>4 hex digits</b>. (Octal <code>\\ddd</code> is exactly 3 octal digits.)"
+    },
+    {
+      q: "Which floating-point literal is <b>illegal</b>?",
+      opts: ["<code>.5</code>", "<code>5.</code>", "<code>0b1.1</code>", "<code>6.022E23</code>"],
+      ans: 2,
+      why: "There are no binary (or octal) floating-point literals. The other three forms — leading dot, trailing dot, scientific — are all permitted."
+    },
+    {
+      q: "Which string literal is <b>illegal</b>?",
+      opts: ["<code>\"\"</code>", "<code>\"line\\nbreak\"</code>", "A string broken across two source lines without using <code>\\n</code>", "<code>\"\\\"hi\\\"\"</code>"],
+      ans: 2,
+      why: "A string literal must be on a single source line — to span lines, embed <code>\\n</code> or use a text block (<code>\"\"\"</code>, JDK 15+). Empty strings, escape sequences, and embedded escaped quotes are all valid."
+    },
+    {
+      q: "Which long literal is written <b>correctly</b>?",
+      opts: ["<code>9999999999</code>", "<code>9999999999L</code>", "<code>L9999999999</code>", "<code>9999999999_L</code>"],
+      ans: 1,
+      why: "The value exceeds <code>int</code> range — needs the <b>trailing</b> <code>L</code> suffix. No prefix form, and underscores cannot sit next to the suffix."
+    },
+    {
+      q: "Which option is a <b>legal</b> identifier in Java?",
+      opts: ["<code>high-temp</code>", "<code>my var</code>", "<code>this_is_ok</code>", "<code>9lives</code>"],
+      ans: 2,
+      why: "<code>this_is_ok</code> uses only letters and underscores and starts with a letter. The hyphen, embedded space, and leading digit each disqualify the others."
+    },
+    {
+      q: "<code>var</code> is used as a name. Where is it <b>illegal</b>?",
+      opts: ["As a local variable name", "As a method parameter name", "As a field name", "As a class name"],
+      ans: 3,
+      why: "<code>var</code> is a <b>context-sensitive</b> keyword — only reserved in the local-variable type-inference position. It can still name local variables, parameters, and fields, but cannot name a class, interface, enum, annotation, or generic type parameter."
+    },
+    {
+      q: "Which of these is a valid <b>boolean</b> literal in Java?",
+      opts: ["<code>0</code>", "<code>FALSE</code>", "<code>false</code>", "<code>\"false\"</code>"],
+      ans: 2,
+      why: "Java's only boolean literals are the lowercase keywords <code>true</code> and <code>false</code>. There is no numeric-to-boolean conversion, no <code>FALSE</code> alias, and a quoted <code>\"false\"</code> is a <code>String</code>."
+    }
+  ];
+
+  var listEl = document.getElementById("mcqList");
+  var answeredEl = document.getElementById("answered");
+  var correctEl = document.getElementById("correct");
+  var stats = { answered: 0, correct: 0, picks: {} };
+
+  function letterOf(i) { return String.fromCharCode(65 + i); }
+
+  function refreshScore() {
+    answeredEl.textContent = stats.answered;
+    correctEl.textContent  = stats.correct;
+  }
+
+  QUESTIONS.forEach(function (q, qi) {
+    var div = document.createElement("div");
+    div.className = "mcq";
+    div.id = "q" + (qi + 1);
+
+    var opts = q.opts.map(function (opt, oi) {
+      return '<li data-i="' + oi + '"><span class="letter">' + letterOf(oi) + '.</span><span>' + opt + '</span></li>';
+    }).join("");
+
+    div.innerHTML =
+      '<div class="q-num">Question ' + (qi + 1) + ' of ' + QUESTIONS.length + '</div>' +
+      '<div class="q-text">' + q.q + '</div>' +
+      '<ol class="opts">' + opts + '</ol>' +
+      '<div class="why"><b>Answer: ' + letterOf(q.ans) + '.</b> ' + q.why + '</div>';
+
+    div.querySelectorAll("li").forEach(function (li) {
+      li.addEventListener("click", function () {
+        if (div.classList.contains("revealed")) return;
+        var pick = parseInt(li.getAttribute("data-i"), 10);
+        stats.picks[qi] = pick;
+        stats.answered++;
+        if (pick === q.ans) {
+          stats.correct++;
+        } else {
+          li.classList.add("picked-wrong");
+        }
+        div.querySelectorAll("li").forEach(function (other, oi) {
+          if (oi === q.ans) other.classList.add("correct");
+        });
+        div.classList.add("revealed");
+        refreshScore();
+      });
+    });
+
+    listEl.appendChild(div);
+  });
+
+  document.getElementById("revealAll").addEventListener("click", function () {
+    QUESTIONS.forEach(function (q, qi) {
+      var div = document.getElementById("q" + (qi + 1));
+      if (div.classList.contains("revealed")) return;
+      div.classList.add("revealed");
+      div.querySelectorAll("li").forEach(function (li, oi) {
+        if (oi === q.ans) li.classList.add("correct");
+      });
+    });
+  });
+
+  document.getElementById("resetAll").addEventListener("click", function () {
+    stats = { answered: 0, correct: 0, picks: {} };
+    QUESTIONS.forEach(function (q, qi) {
+      var div = document.getElementById("q" + (qi + 1));
+      div.classList.remove("revealed");
+      div.querySelectorAll("li").forEach(function (li) {
+        li.classList.remove("correct");
+        li.classList.remove("picked-wrong");
+      });
+    });
+    refreshScore();
+  });
+</script>
+
+</body>
+</html>

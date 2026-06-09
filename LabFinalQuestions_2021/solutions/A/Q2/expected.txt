@@ -1,0 +1,12 @@
+Start
+ABC==ABC
+10
+15
+25
+Welcome Java
+2
+6
+6
+XYZXYZ
+25
+50

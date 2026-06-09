@@ -1,0 +1,296 @@
+Object Oriented Programming
+Language (JAVA)
+
+                           Lecture 04
+
+Course Code: CSE 06132133              Credit: 3.0
+Chapter 4: Operators
+Arithmetic Operators                                   Operator  Result
+                                                       +         Addition (also unary plus)
+The operands of the arithmetic operators must          н         Subtraction (also unary minus)
+be of a numeric type. You cannot use them on           *         Multiplication
+boolean types, but you can use them on char            /         Division
+types, since the char type in Java is, essentially, a  %         Modulus
+subset of int.                                         ++        Increment
+                                                       +=        Addition assignment
+Remember that when the division operator is            н=        Subtraction assignment
+applied to an integer type, there will be no           *=        Multiplication assignment
+fractional component attached to the result.           /=        Division assignment
+                                                       %=        Modulus assignment
+                                                       нн        Decrement
+The Modulus Operator
+
+                      Output:
+                      x mod 10 = 2
+                      y mod 10 = 2.25
+Arithmetic Compound Assignment Operators
+
+ There are compound assignment operators for all of the arithmetic, binary operators. Thus, any
+      statement of the form
+
+var = var op expression;  var op= expression;
+
+a = a + 4;                a += 4;
+Increment and Decrement
+
+ The ++ and the н н are Java's increment and decrement operators. The increment operator
+      increases its operand by one. The decrement operator decreases its operand by one.
+
+x = x + 1;  x++;  x = x - 1;  x--;
+
+ These operators are unique in that they can appear both in postfix form, where they follow the
+      operand as just shown, and prefix form, where they precede the operand.
+The Bitwise Operators                                    Operator  Result
+                                                         ~         Bitwise unary NOT
+   Java defines several bitwise operators that           &         Bitwise AND
+        can be applied to the integer types: long, int,  |         Bitwise OR
+        short, char, and byte.                           ^         Bitwise exclusive OR
+                                                         >>        Shift right
+                                                         >>>       Shift right zero fill
+                                                         <<        Shift left
+                                                         &=        Bitwise AND assignment
+                                                         |=        Bitwise OR assignment
+                                                         ^=        Bitwise exclusive OR assignment
+                                                         >>=       Shift right assignment
+                                                         >>>=      Shift right zero fill assignment
+                                                         <<=       Shift left assignment
+ Internal Representation Of Integers & Negative Numbers
+
+ All of the integer types are represented by binary numbers of varying bit widths. For example, the byte value
+      for 42 in binary is 00101010, where each position represents a power of two, starting with 20 at the
+      rightmost bit. The next bit position to the left would be 21, or 2, continuing toward the left with 22, or 4, then
+      8, 16, 32, and so on. So 42 has 1 bits set at positions 1, 3, and 5 (counting from 0 at the right); thus, 42 is the
+      sum of 21 + 23 + 25, which is 2 + 8 + 32.
+
+ All of the integer types (except char) are signed integers. This means that they can represent negative values
+      as well as positive ones. Java uses an encoding known as two's complement, which means that negative
+      numbers are represented by inverting (changing 1's to 0's and vice versa) all of the bits in a value, then adding
+      1 to the result. For example, н42 is represented by inverting all of the bits in 42, or 00101010, which yields
+      11010101, then adding 1, which results in 11010110, or н42. To decode a negative number, first invert all of
+      the bits, then add 1. For example, н42, or 11010110 inverted, yields 00101001, or 41, so when you add 1 you
+      get 42.
+The Bitwise Logical Operators
+
+A  B  A|B A&B A^B ~A
+
+0  0  0  0  0  1
+
+1  0  1  0  1  0
+
+0  1  1  0  1  1
+
+1  1  1  1  0  0
+The Bitwise NOT
+
+ Also called the bitwise complement, the unary NOT operator, ~, inverts all of the bits of its operand.
+      For example, the number 42, which has the following bit pattern:
+
+becomes  00101010
+         11010101
+The Bitwise AND
+
+   The AND operator, &, produces a 1 bit if both operands are also 1. A zero is produced in all other
+        cases. Here is an example:
+
+                         00101010 42
+                         00001111 15
+                         _____________
+                         00001010 10
+The Bitwise OR
+
+   The OR operator, |, combines bits such that if either of the bits in the operands is a 1, then the
+        resultant bit is a 1, as shown here:
+
+                         00101010 42
+                         00001111 15
+                         _____________
+                         00101111 47
+The Bitwise XOR
+
+   The XOR operator, ^, combines bits such that if exactly one operand is 1, then the result is 1.
+        Otherwise, the result is zero.
+
+                         00101010 42
+                         00001111 15
+                         _____________
+                         00100101 37
+The Left Shift
+
+ The left shift operator, <<, shifts all of the bits in a value to the left a specified number of times. It
+
+has this general form:  value << num
+
+ For each shift left, the high-order bit is shifted out (and lost), and a zero is brought in on the right.
+
+                                      Output:
+                                      Original value of a: 64
+                                      i and b: 256 0
+The Left Shift
+
+                Output:
+                536870908
+                1073741816
+                2147483632
+                -32
+The Right Shift
+
+ The right shift operator, >>, shifts all of the bits in a value to the right a specified number of times.
+
+Its general form is shown here:  value >> num
+
+ When you are shifting right, the top (leftmost) bits exposed by the right shift are filled in with the
+
+previous contents of the top bit. This is called sign extension and serves to preserve the sign of
+
+negative numbers when you shift them right.
+
+00100011 35                      11111000 н8
+>> 2                             >> 1
+00001000 8                       11111100 н4
+
+ It is interesting to note that if you shift н1 right, the result always remains н1, since sign extension
+      keeps bringing in more ones in the high-order bits.
+The Unsigned Right Shift
+
+   Java's unsigned, shift-right operator, >>>, which always shifts zeros into the high-order bit.
+
+11111111 11111111 11111111 11111111  н1 in binary as an int
+>>>24                                255 in binary as an int
+00000000 00000000 00000000 11111111
+Bitwise Operator Compound Assignments
+
+   All of the binary bitwise operators have a compound form similar to that of the algebraic operators,
+        which combines the assignment with the bitwise operation.
+        a = a >> 4;
+        a >>= 4;
+
+        a = a | b;
+        a |= b;
+Relational Operators
+
+ The relational operators determine the relationship that one operand has to the other.
+
+Operator              Result
+==                    Equal to
+!=                    Not equal to
+>                     Greater than
+<                     Less than
+>=                    Greater than or equal to
+<=                    Less than or equal to
+Boolean Logical Operators                       Operator  Result
+                                                &         Logical AND
+   The Boolean logical operators shown here     |         Logical OR
+        operate only on boolean operands.       ^         Logical XOR (exclusive OR)
+                                                ||        Short-circuit OR
+   All of the binary logical operators combine  &&        Short-circuit AND
+        two boolean values to form a resultant  !         Logical unary NOT
+        boolean value.                          &=        AND assignment
+                                                |=        OR assignment
+                                                ^=        XOR assignment
+                                                ==        Equal to
+                                                !=        Not equal to
+                                                ?:        Ternary if-then-else
+Boolean Logical Operators
+
+ A      B     A|B    A&B    A^B     !A
+
+FALSE  FALSE  FALSE  FALSE  FALSE  TRUE
+TRUE   FALSE  TRUE   FALSE  TRUE   FALSE
+FALSE  TRUE   TRUE   FALSE  TRUE   TRUE
+TRUE   TRUE   TRUE   TRUE   FALSE  FALSE
+Short-Circuit Logical Operators
+
+ Java provides two interesting Boolean operators, which are secondary versions of the Boolean AND and
+      OR operators and are commonly known as short-circuit logical operators.
+
+ If you use the || and && forms, rather than the | and & forms of these operators, Java will not bother to
+      evaluate the right-hand operand when the outcome of the expression can be determined by the left
+      operand alone.
+
+if (denom != 0 && num / denom > 10)
+
+ It is standard practice to use the short-circuit forms of AND and OR in cases involving Boolean logic.
+      However, there are exceptions to this rule. For example, consider the following statement:
+
+if(c==1 & e++ < 100) d = 100;  because we want to increment e on each if test
+The Assignment Operator
+
+ The assignment operator is the single equal sign, =.
+
+ It has this general form:  var = expression;
+
+ Here, the type of var must be compatible with the type of expression.
+
+ The assignment operator does have one interesting attribute that you may not be familiar with: it allows
+
+you to create a chain of assignments. For example, consider this fragment:
+
+      int x, y, z;
+      x = y = z = 100; // set x, y, and z to 100
+ This fragment sets the variables x, y, and z to 100 using a single statement. This works because the = is an
+      operator that yields the value of the right-hand expression. Thus, the value of z = 100 is 100, which is then
+      assigned to y, which in turn is assigned to x. Using a "chain of assignment" is an easy way to set a group of
+      variables to a common value.
+The ? Operator
+
+   Java includes a special ternary (three-way) operator that can replace certain types of if-then-else
+        statements. This operator is the ?
+
+   The ? has this general form: expression1 ? expression2 : expression3
+   Here, expression1 can be any expression that evaluates to a boolean value. If expression1 is true,
+
+        then expression2 is evaluated; otherwise, expression3 is evaluated. The result of the ? operation is
+        that of the expression evaluated. Both expression2 and expression3 are required to return the same
+        (or compatible) type, which can't be void.
+
+        ratio = denom == 0 ? 0 : num / denom;
+Operator Precedence
+
+   Next Table (4-1 in book) shows the order of precedence for Java operators, from highest to
+        lowest. Operators in the same row are equal in precedence.
+
+   In binary operations, the order of evaluation is left to right (except for assignment, which
+        evaluates right to left).
+
+   Although they are technically separators, the [ ], ( ), and . can also act like operators. In that
+        capacity, they would have the highest precedence.
+
+   Also, notice the arrow operator (->). It is used in lambda expressions.
+Highest
+
+++ (postfix) н н (postfix)
+
+++ (prefix) н н (prefix)    ~  !   + (unary) н (unary) (type-cast)
+
+*        /                  %
+
++        н
+A F>e> w Wor>d>>s Abou<t< Strings
+
+>        >=                 <  <=  instanceof
+
+==       !=
+
+&
+
+^             The Precedence of the Java Operators
+|
+
+&&
+
+||
+
+?:
+
+->
+
+=        op=
+
+Lowest
+Using Parentheses
+
+  Parentheses raise the precedence of the operations that are inside them.
+                           a >> b + 3
+                           a >> (b + 3)
+                           (a >> b) + 3
+

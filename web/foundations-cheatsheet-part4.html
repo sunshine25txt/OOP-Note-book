@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java OOP — Cheat Sheet Part 4 (Ch 11–12)</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f3ee;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --primary: #2d5f8b;
+    --primary-soft: #d8e4ee;
+    --accent: #c97c3b;
+    --accent-soft: #f3e0cc;
+    --warn: #b03a2e;
+    --warn-soft: #f4d6d2;
+    --ok: #2f7a4b;
+    --ok-soft: #d4ead8;
+    --border: #e5e5e0;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 10px rgba(0,0,0,.04);
+  }
+  html.dark {
+    --bg: #15171a;
+    --surface: #1e2126;
+    --surface-2: #22252b;
+    --text: #e8e6e0;
+    --muted: #9a9892;
+    --primary: #6ba5d4;
+    --primary-soft: #1f3245;
+    --accent: #e09b5e;
+    --accent-soft: #3e2e1c;
+    --warn: #e07a6f;
+    --warn-soft: #3d1f1c;
+    --ok: #6dbd86;
+    --ok-soft: #1f3325;
+    --border: #2c2f35;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font: 14.5px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  code, .mono, pre {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+    font-size: 0.92em;
+  }
+  code {
+    background: var(--surface-2);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    overflow-x: auto;
+    margin: .4rem 0;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; border: 0; padding: 0; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .65rem 1.2rem;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+  }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+  .pills { display: flex; gap: .35rem; flex-wrap: wrap; flex: 1; }
+  .pills a {
+    display: inline-block;
+    padding: .25rem .65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .pills a:hover { background: var(--primary-soft); border-color: var(--primary); text-decoration: none; }
+  .pills a.x-link { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .actions { display: flex; gap: .35rem; }
+  .actions button {
+    padding: .3rem .75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .actions button:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  section.chapter { margin-top: 2rem; }
+  section.chapter:first-child { margin-top: 1rem; }
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin: 0 0 .6rem;
+    padding: .25rem .55rem;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(90deg, var(--primary-soft) 0%, transparent 80%);
+  }
+  .chapter-head h2 { font-size: 1.35rem; }
+  .chapter-head .lec { color: var(--muted); font-size: .9rem; }
+  .sub-head {
+    margin: 1.2rem 0 .4rem;
+    padding: .15rem .55rem;
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 60%);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: .65rem;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .7rem .85rem .8rem;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .card.span2 { grid-column: span 2; }
+  .card.span3 { grid-column: span 3; }
+  .card.full { grid-column: 1 / -1; }
+  @media (max-width: 700px) {
+    .card.span2, .card.span3 { grid-column: span 1; }
+  }
+  .card h3 {
+    font-size: .95rem;
+    color: var(--primary);
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: baseline;
+    gap: .4rem;
+  }
+  .card h3 .tag {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: .1rem .35rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .card h3 .tag.warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+  .card p { margin: .2rem 0; }
+  .card ul, .card ol {
+    margin: .2rem 0;
+    padding-left: 1.15rem;
+  }
+  .card li { margin: .1rem 0; }
+  .card .note {
+    color: var(--muted);
+    font-size: .85rem;
+    border-left: 2px solid var(--border);
+    padding-left: .5rem;
+    margin-top: .4rem;
+  }
+
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  table.tbl th, table.tbl td {
+    text-align: left;
+    padding: .25rem .4rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.tbl th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.mono { font-family: ui-monospace, monospace; }
+
+  .hl { background: var(--accent-soft); padding: .05em .3em; border-radius: 3px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--warn); text-decoration: line-through; }
+  .arrow { color: var(--accent); font-weight: 700; }
+  .err { background: var(--warn-soft); color: var(--warn); padding: .05em .3em; border-radius: 3px; font-family: ui-monospace, monospace; font-size: .82rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+  .chip {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+  }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+
+  .state-diagram {
+    font-family: ui-monospace, monospace;
+    font-size: .82rem;
+    line-height: 1.5;
+    color: var(--muted);
+    padding: .25rem 0;
+    white-space: pre;
+  }
+  .state-diagram b { color: var(--primary); }
+
+  footer {
+    max-width: 1380px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.2rem 2rem;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f0;
+      --text: #000000; --muted: #444; --border: #bbb;
+      --primary: #234d6c; --accent: #8a5421;
+      --shadow: none;
+    }
+    html.dark {}
+    .topbar, footer { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .grid { gap: .35rem; }
+    .card { box-shadow: none; page-break-inside: avoid; }
+    section.chapter { page-break-before: auto; margin-top: 1rem; }
+    section.chapter:first-child { margin-top: 0; }
+    .chapter-head { background: none; }
+    h2, h3 { color: #234d6c !important; }
+    body { font-size: 10pt; }
+    pre, code { background: #f5f5f0 !important; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Cheat-Sheet · Part 4 <small>· Ch 11–12 · Threads, Enums, Annotations</small></div>
+  <nav class="pills" aria-label="Chapter sections">
+    <a href="#ch11">11 · Multithreading</a>
+    <a href="#ch12">12 · Enums, Autoboxing, Annotations</a>
+    <a class="x-link" href="foundations-cheatsheet.html">← P1</a>
+    <a class="x-link" href="foundations-cheatsheet-part2.html">← P2</a>
+    <a class="x-link" href="foundations-cheatsheet-part3.html">← P3</a>
+  </nav>
+  <div class="actions">
+    <button id="darkToggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button id="printBtn" type="button" aria-label="Print">🖨 Print</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ CHAPTER 11 =========================== -->
+<section id="ch11" class="chapter">
+  <div class="chapter-head">
+    <h2>§11 — Multithreaded Programming</h2>
+    <span class="lec">Lecture 11</span>
+  </div>
+
+  <h3 class="sub-head">Foundations</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>What's multithreading</h3>
+      <ul>
+        <li>Java has <b>built-in</b> thread support.</li>
+        <li>A multithreaded program has 2+ parts running <b>concurrently</b>.</li>
+        <li>Each part = a <b>thread</b>; each thread = a separate path of execution.</li>
+        <li>Specialised form of multitasking.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Process vs thread multitasking</h3>
+      <table class="tbl">
+        <tr><th></th><th>Process-based</th><th>Thread-based</th></tr>
+        <tr><td>Smallest scheduled unit</td><td>Process (program)</td><td>Thread (in a program)</td></tr>
+        <tr><td>Weight</td><td>Heavyweight</td><td>Lightweight</td></tr>
+        <tr><td>Address space</td><td>Separate per process</td><td>Shared in same process</td></tr>
+        <tr><td>Communication (IPC vs ITC)</td><td>Expensive, limited</td><td>Inexpensive</td></tr>
+        <tr><td>Context switch</td><td>Costly</td><td>Lower cost</td></tr>
+        <tr><td>Granularity</td><td>Whole programs</td><td>Tasks within a program</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Single-threaded model + limits</h3>
+      <ul>
+        <li>Event loop polls a queue, dispatches handlers.</li>
+        <li>Until handler returns, <b>nothing else</b> runs.</li>
+        <li>One slow handler dominates the system.</li>
+        <li>If the thread blocks <span class="arrow">→</span> the whole program freezes.</li>
+        <li>CPU time wasted while idle.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Java's advantage</h3>
+      <ul>
+        <li>No single polling loop required.</li>
+        <li>One thread blocks <span class="arrow">→</span> only that thread pauses.</li>
+        <li>Other threads keep running.</li>
+        <li>Idle time (network/IO) becomes productive.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Threads + CPU</h3>
+      <ul>
+        <li><b>Single core</b> — threads share CPU; each gets a time-slice; not truly simultaneous.</li>
+        <li><b>Multi core</b> — threads can run in parallel.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Thread states &amp; priorities</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>5 lifecycle states (overview)</h3>
+      <ul>
+        <li><b>Running</b> — on CPU now.</li>
+        <li><b>Ready</b> — waiting for CPU.</li>
+        <li><b>Blocked</b> — waiting for a resource.</li>
+        <li><b>Suspended</b> — paused, can resume.</li>
+        <li><b>Terminated</b> — finished, can't resume.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3><code>Thread.State</code> enum</h3>
+      <table class="tbl">
+        <tr><th>Value</th><th>Meaning</th></tr>
+        <tr><td><code>NEW</code></td><td>Not yet started.</td></tr>
+        <tr><td><code>RUNNABLE</code></td><td>Running or ready to run.</td></tr>
+        <tr><td><code>BLOCKED</code></td><td>Waiting to acquire a lock.</td></tr>
+        <tr><td><code>WAITING</code></td><td>Suspended via untimed <code>wait()</code>/<code>join()</code>.</td></tr>
+        <tr><td><code>TIMED_WAITING</code></td><td>Suspended for a fixed time (<code>sleep</code>, timed <code>wait</code>/<code>join</code>).</td></tr>
+        <tr><td><code>TERMINATED</code></td><td>Finished.</td></tr>
+      </table>
+<pre class="state-diagram">       <b>NEW</b>
+        │
+        ▼
+<b>BLOCKED</b> ◀─▶ <b>RUNNABLE</b> ◀─▶ <b>WAITING</b> / <b>TIMED_WAITING</b>
+              │
+              ▼
+        <b>TERMINATED</b></pre>
+    </div>
+
+    <div class="card">
+      <h3>Priorities</h3>
+      <ul>
+        <li>Integer; <b>doesn't make a thread run faster</b>.</li>
+        <li>Decides who gets CPU next when scheduler picks.</li>
+        <li>Constants on <code>Thread</code>:
+          <code>MIN_PRIORITY = 1</code>,
+          <code>NORM_PRIORITY = 5</code>,
+          <code>MAX_PRIORITY = 10</code>.</li>
+        <li><code>setPriority(int)</code> / <code>getPriority()</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Context switching</h3>
+      <ul>
+        <li><b>Voluntary</b> — running thread releases CPU via <code>yield()</code>, <code>sleep()</code>, or by blocking.</li>
+        <li><b>Preemption</b> — higher-priority thread becomes ready and immediately preempts a lower-priority one.</li>
+      </ul>
+      <p class="note">Preemptive scheduling is platform-dependent — call <code>yield()</code> in non-preemptive environments for fairness; don't rely on blocking to guarantee fairness.</p>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Creating threads</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Two foundations</h3>
+      <ul>
+        <li><b><code>Thread</code> class</b> — represents a thread.</li>
+        <li><b><code>Runnable</code> interface</b> — declares <code>void run()</code>.</li>
+      </ul>
+      <p>Every thread is created by either implementing <code>Runnable</code> or extending <code>Thread</code>.</p>
+    </div>
+
+    <div class="card span2">
+      <h3><code>Thread</code> method essentials</h3>
+      <table class="tbl">
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td class="mono">getName()</td><td>Thread's name.</td></tr>
+        <tr><td class="mono">getPriority()</td><td>Current priority.</td></tr>
+        <tr><td class="mono">isAlive()</td><td><code>true</code> if running.</td></tr>
+        <tr><td class="mono">join()</td><td>Wait for it to terminate.</td></tr>
+        <tr><td class="mono">run()</td><td>Entry point — what the thread does.</td></tr>
+        <tr><td class="mono">sleep(ms)</td><td>Pause current thread (static).</td></tr>
+        <tr><td class="mono">start()</td><td>Begin execution; calls <code>run()</code> on the new thread.</td></tr>
+        <tr><td class="mono">currentThread()</td><td>Reference to thread executing now (static).</td></tr>
+        <tr><td class="mono">setName / setPriority</td><td>Configure.</td></tr>
+        <tr><td class="mono">getState()</td><td><code>Thread.State</code> at moment of call.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>The main thread</h3>
+      <ul>
+        <li>Auto-created by JVM when program starts.</li>
+        <li>Spawns child threads.</li>
+        <li>Often the <b>last to finish</b>.</li>
+        <li>Reference: <code>Thread.currentThread()</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>sleep()</code></h3>
+<pre><code>static void sleep(long ms) throws InterruptedException
+static void sleep(long ms, int ns) throws InterruptedException</code></pre>
+      <ul>
+        <li>Suspends the <b>current</b> thread.</li>
+        <li>Throws <code>InterruptedException</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Implement <code>Runnable</code> (preferred)</h3>
+<pre><code>class MyJob implements Runnable {
+  public void run() {
+    // thread code
+  }
+}
+
+Thread t = new Thread(new MyJob(), "Worker");
+t.start();</code></pre>
+      <ul>
+        <li>Class is free to <code>extend</code> something else.</li>
+        <li>Pass instance to <code>Thread(Runnable, String)</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Extend <code>Thread</code></h3>
+<pre><code>class MyThread extends Thread {
+  MyThread(String name) { super(name); }
+  public void run() { … }
+}
+
+new MyThread("Worker").start();</code></pre>
+      <p>Use only when you need to override other <code>Thread</code> methods (rare).</p>
+    </div>
+
+    <div class="card">
+      <h3>Which approach?</h3>
+      <ul>
+        <li>Both override <code>run()</code>.</li>
+        <li>Java has <b>single inheritance</b> — extending <code>Thread</code> uses up your one slot.</li>
+        <li><b>Default to <code>Runnable</code></b> — keeps class hierarchy clean.</li>
+        <li>Extend <code>Thread</code> only when modifying <code>Thread</code> behaviour.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Multiple threads</h3>
+      <ol>
+        <li>Create multiple <code>Runnable</code> instances.</li>
+        <li>Wrap each in a new <code>Thread</code>.</li>
+        <li>Call <code>start()</code> on each.</li>
+      </ol>
+      <p>Each runs the same <code>run()</code> body concurrently with its own state.</p>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Coordination &amp; status</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3><code>isAlive()</code> vs <code>join()</code></h3>
+      <table class="tbl">
+        <tr><th></th><th><code>isAlive()</code></th><th><code>join()</code></th></tr>
+        <tr><td>Returns</td><td><code>boolean</code></td><td><code>void</code></td></tr>
+        <tr><td>Blocking?</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Purpose</td><td>Status check</td><td>Synchronisation — wait for end</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Timed <code>join()</code></h3>
+<pre><code>final void join() throws InterruptedException
+final void join(long ms) throws InterruptedException
+final void join(long ms, int ns) throws InterruptedException</code></pre>
+      <p>Returns when target finishes <b>or</b> timeout expires — whichever first.</p>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Synchronization</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Why sync</h3>
+      <ul>
+        <li>Multiple threads accessing shared data <span class="arrow">→</span> need <b>controlled access</b>.</li>
+        <li>Without it: <b>race condition</b> — order unpredictable, data corrupted.</li>
+        <li>Goal: only one thread mutates at a time, data stays consistent.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Monitor concept</h3>
+      <ul>
+        <li><b>Mutual-exclusion lock.</b></li>
+        <li><b>Every Java object</b> has an implicit monitor.</li>
+        <li>Only one thread can own a monitor at a time.</li>
+        <li>Others must wait.</li>
+        <li><b>Reentrant</b> — a thread already holding the lock can re-enter.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Race condition</h3>
+<pre><code>class Counter { int count = 0;
+  public void increment() { count++; }
+}
+// 2 threads × 1000 increments → final ≠ 2000
+// e.g. 1931 (some increments lost)</code></pre>
+      <p class="note"><code>count++</code> is read-modify-write — three steps that interleave.</p>
+    </div>
+
+    <div class="card">
+      <h3>Synchronized methods</h3>
+<pre><code>public synchronized void increment() {
+  count++;
+}</code></pre>
+      <ul>
+        <li>Thread acquires the <b>object's</b> monitor on entry.</li>
+        <li>Other threads calling <i>any</i> synchronised method on the <b>same instance</b> wait.</li>
+        <li>Monitor released on return.</li>
+        <li>Result: counter stops losing increments.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Synchronized blocks</h3>
+<pre><code>synchronized (objRef) {
+  // critical section
+}</code></pre>
+      <ul>
+        <li>Acquires the monitor of <code>objRef</code>.</li>
+        <li>Use when you can't modify the class (third-party).</li>
+        <li>Finer-grained than method-level.</li>
+        <li>Common form: <code>synchronized(this) { … }</code>.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Inter-thread communication</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Why polling fails</h3>
+      <ul>
+        <li>Producer-consumer needs to wait for a condition.</li>
+        <li>Spinning in a loop wastes CPU.</li>
+        <li>Java provides built-in messaging via <code>Object</code> methods.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>wait</code> / <code>notify</code> / <code>notifyAll</code></h3>
+<pre><code>final void wait() throws InterruptedException
+final void notify()
+final void notifyAll()</code></pre>
+      <ul>
+        <li>Defined in <b><code>Object</code></b> — every object has them.</li>
+        <li><b>Must be called inside a synchronised context</b> (method or block).</li>
+        <li>Timed <code>wait(ms)</code> / <code>wait(ms, ns)</code> also exist.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>How <code>wait</code> works</h3>
+      <ol>
+        <li>Calling thread <b>releases</b> the object's monitor.</li>
+        <li>Enters waiting state.</li>
+        <li>Sleeps until another thread calls <code>notify()</code> or <code>notifyAll()</code> on same object.</li>
+        <li>Reacquires the monitor before continuing.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3><code>notify</code> vs <code>notifyAll</code></h3>
+      <ul>
+        <li><b><code>notify()</code></b> — wakes <b>one</b> waiting thread (which one is unspecified).</li>
+        <li><b><code>notifyAll()</code></b> — wakes <b>all</b> waiting threads; only one acquires the monitor; others wait again.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Spurious wakeup + best practice</h3>
+      <p>A waiting thread may wake up <b>without any notify call</b> — rare but real.</p>
+<pre><code>synchronized (obj) {
+  while (!condition) {
+    obj.wait();   // <span class="arrow">always inside while</span>
+  }
+  // proceed
+}</code></pre>
+      <p>Loop re-checks the condition <span class="arrow">→</span> protects against spurious wakeups + wrong-thread notifications.</p>
+    </div>
+
+    <div class="card">
+      <h3>Producer-consumer pattern</h3>
+<pre><code>class Q {
+  int n;  boolean valueSet = false;
+  synchronized int get() {
+    while (!valueSet) wait();
+    valueSet = false;
+    notify();
+    return n;
+  }
+  synchronized void put(int n) {
+    while (valueSet) wait();
+    this.n = n;
+    valueSet = true;
+    notify();
+  }
+}</code></pre>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Hazards: deadlock + obsolete control</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Deadlock <span class="tag warn">freeze</span></h3>
+      <ul>
+        <li>2+ threads each hold a lock and wait for one another forever.</li>
+        <li>Circular dependency.</li>
+      </ul>
+      <p><b>Scenario:</b></p>
+      <ol>
+        <li>Thread A locks X, then needs Y.</li>
+        <li>Thread B locks Y, then needs X.</li>
+        <li>Both block; neither releases. <span class="err">Stuck.</span></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Why deadlock is hard</h3>
+      <ul>
+        <li>Timing-dependent — may not appear in testing.</li>
+        <li>Can involve &gt; 2 threads, &gt; 2 locks.</li>
+        <li>Threads block, CPU low, <b>no exception</b>.</li>
+        <li>Program just appears to <b>freeze</b>.</li>
+        <li>Doesn't resolve automatically.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>suspend()</code> / <code>resume()</code> / <code>stop()</code> <span class="tag warn">deprecated</span></h3>
+      <p>All on <code>Thread</code>; <code>@Deprecated(forRemoval=true)</code>. <b>Do not use.</b></p>
+      <ul>
+        <li><b><code>suspend</code></b> — doesn't release locks <span class="arrow">→</span> deadlock risk.</li>
+        <li><b><code>resume</code></b> — depends on <code>suspend</code> <span class="arrow">→</span> unusable.</li>
+        <li><b><code>stop</code></b> — kills mid-update <span class="arrow">→</span> corrupted shared data; releases locks abruptly.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Modern safe shutdown</h3>
+<pre><code>class MyThread implements Runnable {
+  private volatile boolean running = true;
+
+  public void run() {
+    while (running) {
+      // do work
+    }
+  }
+  public void stopThread() { running = false; }
+}</code></pre>
+      <ul>
+        <li>Thread polls a flag and exits gracefully.</li>
+        <li>Or use <code>interrupt()</code> + check <code>Thread.interrupted()</code>.</li>
+        <li>Prevents deadlock + data corruption.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">State queries &amp; factory pattern</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3><code>getState()</code> — for monitoring only</h3>
+      <ul>
+        <li>Returns a <code>Thread.State</code> snapshot.</li>
+        <li>Value can change <b>immediately</b> after the call.</li>
+        <li><b>Don't</b> use it for synchronisation logic.</li>
+        <li>Useful for: debugging, monitoring, profiling.</li>
+      </ul>
+<pre><code>if (thrd.getState() == Thread.State.RUNNABLE) { … }</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Factory method for threads</h3>
+<pre><code>public static NewThread createAndStart() {
+  NewThread t = new NewThread();
+  t.t.start();
+  return t;
+}
+
+// Usage:
+NewThread nt = NewThread.createAndStart();</code></pre>
+      <ul>
+        <li>Static method that constructs + starts in one step.</li>
+        <li>Cleaner than separate <code>new</code> + <code>start()</code> at every call site.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 12 =========================== -->
+<section id="ch12" class="chapter">
+  <div class="chapter-head">
+    <h2>§12 — Enumerations, Autoboxing &amp; Annotations</h2>
+    <span class="lec">Lecture 12</span>
+  </div>
+
+  <h3 class="sub-head">Enumerations</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Enumeration basics</h3>
+      <ul>
+        <li>List of <b>named constants</b> defining a new data type + its legal values.</li>
+        <li>An enum object can hold <b>only</b> values from the list.</li>
+        <li>Created with the <code>enum</code> keyword.</li>
+      </ul>
+<pre><code>enum Apple {
+  Jonathan, GoldenDel, RedDel, Winesap, Cortland
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Constants are self-typed</h3>
+      <ul>
+        <li>Each constant is implicitly <code>public static final</code>.</li>
+        <li>Type = the enclosing enum (<b>self-typed</b>).</li>
+        <li>Each constant is itself an <b>object</b> of the enum type.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Declaring + assigning</h3>
+<pre><code>Apple ap;
+ap = Apple.RedDel;     // no `new` needed</code></pre>
+      <ul>
+        <li>Variable used like a primitive declaration.</li>
+        <li>Only assignable to constants of the enum.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Comparison + <code>switch</code></h3>
+<pre><code>if (ap == Apple.GoldenDel) …       // == ok
+
+switch (ap) {
+  case Jonathan: …
+  case Winesap:  …
+}</code></pre>
+      <p class="note">Cases must be unqualified constants from the same enum as the switch expression.</p>
+    </div>
+
+    <div class="card">
+      <h3><code>values()</code> + <code>valueOf()</code></h3>
+<pre><code>public static enum-type[] values()
+public static enum-type  valueOf(String s)</code></pre>
+      <ul>
+        <li><code>values()</code> — array of all constants (good for <code>for-each</code>).</li>
+        <li><code>valueOf("Winesap")</code> — returns the matching constant.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Enums are class types</h3>
+      <ul>
+        <li>An enum can have <b>constructors, fields, methods</b>; can <b>implement interfaces</b>.</li>
+        <li>You don't use <code>new</code>, but otherwise behaves like a class.</li>
+        <li>Constructor runs <b>once per constant</b> when the constant is created.</li>
+        <li>Each constant has its own copy of any instance variables.</li>
+      </ul>
+<pre><code>enum Apple {
+  Jonathan(10), GoldenDel(9), RedDel(12);
+  private int price;
+  Apple(int p) { price = p; }
+  int getPrice() { return price; }
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Enum restrictions</h3>
+      <ol>
+        <li>An enum <b>can't extend</b> another class.</li>
+        <li>An enum <b>can't be a superclass</b> — no <code>extends</code> targeting an enum.</li>
+      </ol>
+      <p class="note">Reason: every enum implicitly extends <code>java.lang.Enum</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Inherited from <code>java.lang.Enum</code></h3>
+      <table class="tbl">
+        <tr><th>Method</th><th>Returns</th></tr>
+        <tr><td class="mono">final int ordinal()</td><td>Position in the list (0-based).</td></tr>
+        <tr><td class="mono">final int compareTo(E e)</td><td>&lt;0 / 0 / &gt;0 by ordinal vs <code>e</code>.</td></tr>
+        <tr><td class="mono">boolean equals(Object)</td><td><code>true</code> only if same constant of same enum.</td></tr>
+      </table>
+      <p class="note">Use <code>==</code> for equality between enum references — fastest, type-safe.</p>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Type wrappers + autoboxing</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Type wrappers</h3>
+      <p>Primitives aren't part of the object hierarchy. Wrappers encapsulate them so they can be used where an <code>Object</code> is required (collections, generics, etc.).</p>
+      <div class="chips">
+        <span class="chip">Byte</span>
+        <span class="chip">Short</span>
+        <span class="chip">Integer</span>
+        <span class="chip">Long</span>
+        <span class="chip">Float</span>
+        <span class="chip">Double</span>
+        <span class="chip">Character</span>
+        <span class="chip">Boolean</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><code>Character</code></h3>
+<pre><code>static Character valueOf(char ch)
+char           charValue()</code></pre>
+      <ul>
+        <li>Constructor <b>deprecated since JDK 9</b>, <b>marked for removal in JDK 16</b>.</li>
+        <li>Use <code>valueOf()</code> instead.</li>
+        <li><code>charValue()</code> unwraps to the primitive.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>Boolean</code></h3>
+<pre><code>static Boolean valueOf(boolean b)
+static Boolean valueOf(String s)
+boolean        booleanValue()</code></pre>
+      <p class="note">Same deprecation pattern — use <code>valueOf</code>, not <code>new Boolean(…)</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Numeric wrappers extend <code>Number</code></h3>
+      <p>Every numeric wrapper implements:</p>
+<pre><code>byte   byteValue()
+short  shortValue()
+int    intValue()
+long   longValue()
+float  floatValue()
+double doubleValue()</code></pre>
+      <p>Plus <code>static valueOf(primitive)</code> and <code>static valueOf(String) throws NumberFormatException</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Boxing / unboxing</h3>
+      <ul>
+        <li><b>Boxing</b> — wrap a primitive in its wrapper object.</li>
+        <li><b>Unboxing</b> — extract primitive from wrapper.</li>
+      </ul>
+<pre><code>Integer iOb = Integer.valueOf(100);   // manual box
+int     i   = iOb.intValue();         // manual unbox</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Autoboxing / auto-unboxing</h3>
+      <ul>
+        <li>Compiler boxes/unboxes <b>automatically</b> when needed.</li>
+        <li>No need to call <code>valueOf</code>/<code>intValue</code>.</li>
+        <li>Happens in <b>assignments, expressions, method args, return values</b>.</li>
+      </ul>
+<pre><code>Integer iOb = 100;       // auto-box
+int     i   = iOb;       // auto-unbox</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>In expressions</h3>
+<pre><code>Integer iOb = 100;
+++iOb;            // unbox → 101 → rebox
+Integer iOb2 = iOb + 33;    // unbox both, add, rebox
+int i = iOb + 33;           // unbox both, add, store as int</code></pre>
+      <p class="note">Mixing wrapper objects in arithmetic auto-unboxes them; result is reboxed only if assigned to a wrapper.</p>
+    </div>
+
+    <div class="card">
+      <h3>Warning — overhead</h3>
+      <ul>
+        <li>Don't replace primitives with wrappers everywhere.</li>
+        <li>Each box/unbox adds CPU + allocation overhead.</li>
+        <li>Use wrappers <b>only</b> where an object is genuinely required (collections, generics, nullable values).</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <h3 class="sub-head">Annotations</h3>
+  <div class="grid">
+
+    <div class="card">
+      <h3>What's an annotation</h3>
+      <ul>
+        <li>Embed <b>metadata</b> in source code.</li>
+        <li><b>Doesn't change program semantics</b>.</li>
+        <li>Used by tools at compile time, deploy time, or runtime (e.g., source generators, frameworks).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Annotation syntax</h3>
+<pre><code>@interface MyAnno {
+  String str();
+  int    val();
+}</code></pre>
+      <ul>
+        <li><code>@</code> before <code>interface</code> declares an annotation type.</li>
+        <li>Members declared as method-style (no body).</li>
+        <li>Members act like fields when applied.</li>
+        <li>Can't <code>extends</code>; all annotations implicitly extend <code>java.lang.annotation.Annotation</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Where annotations apply</h3>
+      <p>Any declaration can be annotated:</p>
+      <ul>
+        <li>classes, methods, fields, parameters, enum constants</li>
+        <li>even other annotations</li>
+        <li>locals, modules, packages</li>
+      </ul>
+      <p>Annotation precedes the declaration:</p>
+<pre><code>@MyAnno(str="Test", val=99)
+public void myMeth() { … }</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Retention policies</h3>
+      <table class="tbl">
+        <tr><th>Policy</th><th>Lifetime</th></tr>
+        <tr><td><code>SOURCE</code></td><td>In source only; discarded by compiler.</td></tr>
+        <tr><td><code>CLASS</code></td><td>Stored in <code>.class</code>, <b>not</b> visible at runtime.</td></tr>
+        <tr><td><code>RUNTIME</code></td><td>In <code>.class</code>, queryable at runtime via reflection.</td></tr>
+      </table>
+      <p>Default if unspecified: <b><code>CLASS</code></b>.</p>
+<pre><code>@Retention(RetentionPolicy.RUNTIME)
+@interface MyAnno { … }</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Reading via reflection</h3>
+      <ul>
+        <li>Reflection lives in <code>java.lang.reflect</code>.</li>
+        <li>Need a <code>Class&lt;?&gt;</code> object — get it via <code>obj.getClass()</code> or class literal <code>MyClass.class</code>.</li>
+        <li>From <code>Class</code> get <code>Method</code> / <code>Field</code> / <code>Constructor</code>.</li>
+        <li>Then call <code>getAnnotation(MyAnno.class)</code> on it.</li>
+        <li>Returns <code>null</code> if not found or not <code>RUNTIME</code>-retained.</li>
+      </ul>
+<pre><code>Method m = obj.getClass().getMethod("myMeth");
+MyAnno a = m.getAnnotation(MyAnno.class);
+String s = a.str();    // member access uses ()
+int    v = a.val();</code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>AnnotatedElement</code> interface</h3>
+      <p>Declared in <code>java.lang.reflect</code>. Implemented by <code>Class</code>, <code>Method</code>, <code>Field</code>, <code>Constructor</code>, <code>Package</code>.</p>
+      <table class="tbl">
+        <tr><th>Method</th><th>Purpose</th></tr>
+        <tr><td class="mono">getAnnotation(Class)</td><td>Single annotation by type.</td></tr>
+        <tr><td class="mono">getAnnotations()</td><td>All RUNTIME annotations.</td></tr>
+        <tr><td class="mono">getDeclaredAnnotations()</td><td>Non-inherited only.</td></tr>
+        <tr><td class="mono">isAnnotationPresent(Class)</td><td><code>boolean</code>.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Default values</h3>
+<pre><code>@interface MyAnno {
+  String str() default "test";
+  int    val() default 9000;
+}</code></pre>
+      <p>Members get their defaults when the annotation is applied without specifying a value.</p>
+    </div>
+
+    <div class="card">
+      <h3>Marker annotations</h3>
+      <ul>
+        <li>Annotation with <b>no members</b>.</li>
+        <li>Sole purpose: tag an item.</li>
+        <li>Apply without <code>()</code>: just <code>@MyMarker</code>.</li>
+        <li>Best detected via <code>isAnnotationPresent()</code>.</li>
+      </ul>
+<pre><code>@interface MyMarker {}
+
+@MyMarker
+public void myMeth() { … }</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Single-member annotations</h3>
+      <ul>
+        <li>Has exactly one member named <b><code>value</code></b>.</li>
+        <li>Apply by giving the value alone — no member name needed.</li>
+      </ul>
+<pre><code>@interface MySingle { int value(); }
+@MySingle(100)
+public void m() { … }   // shorthand for @MySingle(value=100)</code></pre>
+      <p class="note">Other members are allowed only if they have defaults; the unnamed value still binds to <code>value</code>.</p>
+    </div>
+
+    <div class="card span2">
+      <h3>9 built-in general-purpose annotations</h3>
+      <table class="tbl">
+        <tr><th>Annotation</th><th>Package</th><th>Purpose</th></tr>
+        <tr><td><code>@Override</code></td><td><code>java.lang</code></td><td>Compile error if method doesn't actually override.</td></tr>
+        <tr><td><code>@Deprecated</code></td><td><code>java.lang</code></td><td>Warn that an item is obsolete.</td></tr>
+        <tr><td><code>@FunctionalInterface</code></td><td><code>java.lang</code></td><td>Asserts the interface has exactly one abstract method.</td></tr>
+        <tr><td><code>@SafeVarargs</code></td><td><code>java.lang</code></td><td>Suppresses warnings for generic varargs.</td></tr>
+        <tr><td><code>@SuppressWarnings</code></td><td><code>java.lang</code></td><td>Silences specific compiler warnings.</td></tr>
+        <tr><td><code>@Retention</code></td><td><code>java.lang.annotation</code></td><td>Sets retention policy. Annotation-on-annotation only.</td></tr>
+        <tr><td><code>@Documented</code></td><td><code>java.lang.annotation</code></td><td>Marker — annotation should be in Javadoc. On annotations only.</td></tr>
+        <tr><td><code>@Target</code></td><td><code>java.lang.annotation</code></td><td>Restricts what kinds of declarations the annotation can apply to.</td></tr>
+        <tr><td><code>@Inherited</code></td><td><code>java.lang.annotation</code></td><td>Subclasses inherit the annotation from their superclass (class declarations only).</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3><code>@Target</code></h3>
+<pre><code>@Target({ ElementType.FIELD,
+          ElementType.LOCAL_VARIABLE })
+@interface MyAnno { … }</code></pre>
+      <ul>
+        <li>Argument is an array of <code>ElementType</code> constants.</li>
+        <li>Common values: <code>TYPE</code>, <code>METHOD</code>, <code>FIELD</code>, <code>PARAMETER</code>, <code>CONSTRUCTOR</code>, <code>LOCAL_VARIABLE</code>, <code>ANNOTATION_TYPE</code>, <code>PACKAGE</code>, <code>TYPE_USE</code>.</li>
+        <li>Without <code>@Target</code>, annotation applies anywhere.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Type annotations</h3>
+      <ul>
+        <li>Modern Java lets annotations attach to <b>type uses</b>, not just declarations.</li>
+        <li>Allowed on: method return types, the type of <code>this</code>, casts, array levels, inherited classes, <code>throws</code> clauses, generics.</li>
+        <li>Must include <code>ElementType.TYPE_USE</code> in <code>@Target</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Repeating annotations (JDK 8)</h3>
+      <ul>
+        <li>Same annotation can appear multiple times on one element.</li>
+        <li>Annotate the type with <code>@Repeatable(Container.class)</code>.</li>
+        <li>Container's <code>value</code> is an array of the repeatable type.</li>
+      </ul>
+<pre><code>@Repeatable(Roles.class)
+@interface Role { String value(); }
+
+@interface Roles { Role[] value(); }
+
+@Role("admin")
+@Role("editor")
+public void m() { … }</code></pre>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Source: Schildt, <i>Java: The Complete Reference, 12E</i> — Chapters 11–12 · Course CSE 06132133 · For exam revision only.
+  · <a href="foundations-cheatsheet.html">← Part 1 (Ch 1–5)</a>
+  · <a href="foundations-cheatsheet-part2.html">← Part 2 (Ch 6–8)</a>
+  · <a href="foundations-cheatsheet-part3.html">← Part 3 (Ch 9–10)</a>
+</footer>
+
+<script>
+  (function () {
+    var KEY = "oop-foundations-cheatsheet.mode";
+    var html = document.documentElement;
+    var toggle = document.getElementById("darkToggle");
+    var print = document.getElementById("printBtn");
+
+    function apply(mode) {
+      if (mode === "dark") {
+        html.classList.add("dark");
+        toggle.textContent = "☀ Light";
+      } else {
+        html.classList.remove("dark");
+        toggle.textContent = "🌙 Dark";
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      saved = "dark";
+    }
+    apply(saved === "dark" ? "dark" : "light");
+
+    toggle.addEventListener("click", function () {
+      var next = html.classList.contains("dark") ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+
+    print.addEventListener("click", function () { window.print(); });
+  })();
+</script>
+
+</body>
+</html>

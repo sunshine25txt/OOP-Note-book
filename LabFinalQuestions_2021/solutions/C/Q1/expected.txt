@@ -1,0 +1,14 @@
+Exam C Started
+Data C Loaded
+Main C Start
+Java=**=Java
+1:60
+2:36
+3:61
+4:23
+5:35
+6:10
+20
+35
+56
+Data C Loaded

@@ -1,0 +1,20 @@
+Exceptions Case: 0
+Starting: 0
+Exception = java.lang.ArithmeticException
+Exceptions Case: 1
+Starting: 1
+Exception = java.lang.NullPointerException
+Cause: java.lang.ArithmeticException
+Exceptions Case: 2
+Starting: 2
+Exception is java.lang.ArrayIndexOutOfBoundsException: Index Out!
+Exceptions Case: 3
+Starting: 3
+New Exception: New Exception: 0
+Exceptions Case: 4
+Starting: 4
+New Exception: New Exception: 4
+Exceptions Case: 5
+Starting: 5
+New Exception: New Exception: 5
+Exam Ended

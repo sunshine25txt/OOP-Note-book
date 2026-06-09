@@ -1,0 +1,122 @@
+22-1
+Q1) Are these valid literals for java: i) '\00' ii) 0x121ab.5abp2f ? 
+Q2) Are these valid identifiers for java i)native ii) _$_ ?
+Q3) Check the following Java Program Carefully. Find the compilation errors and specify the reasons.
+public class CompileError {
+	public static void main (String[] args) {
+		int i; i++;
+		byte b = 0b00111011;
+		b += 1;
+		b = b - 1;
+		float f = 0x121ab.4adb2f;
+		boolean b1 = (boolean)(true|false);
+		b1 = 0b101&0b100;
+		char c = 0x2f_a; c += 06;
+	}
+}
+Q4) Write the output of the following java program.
+void main() throws IOException{
+    int i = 0;
+    B1: while(i <= 10) {
+        int sum = 0; i += ++i;
+        B2: for(int j=1, k=1; j<=i; ) {
+            sum = sum + j++;
+            for(; k<5; k++) {
+                if(j % 2 != 0) continue B1;
+                sum = sum + k;
+                if(i + sum > i * 3) break B2;
+            }
+            if(j % 5 == 0) { i++; break;} }
+        System.out.println(i + " " + sum);
+    }
+}
+1 4
+3 7
+8 20
+18 20
+21-1
+Q1) Are These valid literals for java:
+i)0______0_0000 ii) 0xfffffffffffffffffL
+iii) 123_456._789_123 iv) '\ua432'
+Q2) Are these valid identifiers for Java:
+i)extend ii)_123$ iii) main iv) ABC-F
+
+Q4) Check the following java program carefully. Find the compilation erros and specify the reasos
+public class CompileError {
+	public static void main (String[] args) {
+		byte b = 0;
+		b += 1;
+		b = b - 1;
+		float f = 89.53;
+		f = f+5.0;
+		char c = b;
+	}
+}
+Q5) Write the output of the following java program.
+void main() throws IOException{
+    int i = 0;
+    B1: while(i <= 6) {
+        int sum = 0; i++;
+        B2: for(int j=1, k=1; j<=i; ) {
+            sum = sum + j++;
+            for(; k<=j; k++) {
+                if(k % 2 == 0) continue;
+                sum = sum + k;
+                if(sum > 50) break B2;
+            }
+            if(i == 3) { continue B1;} }
+        System.out.println(sum);
+    }
+}
+2
+7
+19
+24
+37
+44
+20-1
+Q1) Define True/False. If false give the correct answer.
+a) Although java bytecode differs from platform to platform, JVM is always the same on all platforms. 
+b) For java an int is 32 bits in a bit operating system, and 64 on other.
+c) In java <<< is a bitwise operator that shifts left with zero fill.
+d) JRE is a part of JVM, and JVM is a part of JDK//
+e) synchronize and $__$ are two valid identifires in Java.
+Q2)
+what should be placed so that the equations are true
+21 _ 7 = 18
+-1 _ 24 = -1
+-1 _ 24 = 255
+Q3) Check the following java program carefully. Find the compilation erros and specify the reasos
+public class CompileError {
+	public static void main (String[] args) {
+		byte b = 0;
+		b += 1;
+		b = b - 1;
+		boolean bn = true;
+		bn = (Boolean) b;
+		float f = 123.35;
+		f = f + 2.3;
+	}
+}
+Q4) 
+void main() throws IOException{
+    int i = 0;
+    B1: while(i <= 6) {
+        int sum = 0; i++;
+        B2: for(int j=1; j<=i; ) {
+            sum = sum + j++;
+            for(int k = 1; k<=j; k++) {
+                if(k % 2 == 0) continue;
+                sum = sum + k;
+                if(sum > 50) break B2;
+            }
+            if(i == 3) { continue B1;} }
+        System.out.println(sum);
+    }
+} 
+2
+8
+28
+42
+52
+52

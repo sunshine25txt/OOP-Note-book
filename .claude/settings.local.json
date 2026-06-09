@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"d:/Versity/OOP/.claude/skills\")",
+      "Bash(cp -r \"d:/Versity/OOP/skills/frontend-design\" \"d:/Versity/OOP/skills/grill-me\" \"d:/Versity/OOP/skills/improve-codebase-architecture\" \"d:/Versity/OOP/skills/theme-factory\" \"d:/Versity/OOP/.claude/skills/\")",
+      "Bash(gh repo *)",
+      "Bash(gh api *)",
+      "Bash(claude plugin *)",
+      "Read(//c/Users/mahy/.claude/plugins/**)",
+      "Read(//c/Users/mahy/.claude/**)",
+      "Bash(powershell -Command \"Get-Command node -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source\")",
+      "Bash(powershell -Command \"node --version\")",
+      "Bash(find d:\\\\\\\\Versity\\\\\\\\OOP\\\\\\\\web -maxdepth 1 -type f -name \"*.js\" -o -name \"*.html\")",
+      "Bash(node -e \"try { require\\('fs'\\).readFileSync\\('d:/Versity/OOP/web/labs/content/lab08.js', 'utf8'\\); console.log\\('lab08 readable, size:', require\\('fs'\\).statSync\\('d:/Versity/OOP/web/labs/content/lab08.js'\\).size\\); } catch\\(e\\) { console.error\\(e.message\\); }\")",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arctic-frost" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java OOP Study Hub · Labs</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lato:wght@400;700&family=Lora:wght@400;500;700&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Outfit:wght@400;500;700&family=Playfair+Display:wght@400;700&family=Raleway:wght@400;500;700&family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../bookmarks-ui.css" />
+  <link rel="stylesheet" href="../palette.css" />
+  <link rel="stylesheet" href="../lectures/lecture.css" />
+  <link rel="stylesheet" href="lab.css" />
+
+  <script>window.OOP_BASE = "../";</script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <a href="../index.html" class="brand-link" aria-label="Back to Study Hub">
+        <span class="brand-mark">{ }</span>
+        <div class="brand-text">
+          <h1>Java OOP Study Hub</h1>
+          <p class="brand-sub">Labs · Source · Edge Cases · Common Mistakes</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="controls">
+      <details id="jump-to" class="jump-to">
+        <summary aria-label="Jump to">
+          <span>Jump to</span>
+          <span class="jump-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="jump-panel"></div>
+      </details>
+
+      <button type="button" id="palette-trigger" class="palette-trigger"
+              aria-label="Open command palette (Ctrl+K)">
+        <span class="palette-trigger-ico" aria-hidden="true">⌕</span>
+        <span class="palette-trigger-label">Search</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <label class="theme-picker">
+        <span class="control-label">Theme</span>
+        <select id="theme-select" aria-label="Select theme"></select>
+      </label>
+
+      <button
+        id="mode-toggle"
+        class="mode-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <span class="mode-icon" data-icon="sun">☀</span>
+        <span class="mode-icon" data-icon="moon">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <span>Labs</span>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Lab final exam prep</p>
+      <h2 class="hero-title">Lab code, by topic.</h2>
+      <p class="hero-lede">
+        Lab 08 → 17 — every <code>.java</code> file with syntax-highlighted source,
+        per-file walkthrough, expected output, plus the edge cases and common mistakes
+        graders look for.
+      </p>
+    </section>
+
+    <section class="lectures" aria-labelledby="labs-heading">
+      <div class="section-head">
+        <h3 id="labs-heading">Labs</h3>
+        <p class="section-sub">Pick a lab to drill its source files and concept traps.</p>
+      </div>
+      <div id="lab-grid" class="lecture-grid"></div>
+    </section>
+
+    <section class="lectures" aria-labelledby="lab-pyq-heading">
+      <div class="section-head">
+        <h3 id="lab-pyq-heading">Lab Final PYQ</h3>
+        <p class="section-sub">2021 CSE 234 lab final — Sets A, B, C, with worked &amp; verified solutions.</p>
+      </div>
+      <div id="lab-pyq-grid" class="lecture-grid"></div>
+    </section>
+
+    <section class="lectures" aria-labelledby="lab-exam-heading">
+      <div class="section-head">
+        <h3 id="lab-exam-heading">Lab Exam 2022</h3>
+        <p class="section-sub">CSE 06132134 lab exams — Exam 01 (pattern printers) &amp; Exam 02 (reverse-engineer the class), Sets A–D, with JDK-verified solutions.</p>
+      </div>
+      <div id="lab-exam-grid" class="lecture-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built for <strong>Java: The Complete Reference, 12E</strong> — Herbert Schildt.</p>
+    <p class="footer-sub"><a href="../index.html">← Back to Study Hub home</a></p>
+  </footer>
+
+  <script src="../catalog.js"></script>
+  <script src="../bookmarks.js"></script>
+  <script src="../bookmarks-ui.js"></script>
+  <script src="../palette.js"></script>
+  <script src="../topbar.js"></script>
+  <script src="../bookmark-nav.js"></script>
+  <script src="../shortcuts.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    const C  = window.OOP_CATALOG;
+    const B  = window.OOPBookmarks;
+    const UI = window.OOPBookmarksUI;
+
+    const STORAGE_KEY_THEME = "oop-hub.theme";
+    const STORAGE_KEY_MODE  = "oop-hub.mode";
+    const DEFAULT_THEME = "arctic-frost";
+    const DEFAULT_MODE  = "light";
+
+    function renderThemeOptions() {
+      const select = document.getElementById("theme-select");
+      select.innerHTML = C.THEMES
+        .map(t => `<option value="${t.slug}">${t.label}</option>`)
+        .join("");
+    }
+    function applyTheme(slug) {
+      const valid = C.THEMES.some(t => t.slug === slug) ? slug : DEFAULT_THEME;
+      document.documentElement.setAttribute("data-theme", valid);
+      document.getElementById("theme-select").value = valid;
+      localStorage.setItem(STORAGE_KEY_THEME, valid);
+    }
+    function applyMode(mode) {
+      const valid = mode === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-mode", valid);
+      const btn = document.getElementById("mode-toggle");
+      btn.setAttribute("aria-label",
+        valid === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      localStorage.setItem(STORAGE_KEY_MODE, valid);
+    }
+
+    function renderLabCards() {
+      const grid = document.getElementById("lab-grid");
+      grid.innerHTML = (C.LABS || []).map(lab => {
+        const num   = String(lab.n).padStart(2, "0");
+        const ready = C.READY_LABS.has(lab.n);
+        const href  = C.hrefFor({ kind: "lab", n: lab.n });
+        const tip   = ready
+          ? "Open this lab — source code, walkthrough, expected output, edge cases, mistakes."
+          : "Coming soon.";
+        const cta = ready
+          ? `<a class="study-btn" href="${href}" title="${tip}">
+               <span>Open lab</span>
+               <span class="study-btn-arrow" aria-hidden="true">→</span>
+             </a>`
+          : `<button type="button" class="study-btn" title="${tip}" disabled>
+               <span>Open lab</span>
+               <span class="study-btn-arrow" aria-hidden="true">→</span>
+             </button>`;
+        const pairs = lab.pairsWith
+          ? `<span class="lab-pair-badge">pairs w/ Ch.${lab.pairsWith}</span>`
+          : "";
+        return `
+          <article class="lecture-card${ready ? " lecture-card-ready" : ""}"
+                   data-card-kind="lab" data-card-n="${lab.n}">
+            <div class="card-head">
+              <span class="card-badge">LAB${num}</span>
+              <div>
+                <p class="card-chapter">Lab ${lab.n}${ready ? ' · <span class="card-ready">Ready</span>' : ""}${pairs}</p>
+                <h4 class="card-title">${lab.title}</h4>
+              </div>
+            </div>
+            <p class="card-desc">${lab.desc}</p>
+            <div class="card-actions">${cta}</div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".lecture-card").forEach(card => {
+        const n = parseInt(card.dataset.cardN, 10);
+        const lab = (C.LABS || []).find(l => l.n === n);
+        if (!lab) return;
+        UI.mountStar(card, {
+          target: { kind: "lab", n },
+          labelFn: () => `Lab${String(n).padStart(2, "0")} · ${lab.title}`,
+          position: "corner",
+        });
+      });
+    }
+
+    function renderLabPyqCards() {
+      const grid = document.getElementById("lab-pyq-grid");
+      if (!grid) return;
+      grid.innerHTML = (C.LAB_PYQS || []).map(p => {
+        const ready = (C.READY_LAB_PYQS || new Set()).has(p.id);
+        const href  = C.hrefFor({ kind: "labpyq", paperId: p.id });
+        const tip   = ready
+          ? "Open the worked solutions for this lab final set."
+          : "Coming soon.";
+        const cta = ready
+          ? `<a class="study-btn" href="${href}" title="${tip}">
+               <span>Open set</span>
+               <span class="study-btn-arrow" aria-hidden="true">→</span>
+             </a>`
+          : `<button type="button" class="study-btn" title="${tip}" disabled>
+               <span>Open set</span>
+               <span class="study-btn-arrow" aria-hidden="true">→</span>
+             </button>`;
+        return `
+          <article class="lecture-card${ready ? " lecture-card-ready" : ""}"
+                   data-card-kind="labpyq" data-card-id="${p.id}">
+            <div class="card-head">
+              <span class="card-badge">LF</span>
+              <div>
+                <p class="card-chapter">Lab Final ${p.year}${ready ? ' · <span class="card-ready">Solved</span>' : ""}</p>
+                <h4 class="card-title">${p.label}</h4>
+              </div>
+            </div>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-actions">${cta}</div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".lecture-card").forEach(card => {
+        const id = card.dataset.cardId;
+        const p = (C.LAB_PYQS || []).find(x => x.id === id);
+        if (!p) return;
+        UI.mountStar(card, {
+          target: { kind: "labpyq", paperId: id },
+          labelFn: () => `Lab Final · ${p.label}`,
+          position: "corner",
+        });
+      });
+    }
+
+    function renderLabExamCards() {
+      const grid = document.getElementById("lab-exam-grid");
+      if (!grid) return;
+      grid.innerHTML = (C.LAB_EXAMS || []).map(p => {
+        const ready = (C.READY_LAB_EXAMS || new Set()).has(p.id);
+        const href  = C.hrefFor({ kind: "labpyq", paperId: p.id });
+        const tip   = ready
+          ? "Open the worked solution for this lab exam set."
+          : "Coming soon.";
+        const badge = p.id.startsWith("labexam01") ? "L1" : "L2";
+        const cta = ready
+          ? `<a class="study-btn" href="${href}" title="${tip}">
+               <span>Open set</span>
+               <span class="study-btn-arrow" aria-hidden="true">→</span>
+             </a>`
+          : `<button type="button" class="study-btn" title="${tip}" disabled>
+               <span>Open set</span>
+               <span class="study-btn-arrow" aria-hidden="true">→</span>
+             </button>`;
+        return `
+          <article class="lecture-card${ready ? " lecture-card-ready" : ""}"
+                   data-card-kind="labexam" data-card-id="${p.id}">
+            <div class="card-head">
+              <span class="card-badge">${badge}</span>
+              <div>
+                <p class="card-chapter">Lab Exam ${p.year}${ready ? ' · <span class="card-ready">Solved</span>' : ""}</p>
+                <h4 class="card-title">${p.label}</h4>
+              </div>
+            </div>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-actions">${cta}</div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".lecture-card").forEach(card => {
+        const id = card.dataset.cardId;
+        const p = (C.LAB_EXAMS || []).find(x => x.id === id);
+        if (!p) return;
+        UI.mountStar(card, {
+          target: { kind: "labpyq", paperId: id },
+          labelFn: () => `Lab Exam · ${p.label}`,
+          position: "corner",
+        });
+      });
+    }
+
+    function init() {
+      renderThemeOptions();
+      renderLabCards();
+      renderLabPyqCards();
+      renderLabExamCards();
+
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || DEFAULT_THEME;
+      const savedMode  = localStorage.getItem(STORAGE_KEY_MODE)  || DEFAULT_MODE;
+      applyTheme(savedTheme);
+      applyMode(savedMode);
+
+      document.getElementById("theme-select")
+        .addEventListener("change", e => applyTheme(e.target.value));
+      document.getElementById("mode-toggle")
+        .addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-mode");
+          applyMode(cur === "dark" ? "light" : "dark");
+        });
+
+      if (window.OOPJumpTo)      window.OOPJumpTo.mount();
+      if (window.OOPBookmarkNav) window.OOPBookmarkNav.mount("labs-home");
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+    document.getElementById("palette-trigger")
+      .addEventListener("click", () => window.OOPPalette?.open());
+  })();
+  </script>
+</body>
+</html>

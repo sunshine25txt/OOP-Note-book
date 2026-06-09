@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java OOP — Foundations Cheat Sheet (Ch 1–5)</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f3ee;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --primary: #2d5f8b;
+    --primary-soft: #d8e4ee;
+    --accent: #c97c3b;
+    --accent-soft: #f3e0cc;
+    --warn: #b03a2e;
+    --warn-soft: #f4d6d2;
+    --ok: #2f7a4b;
+    --ok-soft: #d4ead8;
+    --border: #e5e5e0;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 10px rgba(0,0,0,.04);
+  }
+  html.dark {
+    --bg: #15171a;
+    --surface: #1e2126;
+    --surface-2: #22252b;
+    --text: #e8e6e0;
+    --muted: #9a9892;
+    --primary: #6ba5d4;
+    --primary-soft: #1f3245;
+    --accent: #e09b5e;
+    --accent-soft: #3e2e1c;
+    --warn: #e07a6f;
+    --warn-soft: #3d1f1c;
+    --ok: #6dbd86;
+    --ok-soft: #1f3325;
+    --border: #2c2f35;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font: 14.5px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  code, .mono, pre {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+    font-size: 0.92em;
+  }
+  code {
+    background: var(--surface-2);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    overflow-x: auto;
+    margin: .4rem 0;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; border: 0; padding: 0; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .65rem 1.2rem;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+  }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+  .pills { display: flex; gap: .35rem; flex-wrap: wrap; flex: 1; }
+  .pills a {
+    display: inline-block;
+    padding: .25rem .65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .pills a:hover { background: var(--primary-soft); border-color: var(--primary); text-decoration: none; }
+  .actions { display: flex; gap: .35rem; }
+  .actions button {
+    padding: .3rem .75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .actions button:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+  /* Layout */
+  main { max-width: 1380px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  section.chapter { margin-top: 2rem; }
+  section.chapter:first-child { margin-top: 1rem; }
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin: 0 0 .6rem;
+    padding: .25rem .55rem;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(90deg, var(--primary-soft) 0%, transparent 80%);
+  }
+  .chapter-head h2 { font-size: 1.35rem; }
+  .chapter-head .lec { color: var(--muted); font-size: .9rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: .65rem;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .7rem .85rem .8rem;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .card.span2 { grid-column: span 2; }
+  .card.span3 { grid-column: span 3; }
+  .card.full { grid-column: 1 / -1; }
+  @media (max-width: 700px) {
+    .card.span2, .card.span3 { grid-column: span 1; }
+  }
+  .card h3 {
+    font-size: .95rem;
+    color: var(--primary);
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: baseline;
+    gap: .4rem;
+  }
+  .card h3 .tag {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: .1rem .35rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .card p { margin: .2rem 0; }
+  .card ul, .card ol {
+    margin: .2rem 0;
+    padding-left: 1.15rem;
+  }
+  .card li { margin: .1rem 0; }
+  .card .note {
+    color: var(--muted);
+    font-size: .85rem;
+    border-left: 2px solid var(--border);
+    padding-left: .5rem;
+    margin-top: .4rem;
+  }
+
+  /* Tables */
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  table.tbl th, table.tbl td {
+    text-align: left;
+    padding: .25rem .4rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.tbl th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.mono { font-family: ui-monospace, monospace; }
+
+  /* Keyword grid */
+  .kw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: .25rem;
+    margin-top: .35rem;
+  }
+  .kw {
+    text-align: center;
+    padding: .2rem .35rem;
+    border-radius: 4px;
+    font-family: ui-monospace, monospace;
+    font-size: .82rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .kw.ctx { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .kw.unused { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); text-decoration: line-through; }
+  .legend { font-size: .8rem; color: var(--muted); margin-top: .4rem; }
+  .legend span { padding: .1rem .35rem; border-radius: 3px; margin-right: .35rem; font-family: ui-monospace, monospace; font-size: .75rem; }
+  .legend .l-ctx { background: var(--accent-soft); color: var(--accent); }
+  .legend .l-unused { background: var(--warn-soft); color: var(--warn); text-decoration: line-through; }
+
+  /* Buzzword chips */
+  .chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .4rem; }
+  .chip {
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: .2rem .55rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+  }
+
+  /* Precedence ladder */
+  .prec-ladder { margin: .3rem 0 0; padding: 0; list-style: none; counter-reset: prec; }
+  .prec-ladder li {
+    counter-increment: prec;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .25rem .5rem;
+    border-bottom: 1px dashed var(--border);
+    font-family: ui-monospace, monospace;
+    font-size: .85rem;
+  }
+  .prec-ladder li::before {
+    content: counter(prec);
+    width: 1.3rem;
+    height: 1.3rem;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    font-size: .7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .prec-ladder li:last-child { border-bottom: 0; }
+
+  /* Ordered/highlighted lines */
+  .hl { background: var(--accent-soft); padding: .05em .3em; border-radius: 3px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--warn); text-decoration: line-through; }
+  .arrow { color: var(--accent); font-weight: 700; }
+
+  /* Footer */
+  footer {
+    max-width: 1380px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.2rem 2rem;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Print */
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f0;
+      --text: #000000; --muted: #444; --border: #bbb;
+      --primary: #234d6c; --accent: #8a5421;
+      --shadow: none;
+    }
+    html.dark { /* force light tokens too */ }
+    .topbar, footer { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .grid { gap: .35rem; }
+    .card { box-shadow: none; page-break-inside: avoid; }
+    section.chapter { page-break-before: auto; margin-top: 1rem; }
+    section.chapter:first-child { margin-top: 0; }
+    .chapter-head { background: none; }
+    h2, h3 { color: #234d6c !important; }
+    body { font-size: 10pt; }
+    pre, code { background: #f5f5f0 !important; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Foundations Cheat-Sheet <small>· Ch 1–5</small></div>
+  <nav class="pills" aria-label="Chapter sections">
+    <a href="#ch1">1 · History</a>
+    <a href="#ch2">2 · Overview</a>
+    <a href="#ch3">3 · Types</a>
+    <a href="#ch4">4 · Operators</a>
+    <a href="#ch5">5 · Control</a>
+  </nav>
+  <div class="actions">
+    <button id="darkToggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button id="printBtn" type="button" aria-label="Print">🖨 Print</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ CHAPTER 1 ============================ -->
+<section id="ch1" class="chapter">
+  <div class="chapter-head">
+    <h2>§1 — History &amp; Evolution of Java</h2>
+    <span class="lec">Lecture 01</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Lineage</h3>
+      <p><code>C</code> <span class="arrow">→</span> <code>C++</code> <span class="arrow">→</span> <code>Java</code></p>
+      <ul>
+        <li>Java syntax inherited from <b>C</b>.</li>
+        <li>OO features influenced by <b>C++</b>.</li>
+        <li>Java is <b>not</b> upward/downward compatible with C++; not a replacement.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Why Java existed</h3>
+      <p>Original 1991 motivation was <b>not</b> the Internet.</p>
+      <p>Need: a <b>platform-independent (architecture-neutral)</b> language for software embedded in consumer electronics — microwave ovens, remote controls.</p>
+      <p class="note">The Web only made Java's portability suddenly valuable.</p>
+    </div>
+
+    <div class="card">
+      <h3>Names &amp; dates</h3>
+      <ul>
+        <li><b>1991</b> — Conceived at Sun Microsystems by Gosling, Naughton, Warth, Frank, Sheridan.</li>
+        <li><b>18 months</b> to first working version. Code-name <b>"Oak"</b>.</li>
+        <li><b>1995</b> — Renamed <b>Java</b> and publicly announced.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Trade-offs in language design</h3>
+      <ul>
+        <li>Ease-of-use vs power</li>
+        <li>Safety vs efficiency</li>
+        <li>Rigidity vs extensibility</li>
+      </ul>
+      <p class="note">FORTRAN/BASIC/Assembly each picked one side. C was first to balance them; C++ added OO; Java added portability + safety.</p>
+    </div>
+
+    <div class="card">
+      <h3>JDK ⊃ JRE ⊃ JVM</h3>
+      <ul>
+        <li><b>JVM</b> — abstract computing machine; executes <b>bytecode</b> (class files). Platform-dependent impl.</li>
+        <li><b>JRE</b> — JVM + libraries + native-method linker + memory mgr + exception handler. Runs Java programs.</li>
+        <li><b>JDK</b> — JRE + dev tools (<code>javac</code>, <code>jar</code>, <code>javadoc</code>, <code>jlink</code>, <code>jpackage</code>, …).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Bytecode &amp; the sandbox</h3>
+      <ul>
+        <li><code>javac</code> output is <b>bytecode</b>, not native code.</li>
+        <li>JVM in control <span class="arrow">→</span> <b>sandbox</b>: restricted access to host machine.</li>
+        <li>Same <code>.class</code> file runs on any JVM <span class="arrow">→</span> <b>portability</b>.</li>
+        <li>Solves <b>security</b> + <b>portability</b> at once.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>HotSpot / JIT</h3>
+      <p>Original JVM was a pure interpreter. HotSpot adds <b>JIT</b> (Just-In-Time) compilation.</p>
+      <ul>
+        <li><b>Adaptive compiler</b> — interprets first, profiles for "hot spots", then native-compiles them on the fly.</li>
+        <li><b>Rapid memory alloc + GC</b> — fast object allocation, modern garbage collectors.</li>
+        <li><b>Thread synchronisation</b> — scales to large multiprocessor servers.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Applet timeline (dead)</h3>
+      <ul>
+        <li><b>JDK 9</b> — applets <i>deprecated</i> (still available, flagged obsolete).</li>
+        <li><b>JDK 11</b> — runtime support <b>removed</b>.</li>
+        <li><b>JDK 17</b> — entire Applet API <b>deprecated for removal</b>.</li>
+      </ul>
+      <p class="note">Replaced by <code>jlink</code> (JDK 9 — runtime image) and <code>jpackage</code> (JDK 16 — installer).</p>
+    </div>
+
+    <div class="card">
+      <h3>Servlets</h3>
+      <ul>
+        <li>Small Java program that runs on the <b>server</b>.</li>
+        <li>Generates dynamic content served to the client.</li>
+        <li>Bytecode <span class="arrow">→</span> portable across server environments.</li>
+        <li>Key advantage: performance vs older CGI-style approaches.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Java platforms (4)</h3>
+      <ul>
+        <li><b>Java SE</b> — Standard Edition. Core language API.</li>
+        <li><b>Java EE</b> — Enterprise. Built on SE; multi-tier, scalable network apps.</li>
+        <li><b>Java ME</b> — Micro Edition. Small-footprint VM for mobile/embedded.</li>
+        <li><b>JavaFX</b> — Rich-internet-app UI toolkit.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Release cadence</h3>
+      <ul>
+        <li><b>Feature releases</b> every 6 months (March, September).</li>
+        <li><b>LTS releases</b> every ~2 years; supported &gt; 6 mo.</li>
+        <li>LTS so far: <b>JDK 11</b>, <b>JDK 17</b>, <b>JDK 21</b>, <b>JDK 25</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>The 11 buzzwords</h3>
+      <p>Sun's original list of factors that shaped Java:</p>
+      <div class="chips">
+        <span class="chip">Simple</span>
+        <span class="chip">Secure</span>
+        <span class="chip">Portable</span>
+        <span class="chip">Object-oriented</span>
+        <span class="chip">Robust</span>
+        <span class="chip">Multithreaded</span>
+        <span class="chip">Architecture-neutral</span>
+        <span class="chip">Interpreted</span>
+        <span class="chip">High-performance</span>
+        <span class="chip">Distributed</span>
+        <span class="chip">Dynamic</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 2 ============================ -->
+<section id="ch2" class="chapter">
+  <div class="chapter-head">
+    <h2>§2 — An Overview of Java</h2>
+    <span class="lec">Lecture 02</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Two paradigms</h3>
+      <ul>
+        <li><b>Process-oriented</b> — <i>what is happening</i>; code acts on data. (C, classic procedural.) Breaks down as size grows.</li>
+        <li><b>Object-oriented</b> — <i>who is being affected</i>; data controls access to code.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Abstraction</h3>
+      <ul>
+        <li>Manage complexity via <b>hierarchical classification</b>.</li>
+        <li>Process steps <span class="arrow">→</span> messages between objects.</li>
+        <li>Each object describes its own behaviour.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>OOP pillar 1 — Encapsulation</h3>
+      <p>Binds <b>code + data</b> in a protective wrapper (the <b>class</b>).</p>
+      <ul>
+        <li><b>Class</b> = logical construct (blueprint).</li>
+        <li><b>Object</b> = instance with physical reality.</li>
+        <li><b>Members</b>: instance variables + methods.</li>
+        <li><b>private</b> = internal only · <b>public</b> = external API.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>OOP pillar 2 — Inheritance</h3>
+      <ul>
+        <li>One object acquires properties of another.</li>
+        <li>Supports hierarchical classification.</li>
+        <li>Subclass = parent's attributes + its own specialisations.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>OOP pillar 3 — Polymorphism</h3>
+      <p>Greek for <i>"many forms"</i>.</p>
+      <ul>
+        <li><b>One interface, multiple methods.</b></li>
+        <li>Specific action chosen by the situation.</li>
+        <li>Combined with encapsulation + inheritance <span class="arrow">→</span> robust, scalable programs.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>First program — anatomy</h3>
+<pre><code>/* Multiline comment */
+class Example {                      // class declaration
+  public static void main(String[] args) {  // entry point
+    System.out.println("Hello");     // built-in println
+  }
+}
+</code></pre>
+      <ul>
+        <li><code>public</code> — access modifier; callable outside the class. Required for <code>main</code>.</li>
+        <li><code>static</code> — call without instantiating.</li>
+        <li><code>void</code> — returns no value.</li>
+        <li><code>String[] args</code> — command-line arguments.</li>
+        <li><code>System</code> = predefined class · <code>out</code> = console output stream · <code>println</code> = built-in method.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Compile &amp; run</h3>
+<pre><code>javac Example.java   <span class="arrow">→</span> Example.class  (bytecode)
+java  Example        <span class="arrow">→</span> runs on JVM</code></pre>
+      <ul>
+        <li>Source file ext: <code>.java</code> (a "compilation unit").</li>
+        <li>Each class compiled to its own <code>.class</code> file.</li>
+        <li>By convention file name = main class name.</li>
+        <li>Java is <b>case-sensitive</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Lexical — whitespace</h3>
+      <ul>
+        <li>Java is <b>free-form</b> — no required indentation.</li>
+        <li>Whitespace = space, tab, newline, form-feed.</li>
+        <li>Needed only between tokens not separated by an operator/separator.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Identifiers</h3>
+      <ul>
+        <li>Letters, digits, <code>_</code>, <code>$</code> ($ not for general use).</li>
+        <li>Must <b>not</b> start with a digit.</li>
+        <li>Case-sensitive: <code>VALUE ≠ Value</code>.</li>
+        <li>JDK 9+: <code>_</code> alone is reserved (cannot be an identifier).</li>
+      </ul>
+      <p>
+        <span class="ok">AvgTemp · count · a4 · $test · this_is_ok</span><br>
+        <span class="bad">2count · high-temp · Not/ok</span>
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Literals</h3>
+      <ul>
+        <li><code>100</code> — integer</li>
+        <li><code>98.6</code> — floating-point</li>
+        <li><code>'X'</code> — character</li>
+        <li><code>"This is a test"</code> — string</li>
+      </ul>
+      <p class="note">A literal may be used anywhere a value of its type is allowed.</p>
+    </div>
+
+    <div class="card">
+      <h3>Comments — 3 kinds</h3>
+      <table class="tbl">
+        <tr><th>Form</th><th>Use</th></tr>
+        <tr><td class="mono">// …</td><td>Single-line</td></tr>
+        <tr><td class="mono">/* … */</td><td>Multi-line</td></tr>
+        <tr><td class="mono">/** … */</td><td>Javadoc → HTML docs</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Separators</h3>
+      <p class="mono">( )  { }  [ ]  ;  ,  .  ::</p>
+      <p class="note"><code>[ ]</code>, <code>( )</code>, <code>.</code> can act like operators with the highest precedence.</p>
+    </div>
+
+    <div class="card full">
+      <h3>The 67 keywords <span class="tag">memorise</span></h3>
+      <p class="legend">
+        <span class="l-ctx">ctx</span>context-sensitive (16) ·
+        <span class="l-unused">const</span>reserved but unused (2) ·
+        plain text = always-keyword
+      </p>
+      <div class="kw-grid">
+        <span class="kw">abstract</span><span class="kw">assert</span><span class="kw">boolean</span><span class="kw">break</span><span class="kw">byte</span><span class="kw">case</span>
+        <span class="kw">catch</span><span class="kw">char</span><span class="kw">class</span><span class="kw unused">const</span><span class="kw">continue</span><span class="kw">default</span>
+        <span class="kw">do</span><span class="kw">double</span><span class="kw">else</span><span class="kw">enum</span><span class="kw ctx">exports</span><span class="kw">extends</span>
+        <span class="kw">final</span><span class="kw">finally</span><span class="kw">float</span><span class="kw">for</span><span class="kw unused">goto</span><span class="kw">if</span>
+        <span class="kw">implements</span><span class="kw">import</span><span class="kw">instanceof</span><span class="kw">int</span><span class="kw">interface</span><span class="kw">long</span>
+        <span class="kw ctx">module</span><span class="kw">native</span><span class="kw">new</span><span class="kw ctx">non-sealed</span><span class="kw ctx">open</span><span class="kw ctx">opens</span>
+        <span class="kw">package</span><span class="kw ctx">permits</span><span class="kw">private</span><span class="kw">protected</span><span class="kw ctx">provides</span><span class="kw">public</span>
+        <span class="kw ctx">record</span><span class="kw ctx">requires</span><span class="kw">return</span><span class="kw ctx">sealed</span><span class="kw">short</span><span class="kw">static</span>
+        <span class="kw">strictfp</span><span class="kw">super</span><span class="kw">switch</span><span class="kw">synchronized</span><span class="kw">this</span><span class="kw">throw</span>
+        <span class="kw">throws</span><span class="kw ctx">to</span><span class="kw">transient</span><span class="kw ctx">transitive</span><span class="kw">try</span><span class="kw ctx">uses</span>
+        <span class="kw ctx">var</span><span class="kw">void</span><span class="kw">volatile</span><span class="kw">while</span><span class="kw ctx">with</span><span class="kw ctx">yield</span>
+      </div>
+      <p class="note"><b>10 module-related</b>: <code>exports module open opens provides requires to transitive uses with</code>. <b>6 other ctx</b>: <code>record sealed non-sealed permits yield var</code>. JDK 9+ <code>_</code> is also reserved (kept out of grid as it's not a name).</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 3 ============================ -->
+<section id="ch3" class="chapter">
+  <div class="chapter-head">
+    <h2>§3 — Data Types, Variables &amp; Arrays</h2>
+    <span class="lec">Lecture 03</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Strongly typed</h3>
+      <ul>
+        <li>Every variable + every expression has a type.</li>
+        <li>All assignments + parameters checked for type compatibility.</li>
+        <li>No automatic coercion of conflicting types.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>The 8 primitive types</h3>
+      <table class="tbl">
+        <tr><th>Group</th><th>Name</th><th>Width</th><th>Range</th><th>Default</th></tr>
+        <tr><td rowspan="4">Integer<br><span class="note">all signed</span></td><td class="mono">byte</td><td>8</td><td>−128 … 127</td><td>0</td></tr>
+        <tr><td class="mono">short</td><td>16</td><td>−32 768 … 32 767</td><td>0</td></tr>
+        <tr><td class="mono">int</td><td>32</td><td>−2 147 483 648 … 2 147 483 647</td><td>0</td></tr>
+        <tr><td class="mono">long</td><td>64</td><td>−9 223 372 036 854 775 808 … 9 223 372 036 854 775 807</td><td>0L</td></tr>
+        <tr><td rowspan="2">Float</td><td class="mono">float</td><td>32</td><td>1.4e−45 … 3.4e+38</td><td>0.0f</td></tr>
+        <tr><td class="mono">double</td><td>64</td><td>4.9e−324 … 1.8e+308</td><td>0.0d</td></tr>
+        <tr><td>Char</td><td class="mono">char</td><td>16</td><td>0 … 65 535 (Unicode, no negatives)</td><td><code> </code></td></tr>
+        <tr><td>Boolean</td><td class="mono">boolean</td><td>—</td><td><code>true</code> / <code>false</code></td><td><code>false</code></td></tr>
+      </table>
+      <p class="note">Java has <b>no</b> unsigned integer types. <code>int</code> is always 32 bits regardless of platform.</p>
+    </div>
+
+    <div class="card">
+      <h3>char details</h3>
+      <ul>
+        <li>16-bit because Unicode required 16 bits when Java was created.</li>
+        <li>Range <code>0…65535</code> · no negatives.</li>
+        <li>Usable as an integer — arithmetic works (<code>'a'+1 == 'b'</code>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>boolean details</h3>
+      <ul>
+        <li>Only <code>true</code> / <code>false</code>.</li>
+        <li><b>No</b> numeric mapping — <code>true ≠ 1</code>, <code>false ≠ 0</code>.</li>
+        <li>Type returned by relational ops, required by <code>if</code>/<code>for</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Integer literals</h3>
+      <table class="tbl">
+        <tr><th>Form</th><th>Example</th></tr>
+        <tr><td>Decimal</td><td class="mono">1, 3, 42</td></tr>
+        <tr><td>Octal (leading 0)</td><td class="mono">01, 03, 042</td></tr>
+        <tr><td>Hex (<code>0x</code>/<code>0X</code>)</td><td class="mono">0x1, 0X2f, 0xFF</td></tr>
+        <tr><td>Binary (<code>0b</code>/<code>0B</code>)</td><td class="mono">0b1010, 0B110</td></tr>
+        <tr><td>Underscore<br><span class="note">not at start/end; multiples ok</span></td><td class="mono">123_456_789<br>0b1101_0101_0001_1010</td></tr>
+        <tr><td>Long suffix</td><td class="mono">9223372036854775807L</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Float literals</h3>
+      <ul>
+        <li>Standard: <code>2.0</code>, <code>3.14159</code>, <code>0.6667</code></li>
+        <li>Scientific: <code>6.022E23</code>, <code>314159E-05</code>, <code>2e+100</code></li>
+        <li>Default = <b>double</b>; <code>D</code>/<code>d</code> optional.</li>
+        <li><b>float</b> requires <code>F</code>/<code>f</code> suffix.</li>
+        <li><b>No</b> binary/octal float literals.</li>
+        <li>Hex float uses <b>P/p</b> binary exponent: <code>0x12.2P2</code> = 72.5.</li>
+        <li>Underscores allowed only between digits: <code>9_423_497.1_0_9</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Boolean literals</h3>
+      <ul>
+        <li>Just <code>true</code> and <code>false</code>.</li>
+        <li>Not numbers — won't convert.</li>
+        <li>Assignable only to <code>boolean</code> or used in boolean expressions.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Character escape sequences</h3>
+      <table class="tbl">
+        <tr><th>Esc</th><th>Meaning</th><th>Esc</th><th>Meaning</th></tr>
+        <tr><td class="mono">\ddd</td><td>Octal char (3 digits)</td><td class="mono">\n</td><td>Newline (line feed)</td></tr>
+        <tr><td class="mono">\uxxxx</td><td>Hex Unicode (4 digits)</td><td class="mono">\r</td><td>Carriage return</td></tr>
+        <tr><td class="mono">\'</td><td>Single quote</td><td class="mono">\t</td><td>Tab</td></tr>
+        <tr><td class="mono">\"</td><td>Double quote</td><td class="mono">\b</td><td>Backspace</td></tr>
+        <tr><td class="mono">\\</td><td>Backslash</td><td class="mono">\f</td><td>Form feed</td></tr>
+        <tr><td class="mono">\s</td><td>Space (JDK 15)</td><td class="mono">\&lt;eol&gt;</td><td>Continue line — text blocks only (JDK 15)</td></tr>
+      </table>
+      <p class="note">Octal example: <code>'\141'</code> == <code>'a'</code>. Hex example: <code>'a'</code> == <code>'a'</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>String literals</h3>
+      <ul>
+        <li>Sequence of chars in double quotes — single line only.</li>
+        <li>Examples: <code>"Hello World"</code>, <code>"two\nlines"</code>, <code>"\"In quotes\""</code>.</li>
+        <li>Multi-line needs a <b>text block</b> (JDK 15+):</li>
+      </ul>
+<pre><code>"""
+This is a
+Multiline
+String"""</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Variable declaration</h3>
+<pre><code>type identifier [= value][, identifier [= value]]…;</code></pre>
+      <ul>
+        <li>Must be declared before use.</li>
+        <li>One declaration can name several variables.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Scope &amp; lifetime</h3>
+      <ul>
+        <li>Two main scopes: <b>class</b> and <b>method</b>.</li>
+        <li>Block <code>{ … }</code> opens a new scope.</li>
+        <li>Local variable = declared in a block; valid only after declaration.</li>
+        <li>Inner scopes see outer; outer can't see inner.</li>
+        <li>Variable created on scope entry, <b>destroyed on exit</b>.</li>
+        <li>Cannot reuse a name from an enclosing scope.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Auto conversion (widening)</h3>
+      <p>Happens when <b>both</b>:</p>
+      <ol>
+        <li>Types are compatible.</li>
+        <li>Destination is <b>larger</b> than source.</li>
+      </ol>
+      <ul>
+        <li>Numeric types (int + float groups) are mutually compatible for widening.</li>
+        <li><b>No</b> auto conversion for numeric ↔ <code>char</code> or <code>boolean</code>.</li>
+        <li><code>char</code> &amp; <code>boolean</code> are <b>not</b> compatible with each other.</li>
+        <li>Literal int → byte/short/long/char auto-fits if in range.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Casting (narrowing)</h3>
+      <p>Explicit, requires cast: <code>(target) value</code>.</p>
+      <ul>
+        <li><b>int → byte</b>: result is value <b>modulo</b> byte's range.</li>
+        <li><b>float → int</b>: fractional part is <b>truncated</b>.</li>
+      </ul>
+<pre><code>int i = 257;
+byte b = (byte) i;     // b == 1
+double d = 323.142;
+int j = (int) d;       // j == 323
+byte c = (byte) d;     // c == 67  (323 % 256)</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Type-promotion rules</h3>
+      <ol>
+        <li><code>byte</code>, <code>short</code>, <code>char</code> <span class="arrow">→</span> <code>int</code>.</li>
+        <li>Any operand <code>long</code> <span class="arrow">→</span> whole expr <code>long</code>.</li>
+        <li>Any operand <code>float</code> <span class="arrow">→</span> whole expr <code>float</code>.</li>
+        <li>Any operand <code>double</code> <span class="arrow">→</span> whole expr <code>double</code>.</li>
+      </ol>
+      <p class="note">Auto-promotion of small types can cause surprising compile-time errors when you assign back into them.</p>
+    </div>
+
+    <div class="card">
+      <h3>1-D arrays</h3>
+<pre><code>type[] var;                    // declaration only
+var = new type[size];          // allocation
+int[] nums = new int[10];      // combined
+int[] xs  = { 1, 2, 3 };       // initialiser</code></pre>
+      <ul>
+        <li><code>new</code> required — Java arrays are <b>dynamically allocated</b>.</li>
+        <li>Defaults: <b>0</b> (numeric), <b>false</b> (boolean), <b>null</b> (reference).</li>
+        <li>Length via <code>arr.length</code>.</li>
+        <li>Alt syntax: <code>type var[];</code></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Multi-dim arrays</h3>
+      <p>Implemented as <b>arrays of arrays</b>.</p>
+<pre><code>int[][] twoD = new int[4][5];
+// 4 rows × 5 columns
+
+// Ragged ok:
+int[][] r = new int[3][];
+r[0] = new int[1];
+r[1] = new int[2];
+r[2] = new int[3];</code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>var</code> — type inference (JDK 10)</h3>
+      <ul>
+        <li>Compiler infers from initialiser:
+<pre><code>var avg     = 10.0;        // double
+var name    = "Alice";     // String
+var arr     = new int[10]; // int[]</code></pre></li>
+        <li><code>var</code> is <b>context-sensitive</b>, not a real keyword.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>var</code> restrictions</h3>
+      <ol>
+        <li><b>Locals only</b> — not for instance fields, params, or return types.</li>
+        <li>Only <b>one</b> variable per declaration. <b>No</b> <code>null</code> initialiser. <b>Cannot</b> reference itself in initialiser.</li>
+        <li>Cannot be the name of a class, interface, enum, annotation, or generic type parameter.</li>
+        <li>Cannot type a <code>catch</code> exception. Lambdas / method references can't be initialisers.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>About Strings</h3>
+      <ul>
+        <li><code>String</code> is <b>not</b> a primitive — it's an object.</li>
+        <li>Not just an array of chars.</li>
+        <li>Quoted-string constant assignable to a <code>String</code> variable.</li>
+        <li>Arrays of strings allowed: <code>String[] names = { "A", "B" };</code></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 4 ============================ -->
+<section id="ch4" class="chapter">
+  <div class="chapter-head">
+    <h2>§4 — Operators</h2>
+    <span class="lec">Lecture 04</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Arithmetic operators</h3>
+      <table class="tbl">
+        <tr><th>Op</th><th>Result</th><th>Op</th><th>Result</th></tr>
+        <tr><td class="mono">+</td><td>Add (also unary +)</td><td class="mono">%</td><td>Modulus</td></tr>
+        <tr><td class="mono">−</td><td>Sub (also unary −)</td><td class="mono">++</td><td>Increment</td></tr>
+        <tr><td class="mono">*</td><td>Multiply</td><td class="mono">−−</td><td>Decrement</td></tr>
+        <tr><td class="mono">/</td><td>Divide</td><td></td><td></td></tr>
+      </table>
+      <p class="note">Operands must be numeric. <code>char</code> works (it's a sub-type of int). <b>Not</b> on <code>boolean</code>. Integer <code>/</code> truncates.</p>
+    </div>
+
+    <div class="card">
+      <h3>Modulus on floats</h3>
+<pre><code>int x = 42, y;          // 42 % 10 = 2
+double a = 42.25, b;    // 42.25 % 10 = 2.25</code></pre>
+      <p class="note"><code>%</code> works on floating-point too — gives the fractional remainder.</p>
+    </div>
+
+    <div class="card">
+      <h3>Compound assignment</h3>
+<pre><code>var op= expr;     ≡    var = var op expr;
+a += 4;           ≡    a = a + 4;</code></pre>
+      <p>Exists for every binary arithmetic op (<code>+= -= *= /= %=</code>) and every binary bitwise op.</p>
+    </div>
+
+    <div class="card">
+      <h3>++ / −− — prefix vs postfix</h3>
+      <ul>
+        <li><b>Postfix</b> <code>x++</code> — value of expression is <b>old</b> <code>x</code>; <code>x</code> increments after.</li>
+        <li><b>Prefix</b> <code>++x</code> — increments first; expression value is <b>new</b> <code>x</code>.</li>
+        <li>Same applies to <code>−−</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Bitwise operators</h3>
+      <p>Apply only to <b>integer</b> types (<code>long, int, short, char, byte</code>).</p>
+      <table class="tbl">
+        <tr><th>Op</th><th>Meaning</th></tr>
+        <tr><td class="mono">~</td><td>Unary NOT (complement)</td></tr>
+        <tr><td class="mono">&amp;</td><td>AND</td></tr>
+        <tr><td class="mono">|</td><td>OR</td></tr>
+        <tr><td class="mono">^</td><td>XOR</td></tr>
+        <tr><td class="mono">&lt;&lt;</td><td>Shift left</td></tr>
+        <tr><td class="mono">&gt;&gt;</td><td>Shift right (sign-extend)</td></tr>
+        <tr><td class="mono">&gt;&gt;&gt;</td><td>Shift right zero-fill</td></tr>
+      </table>
+      <p class="note">All have compound assigns: <code>&amp;= |= ^= &lt;&lt;= &gt;&gt;= &gt;&gt;&gt;=</code></p>
+    </div>
+
+    <div class="card">
+      <h3>Bitwise truth table</h3>
+      <table class="tbl">
+        <tr><th>A</th><th>B</th><th>A|B</th><th>A&amp;B</th><th>A^B</th><th>~A</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Two's complement</h3>
+      <p>How signed integers (except <code>char</code>) store negatives.</p>
+      <p><b>Encode −n</b>: invert all bits of <code>n</code>, then add 1.</p>
+      <p><b>Decode</b>: invert bits, add 1.</p>
+<pre><code>  42  = 00101010
+~42  = 11010101
++1   = 11010110  =  −42</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Bitwise worked examples</h3>
+<pre><code>  00101010 = 42        00101010 = 42        00101010 = 42
+&amp; 00001111 = 15      | 00001111 = 15      ^ 00001111 = 15
+  --------             --------             --------
+  00001010 = 10        00101111 = 47        00100101 = 37</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Left shift <code>&lt;&lt;</code></h3>
+      <p>Shifts bits left <code>num</code> times; high bit lost; zero brought in on right.</p>
+      <p>Effect ≈ multiply by 2ⁿ (until overflow).</p>
+<pre><code>byte a = 64;                // 01000000
+int  b = a &lt;&lt; 2;            //  256
+// at byte width: 00000000  → byte b = 0</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Right shift <code>&gt;&gt;</code> (sign-extend)</h3>
+      <p>Top bit replicated into vacated bits — preserves sign.</p>
+<pre><code>00100011 = 35        11111000 = −8
+&gt;&gt; 2                 &gt;&gt; 1
+00001000 = 8         11111100 = −4</code></pre>
+      <p class="note"><code>−1 &gt;&gt; n</code> stays <code>−1</code> forever (sign extension).</p>
+    </div>
+
+    <div class="card">
+      <h3>Unsigned right shift <code>&gt;&gt;&gt;</code></h3>
+      <p>Always shifts <b>zero</b> into high-order bit — kills the sign.</p>
+<pre><code>11111111 11111111 11111111 11111111  // −1 (int)
+&gt;&gt;&gt; 24
+00000000 00000000 00000000 11111111  // 255</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Relational ops</h3>
+      <table class="tbl">
+        <tr><th>Op</th><th>Meaning</th><th>Op</th><th>Meaning</th></tr>
+        <tr><td class="mono">==</td><td>Equal</td><td class="mono">&gt;</td><td>Greater</td></tr>
+        <tr><td class="mono">!=</td><td>Not equal</td><td class="mono">&lt;</td><td>Less</td></tr>
+        <tr><td class="mono">&gt;=</td><td>Greater/eq</td><td class="mono">&lt;=</td><td>Less/eq</td></tr>
+      </table>
+      <p class="note">Result is always <code>boolean</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Boolean logical ops</h3>
+      <table class="tbl">
+        <tr><th>A</th><th>B</th><th>A|B</th><th>A&amp;B</th><th>A^B</th><th>!A</th></tr>
+        <tr><td>F</td><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td></tr>
+        <tr><td>T</td><td>F</td><td>T</td><td>F</td><td>T</td><td>F</td></tr>
+        <tr><td>F</td><td>T</td><td>T</td><td>F</td><td>T</td><td>T</td></tr>
+        <tr><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td></tr>
+      </table>
+      <p class="note">Same op chars as bitwise; here both operands are <code>boolean</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Short-circuit <code>&amp;&amp;</code> / <code>||</code></h3>
+      <ul>
+        <li>Skip right operand when result already determined by left.</li>
+        <li>Standard for boolean logic — guards against e.g. divide-by-zero:</li>
+      </ul>
+<pre><code>if (denom != 0 &amp;&amp; num/denom &gt; 10) …</code></pre>
+      <p class="note">Use eager <code>&amp;</code>/<code>|</code> when right side has a needed <b>side effect</b>:</p>
+<pre><code>if (c == 1 &amp; e++ &lt; 100) d = 100;
+// e++ runs even if c != 1</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Assignment</h3>
+      <p>Form: <code>var = expression;</code>. Types must be compatible.</p>
+      <p><b>Chains</b> work because <code>=</code> yields the right-hand value:</p>
+<pre><code>int x, y, z;
+x = y = z = 100;   // all set to 100</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Ternary <code>?:</code></h3>
+<pre><code>expr1 ? expr2 : expr3
+ratio = denom == 0 ? 0 : num/denom;</code></pre>
+      <ul>
+        <li><code>expr1</code> must be <code>boolean</code>.</li>
+        <li><code>expr2</code> + <code>expr3</code> must be the same / compatible type.</li>
+        <li>Neither may be <code>void</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Operator precedence — high → low</h3>
+      <ol class="prec-ladder">
+        <li>postfix &nbsp;<code>++</code> &nbsp;<code>−−</code></li>
+        <li>prefix &nbsp;<code>++</code> &nbsp;<code>−−</code> &nbsp; unary &nbsp;<code>~</code> &nbsp;<code>!</code> &nbsp;<code>+</code> &nbsp;<code>−</code> &nbsp;<code>(type)</code></li>
+        <li><code>*</code> &nbsp;<code>/</code> &nbsp;<code>%</code></li>
+        <li><code>+</code> &nbsp;<code>−</code></li>
+        <li><code>&lt;&lt;</code> &nbsp;<code>&gt;&gt;</code> &nbsp;<code>&gt;&gt;&gt;</code></li>
+        <li><code>&lt;</code> &nbsp;<code>&lt;=</code> &nbsp;<code>&gt;</code> &nbsp;<code>&gt;=</code> &nbsp;<code>instanceof</code></li>
+        <li><code>==</code> &nbsp;<code>!=</code></li>
+        <li><code>&amp;</code></li>
+        <li><code>^</code></li>
+        <li><code>|</code></li>
+        <li><code>&amp;&amp;</code></li>
+        <li><code>||</code></li>
+        <li><code>?:</code></li>
+        <li><code>-&gt;</code> &nbsp;<span class="note">(lambdas)</span></li>
+        <li><code>=</code> &nbsp;<code>op=</code></li>
+      </ol>
+      <p class="note">Within the same level, binary ops are <b>left-to-right</b>; <b>assignment is right-to-left</b>. <code>[]</code>, <code>()</code>, <code>.</code> act as the highest-precedence operators.</p>
+    </div>
+
+    <div class="card">
+      <h3>Parentheses</h3>
+      <p>Raise the precedence of whatever is inside.</p>
+<pre><code>a &gt;&gt; b + 3      // a &gt;&gt; (b+3)
+a &gt;&gt; (b + 3)    // same — explicit
+(a &gt;&gt; b) + 3    // shift first, then add</code></pre>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 5 ============================ -->
+<section id="ch5" class="chapter">
+  <div class="chapter-head">
+    <h2>§5 — Control Statements</h2>
+    <span class="lec">Lecture 05</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Three categories</h3>
+      <ul>
+        <li><b>Selection</b> — choose a path: <code>if</code>, <code>switch</code>.</li>
+        <li><b>Iteration</b> — loop: <code>for</code>, <code>while</code>, <code>do-while</code>.</li>
+        <li><b>Jump</b> — non-linear: <code>break</code>, <code>continue</code>, <code>return</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>if</code> / <code>else</code></h3>
+<pre><code>if (condition) statement1;
+else           statement2;</code></pre>
+      <ul>
+        <li><code>condition</code> must yield <code>boolean</code>.</li>
+        <li>Each branch may be a single statement or a block.</li>
+        <li><code>else</code> is optional.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Dangling <code>else</code> rule</h3>
+      <p>An <code>else</code> always pairs with the <b>nearest preceding <code>if</code></b> in the same block that doesn't already have an <code>else</code>.</p>
+<pre><code>if (a)
+    if (b) doX();
+    else   doY();   // pairs with if (b)</code></pre>
+      <p class="note">Use braces to disambiguate.</p>
+    </div>
+
+    <div class="card">
+      <h3>if-else-if ladder</h3>
+<pre><code>if      (c1) s1;
+else if (c2) s2;
+else if (c3) s3;
+…
+else         sDefault;</code></pre>
+      <ul>
+        <li>Tests top-to-bottom; first true branch runs.</li>
+        <li>Bottom <code>else</code> = catch-all default.</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Traditional <code>switch</code></h3>
+<pre><code>switch (expression) {
+  case value1:
+    // statement sequence
+    break;
+  case value2:
+    // statement sequence
+    break;
+  …
+  default:
+    // default sequence
+}</code></pre>
+      <ul>
+        <li>Allowed expression types: <code>byte short int char</code>, <code>enum</code> (Ch 12), <code>String</code> (since JDK 7).</li>
+        <li>Each <code>case</code> value must be a <b>unique constant</b> expression — no duplicates.</li>
+        <li><code>break</code> jumps out of the whole <code>switch</code>; without it, execution <b>falls through</b>.</li>
+        <li><code>default</code> is optional; if no case matches and no default, nothing runs.</li>
+        <li>JDK 14+ adds enhanced switch + switch expressions (Ch 17).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>switch summary</h3>
+      <ul>
+        <li>Tests <b>equality only</b> — <code>if</code> can do any boolean expr.</li>
+        <li>No two cases in the <i>same</i> switch may share a value (an inner nested switch may though).</li>
+        <li>Usually more efficient than nested <code>if</code>s.</li>
+        <li>Nested switches OK — each defines its own block, so case constants don't collide.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>while</code></h3>
+<pre><code>while (cond) {
+  // body
+}</code></pre>
+      <ul>
+        <li>Tests <b>before</b> body — body may run 0 times.</li>
+        <li>Braces optional for single-statement body.</li>
+        <li>Empty body <code>;</code> is legal (null statement).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>do-while</code></h3>
+<pre><code>do {
+  // body
+} while (cond);</code></pre>
+      <ul>
+        <li>Tests <b>after</b> body — body always runs at least once.</li>
+        <li>Perfect for input-validation menus.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>for</code> — traditional</h3>
+<pre><code>for (init; cond; iter) {
+  // body
+}</code></pre>
+      <ul>
+        <li><b>init</b> runs once at start.</li>
+        <li><b>cond</b> tested before each iteration; must be boolean.</li>
+        <li><b>iter</b> runs after each body execution.</li>
+        <li>All three parts may be empty <span class="arrow">→</span> <code>for(;;)</code> = infinite loop.</li>
+        <li>Loop var declarable inline: <code>for (int i=0; …)</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>for</code> with comma</h3>
+<pre><code>for (int a=1, b=4;  a&lt;b;  a++, b--) {
+  …
+}</code></pre>
+      <p class="note">Comma works in init + iteration parts to handle multiple control variables.</p>
+    </div>
+
+    <div class="card">
+      <h3>For-each (enhanced for)</h3>
+<pre><code>for (type itrVar : collection) {
+  // body
+}
+int[] xs = {1,2,3};
+for (int v : xs) sum += v;</code></pre>
+      <ul>
+        <li>Read-only of the iteration variable for the source.</li>
+        <li>Strictly sequential, start to finish.</li>
+        <li><code>type</code> must match (or be compatible with) element type.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>For-each on multi-dim arrays</h3>
+      <p>Multi-dim = arrays of arrays. So each iteration yields the <b>next sub-array</b>, not a scalar.</p>
+<pre><code>int[][] m = {{1,2},{3,4}};
+for (int[] row : m)
+    for (int v : row)
+        sum += v;</code></pre>
+      <p class="note">For an N-dim array, the for-each variable is a (N−1)-dim array.</p>
+    </div>
+
+    <div class="card">
+      <h3>Local <code>var</code> in <code>for</code></h3>
+<pre><code>for (var i = 0; i &lt; n; i++) …
+for (var s : names) …</code></pre>
+      <p class="note">Type inferred from initialiser (int) or element type (String).</p>
+    </div>
+
+    <div class="card">
+      <h3>Three uses of <code>break</code></h3>
+      <ol>
+        <li>End a <code>case</code> sequence in a <code>switch</code>.</li>
+        <li>Exit a loop early — only the <b>innermost</b> loop.</li>
+        <li>"Civilised <code>goto</code>" — labelled break out of any block.</li>
+      </ol>
+      <p class="note">A <code>break</code> inside a <code>switch</code> inside a loop only breaks the switch — not the loop.</p>
+    </div>
+
+    <div class="card">
+      <h3>Labelled <code>break</code> (goto)</h3>
+<pre><code>outer: {
+  for (…) {
+    for (…) {
+      if (done) break outer;
+    }
+  }
+  // execution resumes here
+}</code></pre>
+      <ul>
+        <li>Label = any valid identifier + <code>:</code> at start of a block.</li>
+        <li>Block need not be a loop or switch — any block works.</li>
+        <li>Cannot transfer control <i>into</i> a block — only out of an enclosing one.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>continue</code></h3>
+      <ul>
+        <li><b>while / do-while</b> <span class="arrow">→</span> jump straight to the conditional test.</li>
+        <li><b>for</b> <span class="arrow">→</span> jump to the iteration step, <i>then</i> the test.</li>
+        <li>Skip everything else in the body for this iteration.</li>
+        <li>Labelled form continues a specific enclosing loop.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>return</code></h3>
+      <ul>
+        <li>Exits the current method.</li>
+        <li>Transfers control back to the caller.</li>
+        <li>Categorised as a jump statement.</li>
+        <li><code>void</code> methods may use bare <code>return;</code>.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Source: Schildt, <i>Java: The Complete Reference, 12E</i> — Chapters 1–5 · Course CSE 06132133 · For exam revision only.
+</footer>
+
+<script>
+  (function () {
+    var KEY = "oop-foundations-cheatsheet.mode";
+    var html = document.documentElement;
+    var toggle = document.getElementById("darkToggle");
+    var print = document.getElementById("printBtn");
+
+    function apply(mode) {
+      if (mode === "dark") {
+        html.classList.add("dark");
+        toggle.textContent = "☀ Light";
+      } else {
+        html.classList.remove("dark");
+        toggle.textContent = "🌙 Dark";
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      saved = "dark";
+    }
+    apply(saved === "dark" ? "dark" : "light");
+
+    toggle.addEventListener("click", function () {
+      var next = html.classList.contains("dark") ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+
+    print.addEventListener("click", function () { window.print(); });
+  })();
+</script>
+
+</body>
+</html>

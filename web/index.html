@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arctic-frost" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java OOP Study Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Cormorant+Garamond:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Lora:wght@400;500;700&family=Merriweather:wght@400;700&family=Montserrat:wght@400;500;700&family=Nunito:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Outfit:wght@400;500;700&family=Playfair+Display:wght@400;700&family=Raleway:wght@400;500;700&family=Roboto:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="bookmarks-ui.css" />
+  <link rel="stylesheet" href="palette.css" />
+
+  <script>window.OOP_BASE = "./";</script>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-mark">{ }</span>
+      <div class="brand-text">
+        <h1>Java OOP Study Hub</h1>
+        <p class="brand-sub">Lectures · Theory · Edge Cases · Common Mistakes</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <details id="jump-to" class="jump-to">
+        <summary aria-label="Jump to">
+          <span>Jump to</span>
+          <span class="jump-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="jump-panel"></div>
+      </details>
+
+      <button type="button" id="palette-trigger" class="palette-trigger"
+              aria-label="Open command palette (Ctrl+K)">
+        <span class="palette-trigger-ico" aria-hidden="true">⌕</span>
+        <span class="palette-trigger-label">Search</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <label class="theme-picker">
+        <span class="control-label">Theme</span>
+        <select id="theme-select" aria-label="Select theme"></select>
+      </label>
+
+      <button
+        id="mode-toggle"
+        class="mode-toggle"
+        type="button"
+        aria-label="Toggle dark mode"
+        title="Toggle dark mode"
+      >
+        <span class="mode-icon" data-icon="sun">☀</span>
+        <span class="mode-icon" data-icon="moon">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A personal study dashboard</p>
+      <h2 class="hero-title">Everything you need for Java OOP, in one place.</h2>
+      <p class="hero-lede">
+        Browse every lecture, drill into the theory, surface the edge cases,
+        and catch the mistakes before they catch you on exam day.
+      </p>
+
+      <ul class="stats" aria-label="Course stats">
+        <li><span class="stat-num" id="stat-lectures">14</span><span class="stat-label">Lectures</span></li>
+        <li><span class="stat-num" id="stat-papers">10</span><span class="stat-label">Papers</span></li>
+        <li><span class="stat-num" id="stat-bookmarks">0</span><span class="stat-label">Bookmarks</span></li>
+      </ul>
+    </section>
+
+    <section id="starred-dashboard" class="starred-dashboard" hidden></section>
+
+    <section class="lectures" aria-labelledby="lectures-heading">
+      <div class="section-head">
+        <h3 id="lectures-heading">Lectures</h3>
+        <p class="section-sub">Pick a chapter to dive in.</p>
+      </div>
+
+      <div id="lecture-grid" class="lecture-grid"></div>
+    </section>
+
+    <section class="lectures labs" aria-labelledby="labs-heading">
+      <div class="section-head">
+        <h3 id="labs-heading">Labs</h3>
+        <p class="section-sub">Lab final exam prep — source code, walkthroughs, edge cases. <a href="labs/index.html">Open all labs →</a></p>
+      </div>
+
+      <div id="lab-grid" class="lecture-grid"></div>
+    </section>
+
+    <section class="lectures labpyq" aria-labelledby="labpyq-heading">
+      <div class="section-head">
+        <h3 id="labpyq-heading">Lab Final PYQ</h3>
+        <p class="section-sub">2021 CSE 234 lab final — Sets A, B, C, with worked &amp; verified solutions.</p>
+      </div>
+
+      <div id="labpyq-grid" class="lecture-grid"></div>
+    </section>
+
+    <section class="lectures pyq" aria-labelledby="pyq-heading">
+      <div class="section-head">
+        <h3 id="pyq-heading">Past Year Questions</h3>
+        <p class="section-sub">Worked solutions for previous final exams.</p>
+      </div>
+
+      <div id="pyq-grid" class="lecture-grid"></div>
+    </section>
+
+    <section class="lectures tt" aria-labelledby="tt-heading">
+      <div class="section-head">
+        <h3 id="tt-heading">Term Tests</h3>
+        <p class="section-sub">Class tests and mid-terms — shorter, sharper drills.</p>
+      </div>
+
+      <div id="tt-grid" class="lecture-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built for <strong>Java: The Complete Reference, 12E</strong> — Herbert Schildt.</p>
+    <p class="footer-sub">Press <kbd>/</kbd> or <kbd>Ctrl K</kbd> to jump anywhere · <kbd>b</kbd> to bookmark the focused thing.</p>
+  </footer>
+
+  <script src="catalog.js"></script>
+  <script src="bookmarks.js"></script>
+  <script src="bookmarks-ui.js"></script>
+  <script src="palette.js"></script>
+  <script src="topbar.js"></script>
+  <script src="bookmark-nav.js"></script>
+  <script src="shortcuts.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("palette-trigger")
+      .addEventListener("click", () => window.OOPPalette?.open());
+  </script>
+</body>
+</html>

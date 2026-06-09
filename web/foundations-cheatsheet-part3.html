@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Java OOP — Cheat Sheet Part 3 (Ch 9–10)</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --surface-2: #f4f3ee;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --primary: #2d5f8b;
+    --primary-soft: #d8e4ee;
+    --accent: #c97c3b;
+    --accent-soft: #f3e0cc;
+    --warn: #b03a2e;
+    --warn-soft: #f4d6d2;
+    --ok: #2f7a4b;
+    --ok-soft: #d4ead8;
+    --border: #e5e5e0;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 10px rgba(0,0,0,.04);
+  }
+  html.dark {
+    --bg: #15171a;
+    --surface: #1e2126;
+    --surface-2: #22252b;
+    --text: #e8e6e0;
+    --muted: #9a9892;
+    --primary: #6ba5d4;
+    --primary-soft: #1f3245;
+    --accent: #e09b5e;
+    --accent-soft: #3e2e1c;
+    --warn: #e07a6f;
+    --warn-soft: #3d1f1c;
+    --ok: #6dbd86;
+    --ok-soft: #1f3325;
+    --border: #2c2f35;
+    --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    margin: 0;
+    font: 14.5px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  code, .mono, pre {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Roboto Mono", monospace;
+    font-size: 0.92em;
+  }
+  code {
+    background: var(--surface-2);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    overflow-x: auto;
+    margin: .4rem 0;
+    line-height: 1.45;
+  }
+  pre code { background: transparent; border: 0; padding: 0; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .65rem 1.2rem;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+  }
+  .brand small { color: var(--muted); font-weight: 500; margin-left: .35rem; }
+  .pills { display: flex; gap: .35rem; flex-wrap: wrap; flex: 1; }
+  .pills a {
+    display: inline-block;
+    padding: .25rem .65rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .pills a:hover { background: var(--primary-soft); border-color: var(--primary); text-decoration: none; }
+  .pills a.x-link { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .actions { display: flex; gap: .35rem; }
+  .actions button {
+    padding: .3rem .75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .actions button:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+  main { max-width: 1380px; margin: 0 auto; padding: 1.2rem 1.2rem 4rem; }
+  section.chapter { margin-top: 2rem; }
+  section.chapter:first-child { margin-top: 1rem; }
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: .8rem;
+    margin: 0 0 .6rem;
+    padding: .25rem .55rem;
+    border-left: 4px solid var(--primary);
+    background: linear-gradient(90deg, var(--primary-soft) 0%, transparent 80%);
+  }
+  .chapter-head h2 { font-size: 1.35rem; }
+  .chapter-head .lec { color: var(--muted); font-size: .9rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: .65rem;
+    align-items: start;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .7rem .85rem .8rem;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+  }
+  .card.span2 { grid-column: span 2; }
+  .card.span3 { grid-column: span 3; }
+  .card.full { grid-column: 1 / -1; }
+  @media (max-width: 700px) {
+    .card.span2, .card.span3 { grid-column: span 1; }
+  }
+  .card h3 {
+    font-size: .95rem;
+    color: var(--primary);
+    margin-bottom: .4rem;
+    display: flex;
+    align-items: baseline;
+    gap: .4rem;
+  }
+  .card h3 .tag {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: .1rem .35rem;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .card p { margin: .2rem 0; }
+  .card ul, .card ol {
+    margin: .2rem 0;
+    padding-left: 1.15rem;
+  }
+  .card li { margin: .1rem 0; }
+  .card .note {
+    color: var(--muted);
+    font-size: .85rem;
+    border-left: 2px solid var(--border);
+    padding-left: .5rem;
+    margin-top: .4rem;
+  }
+
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  table.tbl th, table.tbl td {
+    text-align: left;
+    padding: .25rem .4rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.tbl th {
+    background: var(--surface-2);
+    font-weight: 600;
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  table.tbl tr:last-child td { border-bottom: 0; }
+  table.tbl td.mono { font-family: ui-monospace, monospace; }
+
+  .hl { background: var(--accent-soft); padding: .05em .3em; border-radius: 3px; }
+  .ok { color: var(--ok); }
+  .bad { color: var(--warn); text-decoration: line-through; }
+  .arrow { color: var(--accent); font-weight: 700; }
+  .err { background: var(--warn-soft); color: var(--warn); padding: .05em .3em; border-radius: 3px; font-family: ui-monospace, monospace; font-size: .82rem; }
+
+  /* Hierarchy diagram */
+  .tree {
+    font-family: ui-monospace, monospace;
+    font-size: .85rem;
+    line-height: 1.6;
+    color: var(--muted);
+    padding: .25rem 0;
+  }
+  .tree b { color: var(--primary); }
+  .tree .err-node { color: var(--warn); }
+
+  footer {
+    max-width: 1380px;
+    margin: 2rem auto 0;
+    padding: 1rem 1.2rem 2rem;
+    color: var(--muted);
+    font-size: .82rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media print {
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --surface-2: #f5f5f0;
+      --text: #000000; --muted: #444; --border: #bbb;
+      --primary: #234d6c; --accent: #8a5421;
+      --shadow: none;
+    }
+    html.dark {}
+    .topbar, footer { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .grid { gap: .35rem; }
+    .card { box-shadow: none; page-break-inside: avoid; }
+    section.chapter { page-break-before: auto; margin-top: 1rem; }
+    section.chapter:first-child { margin-top: 0; }
+    .chapter-head { background: none; }
+    h2, h3 { color: #234d6c !important; }
+    body { font-size: 10pt; }
+    pre, code { background: #f5f5f0 !important; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Cheat-Sheet · Part 3 <small>· Ch 9–10 · Packages, Interfaces, Exceptions</small></div>
+  <nav class="pills" aria-label="Chapter sections">
+    <a href="#ch9">9 · Packages &amp; Interfaces</a>
+    <a href="#ch10">10 · Exception Handling</a>
+    <a class="x-link" href="foundations-cheatsheet.html">← Part 1</a>
+    <a class="x-link" href="foundations-cheatsheet-part2.html">← Part 2</a>
+  </nav>
+  <div class="actions">
+    <button id="darkToggle" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+    <button id="printBtn" type="button" aria-label="Print">🖨 Print</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================ CHAPTER 9 ============================ -->
+<section id="ch9" class="chapter">
+  <div class="chapter-head">
+    <h2>§9 — Packages &amp; Interfaces</h2>
+    <span class="lec">Lecture 09</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>What's a package</h3>
+      <ul>
+        <li><b>Container for classes</b> — keeps class namespace compartmentalised.</li>
+        <li>Package = <b>naming</b> + <b>visibility</b> control.</li>
+        <li>Lets you define classes / members not accessible outside the package.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Defining a package</h3>
+<pre><code>package pkg;        // FIRST stmt in source file</code></pre>
+      <ul>
+        <li><code>pkg</code> = any valid identifier; convention: <b>lowercase</b>.</li>
+        <li>Omitted <span class="arrow">→</span> class goes in the unnamed <b>default package</b>.</li>
+        <li>Hierarchy uses <code>.</code>: <code>com.example.foo</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Class-level access</h3>
+      <p>A non-nested class has only <b>two</b> access levels:</p>
+      <ul>
+        <li><code>public</code> <span class="arrow">→</span> visible everywhere.</li>
+        <li>(default / package-private) <span class="arrow">→</span> only inside the same package.</li>
+      </ul>
+      <p class="note">If a class is <code>public</code>, it must be the <b>only</b> public class in the file, and the file name must match the class name.</p>
+    </div>
+
+    <div class="card span2">
+      <h3>Member access × package boundary</h3>
+      <table class="tbl">
+        <tr><th>Modifier</th><th>Same class</th><th>Same package</th><th>Subclass · other pkg</th><th>World</th></tr>
+        <tr><td><code>private</code></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td></tr>
+        <tr><td>(default)</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr>
+        <tr><td><code>protected</code></td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr>
+        <tr><td><code>public</code></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      </table>
+      <p class="note">Default = visible to subclasses + same-package classes. <code>protected</code> only earns extra reach when inheritance crosses a package boundary.</p>
+    </div>
+
+    <div class="card">
+      <h3>Importing packages</h3>
+<pre><code>import pkg1[.pkg2].(classname | *);</code></pre>
+      <ul>
+        <li>Goes after <code>package</code>, before any class.</li>
+        <li><code>*</code> imports the whole package (not subpackages).</li>
+        <li><code>java.lang.*</code> is <b>auto-imported</b> by the compiler.</li>
+        <li>If two starred imports collide, you must use the <b>fully-qualified name</b>.</li>
+        <li><code>import</code> is optional — fully-qualified names always work.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Fully-qualified vs import</h3>
+<pre><code>// With import:
+import java.util.*;
+class MyDate extends Date { }
+
+// Without import:
+class MyDate extends java.util.Date { }</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Interfaces — what &amp; why</h3>
+      <ul>
+        <li><code>interface</code> separates <b>what</b> a class must do from <b>how</b> it does it.</li>
+        <li>Syntactically like a class, but typically no instance variables &amp; no method bodies.</li>
+        <li>Many classes can implement one interface; one class can implement many.</li>
+        <li>Implements <b>"one interface, many implementations"</b> polymorphism.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Defining an interface</h3>
+<pre><code>access interface Name {
+  return-type m1(params);
+  return-type m2(params);
+  type CONST1 = value;
+  …
+}</code></pre>
+      <ul>
+        <li>Interface variables are <b>implicitly</b> <code>public static final</code> — must be initialised.</li>
+        <li>Interface methods are <b>implicitly</b> <code>public</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>JDK evolution of interfaces</h3>
+      <table class="tbl">
+        <tr><th>Until</th><th>Interfaces could only…</th></tr>
+        <tr><td>JDK 7</td><td>declare abstract methods + constants</td></tr>
+        <tr><td>JDK 8 +</td><td>+ <b>default</b> methods, + <b>static</b> methods</td></tr>
+        <tr><td>JDK 9 +</td><td>+ <b>private</b> methods (helpers for default methods)</td></tr>
+      </table>
+      <p class="note">Default + static + private methods are <b>special-purpose</b> — interfaces are still primarily contracts.</p>
+    </div>
+
+    <div class="card">
+      <h3>Implementing an interface</h3>
+<pre><code>class Name [extends Super] [implements I1, I2, …] {
+  // body
+}</code></pre>
+      <ul>
+        <li>Multiple interfaces — comma-separated.</li>
+        <li>Implementing methods must be declared <b>public</b>.</li>
+        <li>Signature must <b>exactly</b> match the interface declaration.</li>
+        <li>If two interfaces declare the same method, one impl serves both.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Partial implementation</h3>
+      <p>If a class doesn't implement <b>all</b> the interface's methods, it <b>must</b> be declared <code>abstract</code>:</p>
+<pre><code>interface I { void m(int i); }
+
+abstract class C implements I {
+  void someMethod() { … }
+  // m() not implemented → C is abstract
+}</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Nested interfaces</h3>
+      <ul>
+        <li>An interface declared inside another interface or class.</li>
+        <li>Inside an <b>interface</b> <span class="arrow">→</span> implicitly <code>public static</code>.</li>
+        <li>Inside a <b>class</b> <span class="arrow">→</span> can be <code>private/protected/public</code> or default; always implicitly <code>static</code>.</li>
+        <li>Accessed via <code>Outer.Nested</code>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Interfaces as shared constants</h3>
+<pre><code>interface SharedConstants {
+  int NO = 0, YES = 1, MAYBE = 2;
+}
+class Q implements SharedConstants {
+  // NO, YES, MAYBE in scope as final
+}</code></pre>
+      <p class="note">If an interface has <b>no methods</b>, it just imports its constants into the implementing class's namespace.</p>
+    </div>
+
+    <div class="card">
+      <h3>Multi-interface constant conflict</h3>
+<pre><code>interface A { int i = 10; }
+interface B { int i = 20; }
+
+class N implements A, B {
+  void show() {
+    IO.println(i);     // <span class="err">ERROR — ambiguous</span>
+    IO.println(A.i);   // ok → 10
+    IO.println(B.i);   // ok → 20
+  }
+}</code></pre>
+      <p class="note">If <code>N</code> declares its own <code>int i</code>, it <b>hides</b> both — qualify to reach them.</p>
+    </div>
+
+    <div class="card">
+      <h3>Interface extends interface</h3>
+<pre><code>interface A { void m1(); void m2(); }
+interface B extends A { void m3(); }
+
+class MyClass implements B {
+  // must implement m1, m2, AND m3
+}</code></pre>
+      <ul>
+        <li>Interfaces inherit via <code>extends</code> (same keyword as classes).</li>
+        <li>Implementer must satisfy the full chain.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Default methods (JDK 8)</h3>
+<pre><code>interface MyIF {
+  int getNumber();              // abstract
+  default String getString() {  // has body
+    return "Default";
+  }
+}</code></pre>
+      <ul>
+        <li>Use the <code>default</code> keyword.</li>
+        <li>Lets interfaces evolve <b>without breaking</b> existing implementations.</li>
+        <li>Interfaces still cannot hold <b>instance state</b> — class can have state, interface cannot.</li>
+        <li>Also called "extension methods".</li>
+      </ul>
+    </div>
+
+    <div class="card span2">
+      <h3>Default-method conflict resolution — 3 rules</h3>
+      <ol>
+        <li><b>Class wins.</b> A class implementation always overrides any interface default.</li>
+        <li><b>Two unrelated defaults</b> with the same signature <span class="arrow">→</span> <b>compile error</b>; the class must override.</li>
+        <li><b>Inherited default</b> — when one interface extends another and both define the same default, the inheriting (more-specific) interface's version wins.</li>
+      </ol>
+      <p>Explicit invocation of a parent interface's default:</p>
+<pre><code>InterfaceName.super.methodName();</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Static methods in interfaces</h3>
+<pre><code>interface MyIF {
+  static int getDefaultNumber() { return 0; }
+}
+int n = MyIF.getDefaultNumber();   // ok</code></pre>
+      <ul>
+        <li>Called on the interface, never an instance.</li>
+        <li><b>Not inherited</b> by implementing classes or sub-interfaces — accessible only via the declaring interface name.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Private methods in interfaces (JDK 9)</h3>
+      <ul>
+        <li>Can be called only from <b>default</b> methods or other <b>private</b> methods of the same interface.</li>
+        <li><b>Not inherited</b> — including by sub-interfaces.</li>
+        <li>Purpose: code reuse between defaults, avoid duplication.</li>
+      </ul>
+<pre><code>interface IntStack {
+  default int[] popN(int n)         { return get(n); }
+  default int[] skipPopN(int s,int n){ get(s); return get(n); }
+  private int[] get(int n) {…}    // helper
+}</code></pre>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================ CHAPTER 10 =========================== -->
+<section id="ch10" class="chapter">
+  <div class="chapter-head">
+    <h2>§10 — Exception Handling</h2>
+    <span class="lec">Lecture 10</span>
+  </div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>What's an exception</h3>
+      <ul>
+        <li>An <b>object</b> representing an abnormal runtime condition.</li>
+        <li>Disrupts normal program flow.</li>
+        <li>Replaces error-code-style manual checking with a clean OO mechanism.</li>
+        <li>Sources: <b>system-generated</b> (rule violations) or <b>manually thrown</b> (caller signalling).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>5 keywords</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:.3rem; margin-top:.3rem;">
+        <span class="hl mono">try</span>
+        <span class="hl mono">catch</span>
+        <span class="hl mono">throw</span>
+        <span class="hl mono">throws</span>
+        <span class="hl mono">finally</span>
+      </div>
+      <ul>
+        <li><b>try</b> — guard a region.</li>
+        <li><b>catch</b> — handle a thrown exception.</li>
+        <li><b>throw</b> — manually raise an exception.</li>
+        <li><b>throws</b> — declare what a method may propagate.</li>
+        <li><b>finally</b> — always-runs cleanup block.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>General form</h3>
+<pre><code>try {
+  // monitored code
+} catch (Type1 e1) {
+  // handler
+} catch (Type2 e2) {
+  // handler
+} finally {
+  // always runs
+}</code></pre>
+      <p class="note">Each <code>try</code> needs at least <b>one</b> <code>catch</code> <b>or</b> <code>finally</code>.</p>
+    </div>
+
+    <div class="card">
+      <h3>Throwable hierarchy</h3>
+<pre class="tree">         <b>Throwable</b>
+        /         \
+   <b>Exception</b>      <b>Error</b>
+       |
+ <b>RuntimeException</b>   (and other checked)</pre>
+      <ul>
+        <li><b>Exception</b> — abnormal conditions <b>user code is expected to catch</b>.</li>
+        <li><b>RuntimeException</b> — programming errors (e.g., divide-by-zero, null deref). Auto-defined for many cases.</li>
+        <li><b>Error</b> — serious JVM problems (e.g., stack overflow). <b>Not</b> expected to be caught.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Uncaught exception flow</h3>
+      <ul>
+        <li>JVM creates + throws an exception object on a runtime fault.</li>
+        <li>Normal execution halts immediately.</li>
+        <li>If no handler matches up the call chain, the <b>default handler</b> kicks in.</li>
+      </ul>
+      <p>Default handler:</p>
+      <ol>
+        <li>Prints exception type + message.</li>
+        <li>Prints stack trace.</li>
+        <li>Terminates the program.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Stack trace</h3>
+      <p>Sequence of method calls leading to the error. Each frame shows:</p>
+      <ul>
+        <li>Class name</li>
+        <li>Method name</li>
+        <li>Source file</li>
+        <li>Line number</li>
+      </ul>
+<pre><code>java.lang.ArithmeticException: / by zero
+    at Exc1.subroutine(Exc1.java:4)
+    at Exc1.main(Exc1.java:7)</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>try-catch — rules &amp; scope</h3>
+      <ul>
+        <li>Risky code goes in a <code>try</code> block + braces required (not single-stmt).</li>
+        <li>One or more <code>catch</code>es immediately follow.</li>
+        <li><code>catch</code> scope is bounded to its <b>immediately preceding</b> <code>try</code>.</li>
+        <li>A <code>catch</code> cannot reach into another try (except via nesting).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Displaying an exception</h3>
+      <p><code>Throwable</code> overrides <code>toString()</code> — print it directly:</p>
+<pre><code>catch (ArithmeticException e) {
+  IO.println("Exception: " + e);
+}
+// → Exception: java.lang.ArithmeticException: / by zero</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Multiple catch — flow</h3>
+      <ul>
+        <li>Catches checked <b>top-down</b> in order.</li>
+        <li>First match runs; the rest are skipped.</li>
+        <li>Execution resumes after the whole try-catch.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Multiple catch — order matters</h3>
+      <ul>
+        <li>A superclass catch will swallow all its subclasses.</li>
+        <li>Listing the superclass <b>before</b> a subclass makes the subclass <b>unreachable</b> <span class="arrow">→</span> <b>compile error</b>.</li>
+        <li>Rule: <b>subclasses first, superclasses last.</b></li>
+      </ul>
+<pre><code>try { … }
+catch (Exception e) { … }                  // <span class="err">order wrong</span>
+catch (ArithmeticException e) { … }        // unreachable</code></pre>
+    </div>
+
+    <div class="card">
+      <h3>Nested try</h3>
+      <ul>
+        <li><code>try</code> can be inside another <code>try</code> — context pushed onto stack on entry.</li>
+        <li>Unhandled inner exception <span class="arrow">→</span> stack unwinds, outer's catches checked.</li>
+        <li>Calling a method with its own try-catch counts as nesting too.</li>
+        <li>If nothing matches all the way up, default handler takes over.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>throw</code> statement</h3>
+<pre><code>throw ThrowableInstance;
+throw new ArithmeticException("Divide by zero");</code></pre>
+      <ul>
+        <li>Object must be <code>Throwable</code> or a subclass.</li>
+        <li>Primitives (<code>int</code>, <code>char</code>, …) and arbitrary classes (<code>String</code>, …) <b>cannot</b> be thrown.</li>
+        <li>Two ways to obtain one: caught by a <code>catch</code> parameter, or <code>new</code>.</li>
+        <li>Execution stops at the <code>throw</code>; nearest matching <code>catch</code> takes over.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>throws</code> clause</h3>
+<pre><code>returnType name(params) throws Ex1, Ex2 { … }</code></pre>
+      <ul>
+        <li>Lists exceptions a method <b>may propagate</b>.</li>
+        <li><b>Required</b> for every checked exception that escapes the method.</li>
+        <li><b>Not required</b> for <code>Error</code>, <code>RuntimeException</code>, or their subclasses.</li>
+        <li>Missing required declaration <span class="arrow">→</span> <b>compile error</b>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>throws — corner cases</h3>
+      <ul>
+        <li><b>Declared but not thrown</b> <span class="arrow">→</span> compiles fine; just unused capacity.</li>
+        <li><b>Unchecked listed in <code>throws</code></b> <span class="arrow">→</span> legal but redundant.</li>
+        <li><b>Unchecked thrown without declaration</b> <span class="arrow">→</span> legal; bubbles to default handler if uncaught.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3><code>finally</code></h3>
+      <ul>
+        <li>Runs <b>after</b> try / catch, before the code that follows.</li>
+        <li>Runs <b>even if</b> no catch matched.</li>
+        <li>Runs <b>even if</b> a <code>return</code> appears in <code>try</code> / <code>catch</code> — just before the actual return.</li>
+        <li>Optional, but each try needs ≥ 1 <code>catch</code> or 1 <code>finally</code>.</li>
+        <li>Use for <b>resource cleanup</b>: closing files, releasing connections, freeing handles.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Checked vs unchecked</h3>
+      <table class="tbl">
+        <tr><th></th><th>Unchecked</th><th>Checked</th></tr>
+        <tr><td>Parent</td><td><code>RuntimeException</code> (or <code>Error</code>)</td><td>Other <code>Exception</code> subclasses</td></tr>
+        <tr><td>Compiler enforced?</td><td>No</td><td>Yes — must catch or declare</td></tr>
+        <tr><td>Examples</td><td><code>NullPointerException</code>, <code>ArithmeticException</code></td><td><code>IOException</code>, <code>ClassNotFoundException</code></td></tr>
+      </table>
+    </div>
+
+    <div class="card span2">
+      <h3>Built-in unchecked exceptions <span class="tag">RuntimeException</span></h3>
+      <table class="tbl">
+        <tr><th>Exception</th><th>Meaning</th></tr>
+        <tr><td><code>ArithmeticException</code></td><td>Arithmetic error, e.g., divide-by-zero</td></tr>
+        <tr><td><code>ArrayIndexOutOfBoundsException</code></td><td>Array index is out-of-bounds</td></tr>
+        <tr><td><code>ArrayStoreException</code></td><td>Element type incompatible with array</td></tr>
+        <tr><td><code>ClassCastException</code></td><td>Invalid cast</td></tr>
+        <tr><td><code>EnumConstantNotPresentException</code></td><td>Undefined enum value</td></tr>
+        <tr><td><code>IllegalArgumentException</code></td><td>Illegal argument to a method</td></tr>
+        <tr><td><code>IllegalCallerException</code></td><td>Caller not legally allowed</td></tr>
+        <tr><td><code>IllegalMonitorStateException</code></td><td>Wait/notify on unlocked thread</td></tr>
+        <tr><td><code>IllegalStateException</code></td><td>Environment in wrong state</td></tr>
+        <tr><td><code>IllegalThreadStateException</code></td><td>Op incompatible with thread state</td></tr>
+        <tr><td><code>IndexOutOfBoundsException</code></td><td>Generic index OOB</td></tr>
+        <tr><td><code>LayerInstantiationException</code></td><td>Module layer can't be created</td></tr>
+        <tr><td><code>NegativeArraySizeException</code></td><td>Array created with negative size</td></tr>
+        <tr><td><code>NullPointerException</code></td><td>Use of null reference</td></tr>
+        <tr><td><code>NumberFormatException</code></td><td>Bad string→numeric conversion</td></tr>
+        <tr><td><code>SecurityException</code></td><td>Security policy violated</td></tr>
+        <tr><td><code>StringIndexOutOfBoundsException</code></td><td>Index outside string bounds</td></tr>
+        <tr><td><code>TypeNotPresentException</code></td><td>Type not found</td></tr>
+        <tr><td><code>UnsupportedOperationException</code></td><td>Unsupported operation</td></tr>
+      </table>
+    </div>
+
+    <div class="card span2">
+      <h3>Built-in checked exceptions <span class="tag">declare/handle</span></h3>
+      <table class="tbl">
+        <tr><th>Exception</th><th>Meaning</th></tr>
+        <tr><td><code>ClassNotFoundException</code></td><td>Class not found at runtime</td></tr>
+        <tr><td><code>CloneNotSupportedException</code></td><td>Clone of non-<code>Cloneable</code> object</td></tr>
+        <tr><td><code>IllegalAccessException</code></td><td>Access to a class denied</td></tr>
+        <tr><td><code>InstantiationException</code></td><td>Tried to instantiate abstract class / interface</td></tr>
+        <tr><td><code>InterruptedException</code></td><td>Thread interrupted by another</td></tr>
+        <tr><td><code>NoSuchFieldException</code></td><td>Requested field doesn't exist</td></tr>
+        <tr><td><code>NoSuchMethodException</code></td><td>Requested method doesn't exist</td></tr>
+        <tr><td><code>ReflectiveOperationException</code></td><td>Superclass of reflection exceptions</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Custom exceptions</h3>
+<pre><code>class MyException extends Exception {}
+
+static void compute(int a) throws MyException {
+  if (a > 10) throw new MyException();
+}</code></pre>
+      <ul>
+        <li>Subclass <code>Exception</code> (subclass of <code>Throwable</code>).</li>
+        <li>Body can be empty — type identity is enough.</li>
+        <li>All <code>Throwable</code> methods inherited (<code>Exception</code> defines none of its own).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Exception constructors (4)</h3>
+      <ul>
+        <li><code>Exception()</code></li>
+        <li><code>Exception(String msg)</code></li>
+        <li><code>Exception(Throwable cause)</code></li>
+        <li><code>Exception(String msg, Throwable cause)</code></li>
+      </ul>
+      <p class="note">The two <code>cause</code> forms are for chained exceptions. The <code>msg</code> form populates the description.</p>
+    </div>
+
+    <div class="card">
+      <h3>Override <code>toString()</code></h3>
+<pre><code>class MyException extends Exception {
+  private int detail;
+  MyException(int a) { detail = a; }
+  public String toString() {
+    return "Exception for value [" + detail + "]";
+  }
+}</code></pre>
+      <p>Default <code>Throwable.toString()</code> = <code>name : description</code>. Overriding suppresses the type prefix and lets you fully customise.</p>
+    </div>
+
+    <div class="card">
+      <h3>Chained exceptions</h3>
+      <p>Attach an underlying cause to an exception so the original failure isn't lost when wrapped.</p>
+<pre><code>NullPointerException e = new NullPointerException("top");
+e.initCause(new ArithmeticException("cause"));
+throw e;
+// catch:
+e.getCause()  // → ArithmeticException</code></pre>
+      <ul>
+        <li>Two <code>Throwable</code> ctors take a cause: <code>(cause)</code> and <code>(msg, cause)</code>.</li>
+        <li><code>getCause()</code> — null if none.</li>
+        <li><code>initCause(t)</code> — set cause <b>once</b>; can't reset; can't combine with the constructor form.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>JDK 7 — three additions</h3>
+      <ol>
+        <li><b>Try-with-resources</b> — auto-close on exit (used with files/streams).</li>
+        <li><b>Multi-catch</b> — one <code>catch</code> handles several exception types.</li>
+        <li><b>More precise rethrow</b> — compiler narrows what a rethrown exception's static type really is.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Multi-catch</h3>
+<pre><code>catch (NullPointerException | ArithmeticException ex) {
+  // shared handler
+}</code></pre>
+      <ul>
+        <li>Types separated by <code>|</code>.</li>
+        <li>Parameter is <b>implicitly <code>final</code></b> — can't be reassigned.</li>
+        <li>Eliminates duplicated handler code.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>More precise rethrow (JDK 7)</h3>
+      <ul>
+        <li>Pre-JDK 7: rethrown type = the <b>catch parameter's declared type</b>.</li>
+        <li>JDK 7+: compiler analyses the <code>try</code> body and narrows the rethrow to the <b>actual checked exceptions</b> the try can throw.</li>
+        <li>Lets <code>throws</code> list the specific subtypes instead of the generic catch type.</li>
+        <li>Catch parameter must be <b>effectively final</b> (or explicitly <code>final</code>).</li>
+        <li>Mainly affects checked exceptions.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Source: Schildt, <i>Java: The Complete Reference, 12E</i> — Chapters 9–10 · Course CSE 06132133 · For exam revision only.
+  · <a href="foundations-cheatsheet.html">← Part 1 (Ch 1–5)</a>
+  · <a href="foundations-cheatsheet-part2.html">← Part 2 (Ch 6–8)</a>
+</footer>
+
+<script>
+  (function () {
+    var KEY = "oop-foundations-cheatsheet.mode";
+    var html = document.documentElement;
+    var toggle = document.getElementById("darkToggle");
+    var print = document.getElementById("printBtn");
+
+    function apply(mode) {
+      if (mode === "dark") {
+        html.classList.add("dark");
+        toggle.textContent = "☀ Light";
+      } else {
+        html.classList.remove("dark");
+        toggle.textContent = "🌙 Dark";
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      saved = "dark";
+    }
+    apply(saved === "dark" ? "dark" : "light");
+
+    toggle.addEventListener("click", function () {
+      var next = html.classList.contains("dark") ? "light" : "dark";
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+
+    print.addEventListener("click", function () { window.print(); });
+  })();
+</script>
+
+</body>
+</html>
